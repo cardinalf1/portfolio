@@ -90,7 +90,7 @@ function achPanel(){
     'He did not actually stop typing. He types prompts now. Long ones.',
     'Six cursors were cast. All six showed up. None were paid.',
     'Two bodies of work: personal builds, and things for his racing team.',
-    'Four builds in about six weeks. The calendar is accurate. Unfortunately.',
+    'Three builds in about six weeks. The calendar is accurate. Unfortunately.',
     'Installers are the least glamorous part of shipping. He did them anyway.',
     'Second, out of every team in the country. He would like you to sit with that.',
     'Things that run. Not things that might run, later, with funding.',
@@ -101,8 +101,6 @@ function achPanel(){
     'The stamp says sorry. It is a little bit sorry.',
     'Takt. You hold a key and talk. Fewer ums than real life.',
     'Every um in this commentary was removed by hand.',
-    'relay. It turns his PC on from far away. Nobody else can. He checked.',
-    'Yes, it works from school. Within the rules. Please do not email the school.',
     'Scrub. A music player with a wheel that clicks back at you.',
     'It is a drawing. A very detailed, four-layer drawing.',
     'Now the team. This is where the jokes about the car come from.',
@@ -243,8 +241,8 @@ function achPanel(){
   if(reduce)return;
   var box=document.getElementById('tldr');
   var FACTS=[
-    ['6','projects, in two bodies of work'],
-    ['4','personal builds in about six weeks'],
+    ['5','projects, in two bodies of work'],
+    ['3','personal builds in about six weeks'],
     ['2','released with real installers'],
     ['2nd','India national final, STEM Racing (team result)'],
     ['1st','All-India National Qualifiers, plus the Sustainability Award (team result)']
