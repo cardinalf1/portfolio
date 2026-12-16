@@ -100,7 +100,7 @@ GitHub: https://github.com/cardinalf1/website
 
 The team's management portal. Status: Built. Built 6 Jul to 30 Aug 2026.
 
-A private web app for running the whole team: schedule, engineering work, budget and sponsors in one place. It began as a Google AI Studio template and grew into a custom system with a 12-section capabilities document.
+A private web app for running the whole team: schedule, engineering work, budget and sponsors in one place. The app is private to the team; the code is open source. It began as a Google AI Studio template and grew into a custom system with a 12-section capabilities document.
 
 - Command Center: tasks with owners, status and dependencies beside a hand-drawn SVG Gantt chart with planned and actual bars and a today line
 - Engineering hub: every version of every car part, with an interactive 3D viewer, weight change and a status from Draft to Milled or Rejected
@@ -132,6 +132,6 @@ A team of models: Claude Opus plans, hands out work and owns every decision. Fre
 
 Email: pacmanraghav@gmail.com
 
-Resume: https://docs.google.com/document/d/1KN2Gm19eoezm2LR0HEIW7hIzbJcofz6Zb1UhqGpIdPg/edit?usp=sharing
+Resume: https://docs.google.com/document/d/1a502_0qqYsO_Wtwai_LrpZw7CokR0V925fEtqoh_9_A/edit?usp=sharing
 
 He is open to unpaid work and internships.
