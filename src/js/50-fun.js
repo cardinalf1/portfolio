@@ -108,7 +108,7 @@ function achPanel(){
     'Enterprise Director. Brand, sponsors and budget. The unglamorous half of racing.',
     'For legal reasons we must repeat: he did not build the car.',
     'The public website. The cars look great on it. Someone else built the cars.',
-    'Overture, the private portal. Schedules, parts, budget, sponsors.',
+    'Overture, the private portal. Open-source code. Schedules, parts, budget, sponsors.',
     'There is a chat assistant in there. Switched off, and the app says so.',
     'Behind the scenes now. This is how the work actually gets done.',
     'Claude Opus plans and assigns. It also helped make this film.',

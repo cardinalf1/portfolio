@@ -75,7 +75,7 @@ There are no pages or windows. The film is one stream of beats: each beat is a f
 24. Headline: `Enterprise / Director.` | Typed aside: `My role. Also systems architecture, software and design. Busy.`
 25. Headline: `The cars are the team's work. / I built the website / and the portal.` | Typed aside: `I just make the cars look famous.`
 26. Small label: `Cardinal // 01 of 02` | Headline: `Cardinal website.` | Line: `The public home of the team. Sponsors included.` | Chips: `Config-driven wording, Partners and prospectus, Deploys to GitHub Pages` | Status: `Published, Jun 2026`
-27. Small label: `Cardinal // 02 of 02` | Headline: `Overture.` | Line: `The private portal that runs the whole team.` | Chips: `Gantt with planned and actual bars, Sponsor pledge portal, Four roles and a greenlight switch` | Status: `Built`
+27. Small label: `Cardinal // 02 of 02` | Headline: `Overture.` | Line: `The private portal that runs the whole team. Open-source code.` | Chips: `Gantt with planned and actual bars, Sponsor pledge portal, Four roles and a greenlight switch` | Status: `Built`
 28. Headline: `It has a chat assistant. / It is switched off.` | Typed aside: `The screen says so. Honesty is a feature.`
 ### Process
 
@@ -239,7 +239,7 @@ One line per beat, in order, shown in a bar at the bottom as `DIRECTOR //` plus 
 24. `Enterprise Director. Brand, sponsors and budget. The unglamorous half of racing.`
 25. `For legal reasons we must repeat: he did not build the car.`
 26. `The public website. The cars look great on it. Someone else built the cars.`
-27. `Overture, the private portal. Schedules, parts, budget, sponsors.`
+27. `Overture, the private portal. Open-source code. Schedules, parts, budget, sponsors.`
 28. `There is a chat assistant in there. Switched off, and the app says so.`
 29. `Behind the scenes now. This is how the work actually gets done.`
 30. `Claude Opus plans and assigns. It also helped make this film.`
