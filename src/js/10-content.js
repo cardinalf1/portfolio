@@ -10,7 +10,7 @@
    =========================================================== */
 var SITE={
   email:'pacmanraghav@gmail.com',
-  resume:'https://docs.google.com/document/d/1KN2Gm19eoezm2LR0HEIW7hIzbJcofz6Zb1UhqGpIdPg/edit?usp=sharing',
+  resume:'https://docs.google.com/document/d/1a502_0qqYsO_Wtwai_LrpZw7CokR0V925fEtqoh_9_A/edit?usp=sharing',
   links:[] /* example: {label:'GITHUB',href:'https://github.com/yourname'} */
 };
 
@@ -39,7 +39,7 @@ var P2=[
  ai:'None in the product. It is the visual origin of the Cardinal design language.',
  plain:'The cars are the team\'s work. I built the site. It was published before the national final, so it still describes the team as competing there.'},
 {id:'overture',name:'Overture',repo:'https://github.com/cardinalf1/Overture',line:'The team\'s management portal',sq:'full',status:'Built',metric:'Built 6 Jul to 30 Aug 2026',
- what:'A private web app for running the whole team: schedule, engineering work, budget and sponsors in one place. It began as a Google AI Studio template and grew into a custom system with a 12-section capabilities document.',
+ what:'A private web app for running the whole team: schedule, engineering work, budget and sponsors in one place. The app is private to the team; the code is open source. It began as a Google AI Studio template and grew into a custom system with a 12-section capabilities document.',
  caps:['Command Center: tasks with owners, status and dependencies beside a hand-drawn SVG Gantt chart with planned and actual bars and a today line','Engineering hub: every version of every car part, with an interactive 3D viewer, weight change and a status from Draft to Milled or Rejected','Sponsor portal: every item the team must buy, the amount pledged, the gap and a progress bar. Sponsors can log in and pledge an item','Access control: four roles, three department roles and a greenlight switch, so a correct password without approval is signed out','Works offline from browser storage, or syncs to a database with live updates for everyone'],
  ai:'A chat assistant that could create and update tasks was started, then switched off by the administrator, and the screen says so. It is a planned feature, not a working one. The security rules were written by a person, not left to a model.',
  plain:'The best-documented project I have. Limits: the sponsor portal is over 1,300 lines in one file and would be hard to maintain, and password handling for custom sessions should be reviewed by a security expert before the app holds sensitive data.'}

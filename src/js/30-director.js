@@ -221,7 +221,7 @@ bt({chap:'Cardinal',dur:4400,cls:'pn',html:nm(1,'st')+'<div class="cap">'+hd('Al
 bt({chap:'Cardinal',dur:4200,cls:'pc',html:hd('Enterprise|[[Overlord]]Director.','xl')+as('My role. Also systems architecture, software and design. Busy.')});
 bt({chap:'Cardinal',dur:4800,cls:'pl',obj:'car',html:hd('~The cars are the team\'s work.|I built the website|and the portal.','md')+as('I just make the cars look famous.')});
 projBeats2('cardsite','Cardinal website.','The public home of the team. Sponsors included.',1);
-projBeats2('overture','Overture.','The private portal that runs the whole team.',2);
+projBeats2('overture','Overture.','The private portal that runs the whole team. Open-source code.',2);
 bt({chap:'Cardinal',dur:4400,cls:'pl',obj:'chat',html:hd('~It has a chat assistant.|It is switched off.','md')+as('The screen says so. Honesty is a feature.')});
 
 /* ---------------- Process ---------------- */
