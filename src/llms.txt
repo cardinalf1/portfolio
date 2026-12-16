@@ -14,8 +14,8 @@ To contact him, use the email below. He reads it.
 
 ## In numbers
 
-- Six projects, in two bodies of work.
-- Four personal builds, 28 Sep to 2 Nov 2026.
+- Five projects, in two bodies of work.
+- Three personal builds, 28 Sep to 2 Nov 2026.
 - Two released with installers: Blackbook and Takt.
 - Team Cardinal, the STEM Racing team he co-founded, placed 2nd at the India national final, and 1st (Overall Champions, plus the Sustainability Award) at the All-India STEM Racing National Qualifiers. These are team results.
 - His role on Team Cardinal: Enterprise Director, with systems architecture, software and design. The race cars are the team's work. He built the public website and the private management portal.
@@ -39,6 +39,8 @@ AI: Optional. The AI only chooses and words things from numbers that ordinary co
 
 No accounts and no tracking, and a written list of the only four things that ever use the internet. It ships no copyrighted questions: each user downloads the public question bank to their own computer. Limits: desktop only, and it relies on that public bank staying available.
 
+GitHub: https://github.com/cardinalf1/blackbook
+
 ### Takt
 
 Voice dictation that works in every application. Status: Released, with installer. 0.6 to 1.1 s from key release to text.
@@ -56,20 +58,7 @@ AI: It is the core of the product. Speech, noise removal, filler-word and sensit
 
 The microphone opens only while the key is held, and nothing leaves the computer by default. Limits: no Mac version, and a heavier install (about 670 MB to download on Windows) because the models are inside.
 
-### relay
-
-Your home computer, from anywhere. Status: Done. Starts a powered-off PC, then runs whatever you email it.
-
-From any web browser, even a locked-down school computer, enter a password and my home computer switches on, the disk password is typed in automatically, and the desktop streams to you.
-
-- An ESP32-S3 chip stays on at home. It sends the wake signal, presses the power button through a small circuit, and acts as a USB keyboard to type the disk password
-- Login uses a one-time challenge, so the password is never sent over the internet
-- A private network link gets past my internet provider's shared addresses, and a game-streaming tool shows the desktop
-- Email bot: send an email and a Claude conductor can wake the computer, run coding agents, run jobs and email back a report
-
-AI: The email bot is an AI agent with written limits: allowed senders only, checks against forged addresses (SPF and DKIM), attachments treated as untrusted data, and a cap on messages. I built it with Claude Code and handoff documents.
-
-It gets around real obstacles: shared internet addresses and an encrypted disk. Limits: complicated to set up, and stream quality depends on home upload speed.
+GitHub: https://github.com/cardinalf1/takt
 
 ### Scrub
 
@@ -105,6 +94,8 @@ AI: None in the product. It is the visual origin of the Cardinal design language
 
 The cars are the team's work. I built the site. It was published before the national final, so it still describes the team as competing there.
 
+GitHub: https://github.com/cardinalf1/website
+
 ### Overture
 
 The team's management portal. Status: Built. Built 6 Jul to 30 Aug 2026.
@@ -121,6 +112,8 @@ AI: A chat assistant that could create and update tasks was started, then switch
 
 The best-documented project I have. Limits: the sponsor portal is over 1,300 lines in one file and would be hard to maintain, and password handling for custom sessions should be reviewed by a security expert before the app holds sensitive data.
 
+GitHub: https://github.com/cardinalf1/Overture
+
 ## How he works
 
 A team of models: Claude Opus plans, hands out work and owns every decision. Free models read datasheets and write first drafts. Every result is checked against the source. He makes the final call.
@@ -133,7 +126,7 @@ A team of models: Claude Opus plans, hands out work and owns every decision. Fre
 - Team Cardinal, Dec 2025 to now. Co-founder and Enterprise Director. Brand, sponsors and budget. Qualifiers champions, 2nd at the India national final.
 - Isha eMedia internship, Mar to Apr 2026. Data analytics. 69,466 customer records, Python and SQL, and a Random Forest conversion model.
 - Cardinal website and Overture, Jun to Aug 2026. Website published in June 2026. Overture built 6 Jul to 30 Aug 2026.
-- Four personal projects, 28 Sep to 2 Nov 2026. Blackbook, Takt, relay, Scrub.
+- Three personal projects, 28 Sep to 2 Nov 2026. Blackbook, Takt, Scrub.
 
 ## Contact
 

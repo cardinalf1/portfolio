@@ -448,6 +448,9 @@ html.static #tldr,html.static .tb,html.static .endb{display:none}
 .endb.rsm{justify-content:flex-start;margin-top:clamp(16px,3vh,30px)}
 .endb a.btn{pointer-events:auto;text-decoration:none;display:inline-block}
 html.static .endb.rsm{display:flex}
+.endb.pg{justify-content:flex-start;margin-top:clamp(14px,2.6vh,26px)}
+.bt.rt .endb.pg{justify-content:flex-end}
+html.static .endb.pg{display:flex}
 
 .rsm a.held{background:#fff;color:#000;border-color:#fff;animation:held .16s linear infinite}
 .rsm a{will-change:transform;user-select:none;-webkit-user-select:none}

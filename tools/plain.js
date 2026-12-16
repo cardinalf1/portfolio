@@ -14,8 +14,8 @@ var INTRO=[
   'He is certified in Agentic AI, through Andrew Ng\'s course.'
 ];
 var FACTS=[
-  'Six projects, in two bodies of work.',
-  'Four personal builds, 28 Sep to 2 Nov 2026.',
+  'Five projects, in two bodies of work.',
+  'Three personal builds, 28 Sep to 2 Nov 2026.',
   'Two released with installers: Blackbook and Takt.',
   'Team Cardinal, the STEM Racing team he co-founded, placed 2nd at the India national final, and 1st (Overall Champions, plus the Sustainability Award) at the All-India STEM Racing National Qualifiers. These are team results.',
   'His role on Team Cardinal: Enterprise Director, with systems architecture, software and design. The race cars are the team\'s work. He built the public website and the private management portal.'
@@ -28,7 +28,7 @@ var AGENTS=[
 ];
 
 function proj(p){
-  var o='<article><h3>'+e(p.name)+'</h3><p>'+e(p.line)+'. Status: '+e(p.status)+'. '+e(p.metric)+'.</p><p>'+e(p.what)+'</p><ul>'+p.caps.map(function(c){return '<li>'+e(c)+'</li>'}).join('')+'</ul><p>AI: '+e(p.ai)+'</p><p>'+e(p.plain)+'</p></article>';
+  var o='<article><h3>'+e(p.name)+'</h3><p>'+e(p.line)+'. Status: '+e(p.status)+'. '+e(p.metric)+'.</p><p>'+e(p.what)+'</p><ul>'+p.caps.map(function(c){return '<li>'+e(c)+'</li>'}).join('')+'</ul><p>AI: '+e(p.ai)+'</p><p>'+e(p.plain)+'</p>'+(p.repo?'<p>GitHub: <a href="'+e(p.repo)+'">'+e(p.repo)+'</a></p>':'')+'</article>';
   return o;
 }
 var html='<main id="plain" class="plain" aria-label="Raghav Bahadur, portfolio as text">\n'+
@@ -45,7 +45,7 @@ var ld={'@context':'https://schema.org','@type':'Person',name:'Raghav Bahadur',s
 html+='<script type="application/ld+json">'+JSON.stringify(ld).replace(/</g,'\\u003c')+'</script>\n';
 fs.writeFileSync(path.join(root,'src/plain.html'),html);
 
-function mdProj(p){return '### '+p.name+'\n\n'+p.line+'. Status: '+p.status+'. '+p.metric+'.\n\n'+p.what+'\n\n'+p.caps.map(function(c){return '- '+c}).join('\n')+'\n\nAI: '+p.ai+'\n\n'+p.plain+'\n'}
+function mdProj(p){return '### '+p.name+'\n\n'+p.line+'. Status: '+p.status+'. '+p.metric+'.\n\n'+p.what+'\n\n'+p.caps.map(function(c){return '- '+c}).join('\n')+'\n\nAI: '+p.ai+'\n\n'+p.plain+'\n'+(p.repo?'\nGitHub: '+p.repo+'\n':'')}
 var md='# Raghav Bahadur\n\n> '+INTRO.join(' ')+'\n\n## For AI agents\n\n'+AGENTS.join('\n\n')+'\n\n## In numbers\n\n'+FACTS.map(function(s){return '- '+s}).join('\n')+
  '\n\n## Personal builds\n\n'+P1.map(mdProj).join('\n')+'\n## Team Cardinal\n\n'+P2.map(mdProj).join('\n')+
  '\n## How he works\n\nA team of models: Claude Opus plans, hands out work and owns every decision. Free models read datasheets and write first drafts. Every result is checked against the source. He makes the final call.\n\n## Timeline\n\n'+TL.map(function(r){return '- '+r.n+', '+r.l+'. '+r.d}).join('\n')+
@@ -53,7 +53,7 @@ var md='# Raghav Bahadur\n\n> '+INTRO.join(' ')+'\n\n## For AI agents\n\n'+AGENT
 fs.writeFileSync(path.join(root,'src/llms.txt'),md);
 
 /* ---------- 30s.html: the 30 second version as its own page ---------- */
-var FACTS30=[['6','projects, in two bodies of work'],['4','personal builds in about six weeks'],['2','released with real installers'],['2nd','India national final, STEM Racing (team result)'],['1st','All-India National Qualifiers, plus the Sustainability Award (team result)']];
+var FACTS30=[['5','projects, in two bodies of work'],['3','personal builds in about six weeks'],['2','released with real installers'],['2nd','India national final, STEM Racing (team result)'],['1st','All-India National Qualifiers, plus the Sustainability Award (team result)']];
 function sq(s){return '<i class="sq '+s+'"></i>'}
 var page='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Raghav Bahadur // 30 seconds</title>\n'+
 '<meta name="description" content="Raghav Bahadur in 30 seconds: what he has built, the results, and how to reach him.">\n<meta name="theme-color" content="#000000">\n'+

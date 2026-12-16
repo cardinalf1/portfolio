@@ -170,6 +170,7 @@ function as(s,x){return '<p class="aside" data-fx="type"'+(x||'')+'>'+esc(s)+'<i
 function stk(s,side,r,x){return '<b class="stk far '+side+'" data-fx="stamp" data-r="'+(r||0)+'" data-ag="stamp"'+(x||'')+'>'+esc(s)+'</b>'}
 function nm(n,suf){return '<b class="num" data-fx="count" data-n="'+n+'" data-s="'+(suf||'')+'">'+n+(suf||'')+'</b>'}
 function tg(a){return '<div class="tags" data-fx="rise">'+a.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'}
+function ghb(p){return p.repo?'<div class="endb pg" data-fx="rise"><a class="btn" href="'+esc(p.repo)+'" target="_blank" rel="noopener">[ GITHUB ]</a></div>':''}
 function sta(p){return '<p class="st" data-fx="left">'+sqi(p.sq)+esc(p.status)+'</p>'}
 /* big 3D boxes wait until the previous beat has fully left, so they never sit on top of words still being read */
 function vz(name,cls){return '<div class="vz '+(cls||'')+'" data-viz="'+name+'" data-fx="scale" data-ag="frame" data-d="'+(GAP+120)+'"></div>'}
@@ -189,31 +190,30 @@ bt({id:'interns',chap:'Intro',dur:4800,cls:'pc',html:hd('Meet the [[unpaid ]]int
     L.forEach(function(l,i){var t0=b.start+2200+i*130;fixed(i,t0,b.start+b.dur-OUT-60,function(){var r=R(h);return{x:r.left+r.width*(i+.5)/6-34,y:r.top-16-(i%2)*34}},{label:l,clicks:[t0+300]})})}});
 
 /* ---------------- In numbers ---------------- */
-bt({chap:'In numbers',dur:3800,cls:'pn',html:nm(6)+'<div class="cap">'+hd('projects.','md')+as('Two bodies of work. One tired guy.')+'</div>'});
-bt({chap:'In numbers',dur:4200,cls:'pn rv',html:nm(4)+'<div class="cap">'+hd('of them in about|six weeks.','md')+as('28 Sep to 2 Nov 2026. Sleep was optional.')+'</div>'});
+bt({chap:'In numbers',dur:3800,cls:'pn',html:nm(5)+'<div class="cap">'+hd('projects.','md')+as('Two bodies of work. One tired guy.')+'</div>'});
+bt({chap:'In numbers',dur:4200,cls:'pn rv',html:nm(3)+'<div class="cap">'+hd('of them in about|six weeks.','md')+as('28 Sep to 2 Nov 2026. Sleep was optional.')+'</div>'});
 bt({chap:'In numbers',dur:4000,cls:'pn',html:nm(2)+'<div class="cap">'+hd('shipped with|real installers.','md')+as('You double-click. It opens. Revolutionary.')+'</div>'});
 bt({chap:'In numbers',dur:4600,cls:'pn rv',html:nm(2,'nd')+'<div class="cap">'+hd('at the India|national final.','md')+sy('In a country of almost 1.5 billion people.')+as('STEM Racing, as a team. I did not build the car. Please stop asking.')+'</div>'});
 
 /* ---------------- Why me ---------------- */
 bt({chap:'Why me',dur:3800,cls:'pc',html:hd('~Not just ideas.|Things that run.','xl')});
-bt({chap:'Why me',dur:4000,cls:'pc why',html:'<div class="ic" data-viz="ship" data-fx="scale" data-ag="carry"></div>'+kk('01 // Ships')+sy('Two apps released. One system working.')+as('Zero "coming soon" pages were harmed.')});
+bt({chap:'Why me',dur:4000,cls:'pc why',html:'<div class="ic" data-viz="ship" data-fx="scale" data-ag="carry"></div>'+kk('01 // Ships')+sy('Two apps released, with installers.')+as('Zero "coming soon" pages were harmed.')});
 bt({chap:'Why me',dur:4000,cls:'pc why',html:'<div class="ic" data-viz="layers" data-fx="scale" data-ag="carry"></div>'+kk('02 // Spans layers')+sy('From a circuit board to a sponsor portal.')+as('I design the hardware and direct AI to write the software.')});
 bt({chap:'Why me',dur:4000,cls:'pc why',html:'<div class="ic" data-viz="flag" data-fx="scale" data-ag="carry"></div>'+kk('03 // Leads')+sy('Co-founded a racing team.')+as('Enterprise Director of Team Cardinal. Yes, that is a real title.')});
 
 /* ---------------- Personal builds ---------------- */
 function projBeats(id,n,of,chap,rv,lines,g){
   var p=prj(id),c=COPY[id];
-  bt({chap:chap,dur:5000,cls:'split'+(rv?' rv':''),viz:id,html:vz(id)+'<div class="tx">'+kk(chap+' // '+pad(n)+' of '+pad(of))+hd(p.name+'.')+sy(lines[0])+tg(c.chips)+'</div>'});
+  bt({chap:chap,dur:5000,cls:'split'+(rv?' rv':''),viz:id,html:vz(id)+'<div class="tx">'+kk(chap+' // '+pad(n)+' of '+pad(of))+hd(p.name+'.')+sy(lines[0])+tg(c.chips)+ghb(p)+'</div>'});
   bt({chap:chap,dur:4800,cls:rv?'rt':'pl',obj:g,html:hd(lines[1],'md')+(lines[2]?as(lines[2]):'')+'<div class="meta">'+sta(p)+'<p class="m" data-fx="fade">'+esc(p.metric)+'</p></div>'});
 }
 function projBeats2(id,title,line,n){
   var p=prj(id),c=COPY[id];
-  bt({chap:'Cardinal',dur:5000,cls:'split'+(n===2?' rv':''),viz:id,html:vz(id)+'<div class="tx">'+kk('Cardinal // '+pad(n)+' of 02')+hd(title)+sy(line)+tg(c.chips)+'<div class="meta">'+sta(p)+'</div></div>'});
+  bt({chap:'Cardinal',dur:5000,cls:'split'+(n===2?' rv':''),viz:id,html:vz(id)+'<div class="tx">'+kk('Cardinal // '+pad(n)+' of 02')+hd(title)+sy(line)+tg(c.chips)+'<div class="meta">'+sta(p)+'</div>'+ghb(p)+'</div>'});
 }
-projBeats('blackbook',1,4,'Personal builds',false,['The Digital SAT, offline.','~Your laptop is now|an exam hall.','No accounts. No tracking. Works fully without AI.'],'laptop');
-projBeats('takt',2,4,'Personal builds',true,['Hold a key. Talk. Text appears in any app.','~It deletes your|"um"s.','Most of them. It is not a miracle worker. Nothing leaves the computer by default.'],'mic');
-projBeats('relay',3,4,'Personal builds',false,['Turns on my home PC from any browser.','~Even the locked down|school one.','It also does whatever I email it. Within written limits. Calm down.'],'lock');
-projBeats('scrub',4,4,'Personal builds',true,['A handheld music player with a haptic wheel.','~Designed.|[[Shipped]]Not built.','Not ordered. Not powered on. The firmware has never met real hardware. Please do not ask it to play music.'],'board');
+projBeats('blackbook',1,3,'Personal builds',false,['The Digital SAT, offline.','~Your laptop is now|an exam hall.','No accounts. No tracking. Works fully without AI.'],'laptop');
+projBeats('takt',2,3,'Personal builds',true,['Hold a key. Talk. Text appears in any app.','~It deletes your|"um"s.','Most of them. It is not a miracle worker. Nothing leaves the computer by default.'],'mic');
+projBeats('scrub',3,3,'Personal builds',false,['A handheld music player with a haptic wheel.','~Designed.|[[Shipped]]Not built.','Not ordered. Not powered on. The firmware has never met real hardware. Please do not ask it to play music.'],'board');
 
 /* ---------------- Cardinal ---------------- */
 bt({chap:'Cardinal',dur:4200,cls:'pl',html:kk('Cardinal // STEM Racing team // Jun to Aug 2026')+hd('~Built for the team.|Used by the team.')});
@@ -316,7 +316,7 @@ bt({id:'end',chap:'Credits',dur:4600,cls:'pc',last:true,html:hd('Thanks for scro
 })();
 
 /* ===================== build the beats ===================== */
-var VZ={hero:{fn:sceneHero,fov:30,fit:false},blackbook:{fn:sceneBB,zoom:1.3,scrub:1,k:1.3,dx:-.03},takt:{fn:sceneTK,zoom:1.34,scrub:1,k:1.4},relay:{fn:sceneRL,zoom:.98,scrub:1,k:1.1,dx:.05},scrub:{fn:sceneSC,zoom:.86,scrub:1,k:1.6,dx:.06},cardsite:{fn:sceneCS,zoom:1.5,scrub:1,k:1.4},overture:{fn:sceneOV,zoom:1.55,scrub:1,k:1.6},orch:{fn:sceneOrch,fov:28,zoom:1.12,scrub:1,ref:2.5,k:1.35},ship:{fn:iconShip,fov:34,live:1,k:.96,fitBox:1},laptop:{k:.94,fitBox:1,fn:objLaptop,fov:30,live:1,ref:1},mic:{k:.94,fitBox:1,fn:objMic,fov:30,live:1,ref:1},lock:{k:.94,fitBox:1,fn:objLock,fov:30,live:1,ref:1},board:{k:.94,fitBox:1,fn:objBoard,fov:30,live:1,ref:1},car:{k:.94,fitBox:1,fn:objCar,fov:30,live:1,ref:1},chat:{k:.94,fitBox:1,fn:objChat,fov:30,live:1,ref:1},crown:{k:.94,fitBox:1,fn:objCrown,fov:30,live:1,ref:1},thumb:{k:.94,fitBox:1,fn:objThumb,fov:30,live:1,ref:1},system:{k:.94,fitBox:1,fn:objSystem,fov:30,live:1,ref:1},keys:{k:.94,fitBox:1,fn:objKeys,fov:30,live:1,ref:1},joy:{k:.94,fitBox:1,fn:objJoy,fov:30,live:1,ref:1},cap:{k:.94,fitBox:1,fn:objCap,fov:30,live:1,ref:1},reel:{k:.94,fitBox:1,fn:objReel,fov:30,live:1,ref:1},layers:{fn:iconLayers,fov:34,live:1,k:.96,fitBox:1},flag:{fn:iconFlag,fov:34,live:1,k:.96,fitBox:1}};
+var VZ={hero:{fn:sceneHero,fov:30,fit:false},blackbook:{fn:sceneBB,zoom:1.3,scrub:1,k:1.3,dx:-.03},takt:{fn:sceneTK,zoom:1.34,scrub:1,k:1.4},scrub:{fn:sceneSC,zoom:.86,scrub:1,k:1.6,dx:.06},cardsite:{fn:sceneCS,zoom:1.5,scrub:1,k:1.4},overture:{fn:sceneOV,zoom:1.55,scrub:1,k:1.6},orch:{fn:sceneOrch,fov:28,zoom:1.12,scrub:1,ref:2.5,k:1.35},ship:{fn:iconShip,fov:34,live:1,k:.96,fitBox:1},laptop:{k:.94,fitBox:1,fn:objLaptop,fov:30,live:1,ref:1},mic:{k:.94,fitBox:1,fn:objMic,fov:30,live:1,ref:1},lock:{k:.94,fitBox:1,fn:objLock,fov:30,live:1,ref:1},board:{k:.94,fitBox:1,fn:objBoard,fov:30,live:1,ref:1},car:{k:.94,fitBox:1,fn:objCar,fov:30,live:1,ref:1},chat:{k:.94,fitBox:1,fn:objChat,fov:30,live:1,ref:1},crown:{k:.94,fitBox:1,fn:objCrown,fov:30,live:1,ref:1},thumb:{k:.94,fitBox:1,fn:objThumb,fov:30,live:1,ref:1},system:{k:.94,fitBox:1,fn:objSystem,fov:30,live:1,ref:1},keys:{k:.94,fitBox:1,fn:objKeys,fov:30,live:1,ref:1},joy:{k:.94,fitBox:1,fn:objJoy,fov:30,live:1,ref:1},cap:{k:.94,fitBox:1,fn:objCap,fov:30,live:1,ref:1},reel:{k:.94,fitBox:1,fn:objReel,fov:30,live:1,ref:1},layers:{fn:iconLayers,fov:34,live:1,k:.96,fitBox:1},flag:{fn:iconFlag,fov:34,live:1,k:.96,fitBox:1}};
 var DIN={scram:1000,line:900,ghost:900,stamp:520,rise:760,fade:600,left:850,right:850,scale:950,drop:800,wipe:800,count:1150};
 var GL_OK=!!(T3&&glr());
 BEATS.forEach(function(b,i){
@@ -533,7 +533,6 @@ function holdIn(b,t0,t1,get,label){
 var FX={
  blackbook:function(b,E){holdIn(b,1500,E,function(a){return[a.slab,[.2,.4,.05]]},'SOLVING 3x + 7 = 22');holdIn(b,1700,E,function(a){return[a.cards[2],[.5,0,.03]]},'PICKING C. OBVIOUSLY')},
  takt:function(b,E){holdIn(b,1500,E,function(a){return[a.cap,[0,.2,0]]},'PRESSING KEY');holdIn(b,1800,E,function(a){return[a.ws[16],[0,.2,0]]},'SAYING UM')},
- relay:function(b,E){holdIn(b,1500,E,function(a){return a.cs.s.n>0?[a.win,[0,0,.1]]:[a.lock,[0,0,.1]]},'WAKING THE PC');holdIn(b,1800,E,function(a){return[a.esp,[.3,.05,0]]},'FLASHING ESP32')},
  scrub:function(b,E){holdIn(b,1500,E,function(a){return[a.plates[1],[.58,0,.5]]},'LIFTING LAYER_02');holdIn(b,1800,E,function(a){return[a.wheel,[0,0,0]]},'SPINNING WHEEL')},
  cardsite:function(b,E){holdIn(b,1500,E,function(a){return[a.panels[0],[0,.78,.06]]},'DRAGGING PANEL_01');holdIn(b,1800,E,function(a){return[a.panels[2],[0,.78,.06]]},'DRAGGING PANEL_03')},
  overture:function(b,E){holdIn(b,1500,E,function(a){return[a.today,[0,.6,0]]},'DRAGGING TODAY');holdIn(b,1800,E,function(a){return[a.ac[2],[a.rows[2][2],.08,0]]},'STRETCHING BAR')}

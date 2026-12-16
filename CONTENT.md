@@ -33,6 +33,8 @@ Shown every time the page opens (skipped for `#t=` links, `?film`, `?plain` and 
 
 ## Resume link
 
+Each project with a public repository gets a `[ GITHUB ]` button under its chips. The link is `repo` on the project record in `src/js/10-content.js`; leave it out and the button is not shown (Scrub has none). The same links appear as `GitHub:` lines in the plain text version and `llms.txt`.
+
 The first slide has `[ JUST GIVE ME THE RESUME ]`, which opens the resume (a Google Doc) in a new tab, after a chase. Like the free model button, it runs away three times: it becomes `[ NOPE ]` (toast `Nope. Too slow.`), then `[ WATCH THE FILM FIRST ]` (`It is a good film. Promise.`), then `[ JUST GIVE ME THE RESUME ]` again (`Fine. The interns are holding it still. Click it.`). Four cursors pin it by the corners. If nobody clicks within 3 seconds it breaks free (`It broke free. Typical.`, cursors flung off with `NOOO`, `IT ESCAPED`, `COME BACK`, `WHY`) and they drag it back (`They dragged it back. Quick.`). Clicking while it is loose: `Hold on. The interns are on it.` Clicking while it is held opens the resume, with confetti, the cursors cheering `FINALLY`, `READ IT ALL`, `WORTH IT`, `YAY`, and the toast `Fair enough. Opening the resume.` Achievement: `Resume acquired`. With reduced motion it is a plain link. Code: `src/js/50-fun.js`, search `plays hard to get`. The address is `SITE.resume` in `src/js/10-content.js`; clear it to hide the button. The same link is in the 30 second version (`[ FULL RESUME ]`), in the plain text version and `llms.txt` (`Resume:` under contact), and in the structured data for search engines.
 
 ## Beats
@@ -48,25 +50,23 @@ There are no pages or windows. The film is one stream of beats: each beat is a f
 5. Headline: `Meet the interns.` | Line: `Six cursors. Zero salary.` | Typed aside: `Same deal as me, to be fair. I also work for free.`
 ### In numbers
 
-6. Big number: `6` | Headline: `projects.` | Typed aside: `Two bodies of work. One tired guy.`
-7. Big number: `4` | Headline: `of them in about / six weeks.` | Typed aside: `28 Sep to 2 Nov 2026. Sleep was optional.`
+6. Big number: `5` | Headline: `projects.` | Typed aside: `Two bodies of work. One tired guy.`
+7. Big number: `3` | Headline: `of them in about / six weeks.` | Typed aside: `28 Sep to 2 Nov 2026. Sleep was optional.`
 8. Big number: `2` | Headline: `shipped with / real installers.` | Typed aside: `You double-click. It opens. Revolutionary.`
 9. Big number: `2nd` | Headline: `at the India / national final.` | Line: `In a country of almost 1.5 billion people.` | Typed aside: `STEM Racing, as a team. I did not build the car. Please stop asking.`
 ### Why me
 
 10. Headline: `Not just ideas. / Things that run.`
-11. Small label: `01 // Ships` | Line: `Two apps released. One system working.` | Typed aside: `Zero "coming soon" pages were harmed.`
+11. Small label: `01 // Ships` | Line: `Two apps released, with installers.` | Typed aside: `Zero "coming soon" pages were harmed.`
 12. Small label: `02 // Spans layers` | Line: `From a circuit board to a sponsor portal.` | Typed aside: `I design the hardware and direct AI to write the software.`
 13. Small label: `03 // Leads` | Line: `Co-founded a racing team.` | Typed aside: `Enterprise Director of Team Cardinal. Yes, that is a real title.`
 ### Personal builds
 
-14. Small label: `Personal builds // 01 of 04` | Headline: `Blackbook.` | Line: `The Digital SAT, offline.` | Chips: `Adaptive full-length tests, Mistake notebook, Score analytics`
+14. Small label: `Personal builds // 01 of 03` | Headline: `Blackbook.` | Line: `The Digital SAT, offline.` | Chips: `Adaptive full-length tests, Mistake notebook, Score analytics`
 15. Headline: `Your laptop is now / an exam hall.` | Typed aside: `No accounts. No tracking. Works fully without AI.` | Status: `Released, v1.0.0` | Metric: `About 3,700 questions, 241 recorded changes`
-16. Small label: `Personal builds // 02 of 04` | Headline: `Takt.` | Line: `Hold a key. Talk. Text appears in any app.` | Chips: `Push-to-talk, Removes filler words, Optional Privacy Shield`
+16. Small label: `Personal builds // 02 of 03` | Headline: `Takt.` | Line: `Hold a key. Talk. Text appears in any app.` | Chips: `Push-to-talk, Removes filler words, Optional Privacy Shield`
 17. Headline: `It deletes your / "um"s.` | Typed aside: `Most of them. It is not a miracle worker. Nothing leaves the computer by default.` | Status: `Released, with installer` | Metric: `0.6 to 1.1 s from key release to text`
-18. Small label: `Personal builds // 03 of 04` | Headline: `relay.` | Line: `Turns on my home PC from any browser.` | Chips: `ESP32 wakes a powered-off PC, Types the disk password over USB, Email it a command, the PC does it`
-19. Headline: `Even the locked down / school one.` | Typed aside: `It also does whatever I email it. Within written limits. Calm down.` | Status: `Done` | Metric: `Starts a powered-off PC, then runs whatever you email it`
-20. Small label: `Personal builds // 04 of 04` | Headline: `Scrub.` | Line: `A handheld music player with a haptic wheel.` | Chips: `FLAC up to 24-bit, Four-layer board, 100 x 86 mm, Designed with a team of models`
+20. Small label: `Personal builds // 03 of 03` | Headline: `Scrub.` | Line: `A handheld music player with a haptic wheel.` | Chips: `FLAC up to 24-bit, Four-layer board, 100 x 86 mm, Designed with a team of models`
 21. Headline: `Designed. / Not built.` | Typed aside: `Not ordered. Not powered on. The firmware has never met real hardware. Please do not ask it to play music.` | Status: `Designed, not yet built` | Metric: `4-layer board, 100 x 86 mm. 39 recorded changes`
 ### Cardinal
 
@@ -122,7 +122,7 @@ Beat extras: the "Meet the interns" beat has the six cursors tagged `HI`, `HELLO
 4. **Team Cardinal**, Dec 2025 to now. Co-founder and Enterprise Director. Brand, sponsors and budget. Qualifiers champions, 2nd at the India national final.
 5. **Isha eMedia internship**, Mar to Apr 2026. Data analytics. 69,466 customer records, Python and SQL, and a Random Forest conversion model.
 6. **Cardinal website and Overture**, Jun to Aug 2026. Website published in June 2026. Overture built 6 Jul to 30 Aug 2026.
-7. **Four personal projects**, 28 Sep to 2 Nov 2026. Blackbook, Takt, relay, Scrub.
+7. **Three personal projects**, 28 Sep to 2 Nov 2026. Blackbook, Takt, Scrub.
 
 
 ## Player controls
@@ -193,7 +193,7 @@ Its own page, `30s.html`, next to `index.html` (deploy it alongside). Opened by 
 - `Bengaluru, India // Student, Isha Home School`, `Raghav Bahadur`
 - `I design the system, then direct AI tools to build it, and I test what ships. Software with working installers, a circuit board, and the website and portal for my STEM Racing team.`
 - `Open to unpaid work and internships. Applying for design and technology degrees.`
-- Facts: `6` projects, in two bodies of work / `4` personal builds in about six weeks / `2` released with real installers / `2nd` India national final, STEM Racing (team result) / `1st` All-India National Qualifiers, plus the Sustainability Award (team result)
+- Facts: `5` projects, in two bodies of work / `3` personal builds in about six weeks / `2` released with real installers / `2nd` India national final, STEM Racing (team result) / `1st` All-India National Qualifiers, plus the Sustainability Award (team result)
 - `Certified in Agentic AI (Andrew Ng's course). Co-founder and Enterprise Director of Team Cardinal. The race cars are the team's work; I built the website and the management portal.`
 - `What I have built`: every project with its line and status, from `P1` / `P2` in `src/js/10-content.js`
 - `How I work`: `Claude Opus plans and assigns. Free models read datasheets and draft. Every result is checked against the source. I make the final call.`
@@ -221,7 +221,7 @@ One line per beat, in order, shown in a bar at the bottom as `DIRECTOR //` plus 
 4. `He did not actually stop typing. He types prompts now. Long ones.`
 5. `Six cursors were cast. All six showed up. None were paid.`
 6. `Two bodies of work: personal builds, and things for his racing team.`
-7. `Four builds in about six weeks. The calendar is accurate. Unfortunately.`
+7. `Three builds in about six weeks. The calendar is accurate. Unfortunately.`
 8. `Installers are the least glamorous part of shipping. He did them anyway.`
 9. `Second, out of every team in the country. He would like you to sit with that.`
 10. `Things that run. Not things that might run, later, with funding.`
@@ -232,8 +232,6 @@ One line per beat, in order, shown in a bar at the bottom as `DIRECTOR //` plus 
 15. `The stamp says sorry. It is a little bit sorry.`
 16. `Takt. You hold a key and talk. Fewer ums than real life.`
 17. `Every um in this commentary was removed by hand.`
-18. `relay. It turns his PC on from far away. Nobody else can. He checked.`
-19. `Yes, it works from school. Within the rules. Please do not email the school.`
 20. `Scrub. A music player with a wheel that clicks back at you.`
 21. `It is a drawing. A very detailed, four-layer drawing.`
 22. `Now the team. This is where the jokes about the car come from.`
@@ -295,7 +293,6 @@ Every cursor shows `AGENT_01` to `AGENT_06` plus an action word, set in `src/js/
 
 - Blackbook: `SOLVING 3x + 7 = 22`, `PICKING C. OBVIOUSLY`
 - Takt: `PRESSING KEY`, `SAYING UM`
-- relay: `WAKING THE PC`, `FLASHING ESP32`
 - Scrub: `LIFTING LAYER_02`, `SPINNING WHEEL`
 - Cardinal website: `DRAGGING PANEL_01`, `DRAGGING PANEL_03`
 - Overture: `DRAGGING TODAY`, `STRETCHING BAR`
@@ -307,7 +304,6 @@ All in `src/js/20-3d.js`, inside the scene function named below.
 
 - `sceneBB` (Blackbook): screen text `MODULE 1, MATH`, timer `24:37`, `Q 7 OF 22`, question `If 3x + 7 = 22, what is the value of x?`, options `A 3`, `B 7`, `C 5`, `D 15`. The correct one is C.
 - `sceneTK` (Takt): keycap `HOLD`, panel header `ANY APP / TEXT FIELD`, dictated text `Meet me at ten tomorrow.`, footer `0.6 TO 1.1 S, KEY RELEASE TO TEXT`
-- `sceneRL` (relay): labels `EMAIL`, `ESP32`, `YOUR PC`, `BROWSER`, `DISK UNLOCKED`, browser window `ANY BROWSER / YOUR DESKTOP` and `NO SIGNAL`, mail window `NEW MAIL   TO: MY PC` with the three commands `render my scene, mail me the video`, `back up my files to the drive`, `start my game server`, and statuses `[ WRITING ]`, `[ RUNNING ON YOUR PC ]`, `[ DONE ]`
 - `sceneSC` (Scrub): label `HAPTIC WHEEL`
 - `sceneCS` (Cardinal website): panel headers `CARDINAL // HERO`, `CARDINAL // SYSTEMS`, `CARDINAL // TEAM`, `CARDINAL // PARTNERS`, `CARDINAL // PROSPECTUS`; panel text `Built to compete.` with `[ OUR_CARS ]`, `Switch the car.`, `The people.`, `Our partners.`, `Sponsor us.`
 - `sceneOV` (Overture): labels `TODAY`, `PLANNED`, `ACTUAL`, `SPONSOR PLEDGES`
