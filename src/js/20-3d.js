@@ -4,7 +4,7 @@ function glr(){
   if(GLR!==null)return GLR;
   try{
     var c=document.createElement('canvas');
-    GLR=new T3.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true});
+    GLR=new T3.WebGLRenderer({canvas:c,antialias:true,alpha:true});
     GLR.setPixelRatio(1);GLR.setClearColor(0x000000,0);GLR.setScissorTest(true);
   }catch(e){GLR=false}
   return GLR;
@@ -35,6 +35,8 @@ function grid(y,n,div){var g=new T3.GridHelper(n||6,div||24,0x27272a,0x27272a);g
 function wrap(x,text,maxW,lh,x0,y0){var words=text.split(' '),line='',y=y0;for(var i=0;i<words.length;i++){var t=line?line+' '+words[i]:words[i];if(x.measureText(t).width>maxW&&line){x.fillText(line,x0,y);line=words[i];y+=lh}else line=t}if(line)x.fillText(line,x0,y)}
 function eio(a){return a}
 
+/* how sharp the 3D is drawn. 30-director.js lowers it on devices that cannot keep up */
+var QD=Math.min(innerWidth<860?1.75:2,devicePixelRatio||1);
 function makeView(box,setup,o){
   o=o||{};var R=glr();if(!R||!T3||!box)return null;
   var cv=document.createElement('canvas');cv.className='gl3';box.appendChild(cv);
@@ -42,7 +44,7 @@ function makeView(box,setup,o){
   var v={scrub:!!o.scrub,sp:null,prog:null,pp:0,box:box,cv:cv,scene:scene,cam:cam,root:root,live:false,t:0,last:0,dy:0,dp:0,W:0,H:0,tick:null,anims:[]};
   function fit(){if(v.base&&!v.noFit)cam.position.copy(v.base).multiplyScalar(Math.max(1,(v.ref||1.55)/cam.aspect))}
   function size(){
-    var w=box.clientWidth,h=box.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w||!h)return;
+    var w=box.clientWidth,h=box.clientHeight,d=QD;if(!w||!h)return;
     cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width=w+'px';cv.style.height=h+'px';v.W=cv.width;v.H=cv.height;cam.aspect=w/h;cam.updateProjectionMatrix();fit();
   }
   v.render=function(){
@@ -51,6 +53,7 @@ function makeView(box,setup,o){
     R.setViewport(0,0,W,H);R.setScissor(0,0,W,H);R.clear();R.render(scene,cam);
     cx.clearRect(0,0,W,H);cx.drawImage(rc,0,rc.height-H,W,H,0,0,W,H);
   };
+  v.size=size;
   if('ResizeObserver' in window)new ResizeObserver(size).observe(box);size();
   if(!o.noDrag){
     var dr=false,lx=0,ly=0;

@@ -2,7 +2,7 @@
 (function(){
   /* printing: the whole film laid out as a plain page, every element in its final state */
   function resetCaches(){BEATS.forEach(function(b){b.dk=null;b.items.forEach(function(it){it.key='';it.ck=null;it.el._v=null;it.el._ty=null;
-    if(it.fx==='chars')it.lines.forEach(function(l){l.nc=-1;l.nw=-1;l.cs.forEach(function(c){c.v=-1;c.y=null})});if(it.fx==='type')it.tn._n=-1})})}
+    if(it.fx==='chars')it.lines.forEach(function(l){l.nc=-1;l.nw=-1;l.cs.forEach(function(c){c.v=-1;c.y=null})});if(it.fx==='type')it.ws.forEach(function(w){w.u=-1})})})}
   var html=document.documentElement,wasStatic=false;
   addEventListener('beforeprint',function(){if(html.classList.contains('printing'))return;wasStatic=html.classList.contains('static');html.classList.add('static','printing');BEATS.forEach(function(b){b.el.classList.add('on');beatFinal(b)})});
   addEventListener('afterprint',function(){if(!html.classList.contains('printing'))return;html.classList.remove('printing');if(!wasStatic){html.classList.remove('static');BEATS.forEach(function(b){b.vis=null});resetCaches()}});
@@ -20,6 +20,7 @@
   /* copy the email. It happens by itself on the contact scene. Some browsers (iPhone above all) only allow it
      after a tap, so then it waits for the next tap anywhere. The button says Copied only when it really was. */
   var waiting=null,TAPS=['pointerup','touchend','keydown'];
+  TOAST=toast;
   function copy(btn,auto){
     var em=SITE.email;
     function ok(){waiting=null;btn.textContent='Email copied';toast('My email is copied. Just paste it.',3200);CFB.push({k:'W',t0:performance.now(),n:90,v:.6,o:function(){var r=R(btn);return{x:r.left+r.width/2,y:r.top}}})}
@@ -38,11 +39,11 @@
 
   /* links to a scene: #projects, #contact and so on */
   function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-')}
-  var want=location.hash.slice(1),first=-1;
+  var want=location.hash.slice(1),first=-1;if(want==='my-team')want='cardinal';
   if(want)SC.forEach(function(b,i){if(first<0&&(slug(b.chap)===want||slug(b.nm)===want))first=i});
   var slate=$('#slate'),vhs=$('#vhs'),sp=0;
   HOOKS.push(function(dt,now,dT){
-    if(first>=0&&started){introCur=INTRO;goScene(first);T=TT=lastT=SC[first].s-1500;TV=0;first=-1}
+    if(first>=0&&started){introCur=INTRO;goScene(first,true);T=TT=lastT=SC[first].s-1500;TV=0;first=-1}
     /* slate: holds while the page loads, then fades as the film starts */
     var so=!started?1:1-clamp((T-350)/550,0,1);
     if(so<=0){if(slate.style.display!=='none')slate.style.display='none'}
