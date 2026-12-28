@@ -3,7 +3,7 @@
    Each element enters on its own, holds, and leaves on its own, and the next beat starts arriving
    while the last one is still leaving. Every style here is a pure function of the playhead T. */
 var OUT=650,OVB=0,GAP=180,T=0,total=0,started=false,INTRO=3600,introCur=0,lenis=null,lastT=0;
-var TV=0,HOOKS=[],PMX=-999,PMY=-999;
+var TV=0,HOOKS=[],SWARM={u:0,t0:0,mode:'',sg:null},PMX=-999,PMY=-999;
 var NZ=null;try{if(window.SimplexNoise)NZ=new SimplexNoise('raghav')}catch(e){NZ=null}
 var stage=$('#stage'),fadeEl=$('#fade'),hudTc=$('#hTc'),progI=$('#progI'),trackEl=$('#track'),hintEl=$('#hint'),agLayer=$('#agents');
 function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
@@ -34,6 +34,11 @@ function segFree(a,t0,t1){return AGS[a].segs.every(function(s){return s.t1<t0-12
 var agRR=0;
 function pickAg(t0,t1){for(var k=0;k<6;k++){var a=(agRR+k)%6;if(segFree(a,t0,t1)){agRR=a+1;return a}}return -1}
 var EXD=[[1,-1],[-1,-1],[1,1],[-1,1],[0,-1],[0,1]];
+function swarmPos(ai,now,W,H){
+  if(SWARM.mode==='line'){var gap=Math.min(150,W/7);return{x:W/2+(ai-2.5)*gap-30,y:H*.7+Math.sin(now*.003+ai*.9)*5}}
+  var cx=PMX>-900?PMX:W/2,cy=PMY>-900?PMY:H/2,an=now*.0013*(ai%2?1:-1.2)+ai*1.047,r=58+ai*16+Math.sin(now*.002+ai)*10;
+  return{x:cx+Math.cos(an)*r,y:cy+Math.sin(an)*r*.8}
+}
 function agentsFrame(dt,now){
   var W=innerWidth,H=innerHeight;
   /* where every cursor wants to be is worked out first, and only then is anything moved, so the browser lays out the page once a frame */
@@ -54,7 +59,10 @@ function agentsFrame(dt,now){
       else if(prev&&gp<420){var q=prev.fn(prev.t1),f=gp/420;tgt={x:q.x+EXD[ai][0]*420*f*f,y:q.y+EXD[ai][1]*300*f*f};op=1-f;sg=prev}
     }
     /* an override (a.ovr) takes a cursor out of the script for a while: see 35-gags.js */
-    var lock=null;if(a.ovr){var oo=a.ovr;if((oo.u&&now>oo.u+450)||!oo.on())a.ovr=null;else{tgt=oo.fn();op=oo.u&&now>oo.u?1-(now-oo.u)/450:1;sg=oo.sg;act=oo.sg;if(oo.lock&&!oo.u)lock=oo}}
+    var lock=null;if(a.ovr){var oo=a.ovr;if(oo.u&&now>oo.u+450)a.ovr=null;else if(!oo.on||oo.on()){tgt=oo.fn();op=oo.u&&now>oo.u?1-(now-oo.u)/450:1;sg=oo.sg;act=oo.sg.grab?oo.sg:null;if(oo.lock&&!oo.u)lock=oo}}
+    if(SWARM.u&&now<SWARM.u+450){
+      tgt=swarmPos(ai,now,W,H);op=now<SWARM.u?clamp((now-SWARM.t0)/300,0,1):1-clamp((now-SWARM.u)/450,0,1);sg=SWARM.sg[ai];act=null;lock=null;
+      if(SWARM.mode==='line'&&!a.bw&&now>SWARM.t0+700+ai*150){a.bw=1;a.spinT=now;a.spinDeg=360;a.spinDur=800;a.pulseT=now}}
     a.w={tgt:tgt,op:op,sg:sg,act:act,lock:lock};
   });
   AGS.forEach(function(a,ai){
@@ -90,7 +98,7 @@ function agentsFrame(dt,now){
     var gb=!!(sg&&sg.grab&&act);if(gb!==a.grab){a.grab=gb;a.el.classList.toggle('grab',gb)}
     a.rg.style.opacity=gb?(.85*op).toFixed(2):0;a.rg.style.transform='translate(-50%,-50%) rotate('+(now*.32%360).toFixed(1)+'deg) scale('+(gb?1:.4)+')';
     if(sg){
-      var lab=sg.label;if(a.lab!==lab){a.lab=lab;a.tag.textContent=lab;a.tag.classList.remove('pop');void a.tag.offsetWidth;a.tag.classList.add('pop')}
+      var lab=a.quip&&now<a.quip.u?a.quip.t:sg.label.replace(/^!/,'');if(a.lab!==lab){a.lab=lab;a.tag.textContent=lab;a.tag.classList.toggle('big',lab==='Beat you to it :)');a.tag.classList.remove('pop');void a.tag.offsetWidth;a.tag.classList.add('pop')}
       var shp=sg.shape||shapeOf(sg.label);
       if(shp!==a.shp){a.shp=shp;var ss=a.cu.children;for(var si=0;si<ss.length;si++)ss[si].classList.toggle('on',ss[si].classList.contains(shp))}
       var cu=0;
@@ -175,16 +183,15 @@ function fixed(a,t0,t1,fn,o){if(segFree(a,t0,t1))seg(a,t0,t1,fn,o);else{var k=pi
 /* Every beat has a name (nm): the scroll cue shows it as "Next: ...". Keep one idea per beat, and keep the film short. */
 /* ---------------- Intro ---------------- */
 bt({id:'hello',nm:'Hello',chap:'Intro',dur:4600,cls:'pl',
-  html:'<div class="vz hero" data-viz="hero" data-fx="fade"></div>'+hd('Hi.|I am [[Rgah]]Raghav.','xl')+as('A student from Bengaluru. This is a short film about what I make and how I make it. Your scroll plays it.')+(SITE.resume?'<div class="endb pg" data-fx="rise"><a class="btn" data-run="resume" href="'+esc(SITE.resume)+'" target="_blank" rel="noopener">Normal resume</a></div>':'')});
+  html:'<div class="vz hero" data-viz="hero" data-fx="fade"></div>'+hd('Hi.|I am [[Rgah]]Raghav.','xl')+as('Student. Bengaluru. Makes things. One of them is not built yet. This is a short film. Your scroll plays it.')+(SITE.resume?'<div class="endb rsm" data-fx="rise"><a class="btn" href="'+esc(SITE.resume)+'" target="_blank" rel="noopener">[ JUST GIVE ME THE RESUME ]</a></div>':'')});
 
 /* ---------------- How I work ---------------- */
-bt({nm:'How I work',chap:'How I work',dur:4400,cls:'pl',obj:'system',html:hd('~I design the system.|Then AI builds it[[ (mostly)]].','md')+as('I decide what it should do. AI tools write most of the code.')});
-bt({nm:'Who does what',chap:'How I work',dur:5000,cls:'split',viz:'orch',html:vz('orch')+'<div class="tx">'+hd('~One AI plans.|Others build.','md')+as('Their work gets checked against the source. Then I make the final call.')+'</div>',
+bt({nm:'How I work',chap:'How I work',dur:4400,cls:'pl',obj:'system',html:hd('~I design the system.|Then AI builds it[[ (mostly)]].','md')+as('My ideas come faster than I can type. So the cursors type now. Like that one.')});
+bt({nm:'Who does what',chap:'How I work',dur:5000,cls:'split',viz:'orch',html:vz('orch')+'<div class="tx">'+hd('~One AI plans.|Others build.','md')+as('A small company. Everyone is a model except me.')+'</div>',
   ag:function(b){holdIn(b,2600,b.dur-OUT-100,function(a){var q=null;a.pk.forEach(function(m){if(m.visible)q=m});return q?[q,[0,0,0]]:[a.man,[0,0,0]]},'CARRYING TASK')}});
-/* the AI runs out half way through the job. It plays by itself and never blocks the scroll. The button is in 35-gags.js */
-bt({id:'limit',nm:'Usage limit reached',chap:'How I work',dur:4600,settle:2600,cls:'pc lm',
-  html:'<div class="lim" data-fx="scale"><div class="lb"><span class="lw"><i></i><i></i><i></i></span><b>CLAUDE.EXE</b><span class="lt">USAGE 100%</span></div><div class="lc"><div class="lzz"><i>z</i><i>z</i><i>Z</i></div><p class="l1">Usage limit reached.</p><p class="l2">The AI thought so hard that it ran out of thoughts.</p><div class="lrow"><div><span>Resets in</span><b class="lck">04:52:00</b></div><div class="lm2"><span>Thoughts left <em>0%</em></span><i class="lbar"><i></i></i></div></div><div class="lbt"><button type="button" class="btn lwait">Wait 4 hr 52 min</button><button type="button" class="btn pri" data-run="limit">Use a free model</button></div><p class="lh">Pick one. Or just scroll on.</p></div></div>',
-  ag:function(b){var w=$('.lim',b.el);seg(5,b.start+1300,b.start+b.dur-OUT-60,function(){var r=R(w);return{x:r.left+r.width*.5,y:Math.max(66,r.top-46)}},{label:'OUT OF THOUGHTS. SLEEPING'})}});
+/* the usage limit window takes over this whole beat, see LIM in 35-gags.js */
+bt({id:'limit',nm:'Usage limit reached',chap:'How I work',dur:2300,settle:260,cls:'pc',html:''});
+bt({nm:'The check',chap:'How I work',dur:4600,cls:'pl',html:kk('The check')+hd('Everything gets checked|against the source.','md')+as('Once a model got a chip pin layout wrong. The datasheet snitched. I make the final call. Management material, apparently.')});
 bt({nm:'Plan, direct, test',chap:'How I work',dur:3800,cls:'pc',html:'<div class="pdt"><b data-fx="rise">Plan.</b><b data-fx="rise">Direct.</b><b data-fx="rise">Test.</b></div>'+as('Then find what broke, and go round again.'),
   ag:function(b){var L=['PLANNING','DIRECTING','TESTING'];$$('.pdt b',b.el).forEach(function(w,i){var t0=b.start+GAP+i*300+500;fixed(i+1,t0,b.start+b.dur-OUT-80,atEl(w,.42,-.12),{label:L[i],clicks:[t0+200]})})}});
 
@@ -194,19 +201,19 @@ function proj(id,label,line,note,rv,chap){
   bt({nm:p.name,chap:chap||'Projects',dur:5000,cls:'split'+(rv?' rv':''),viz:id,html:vz(id)+'<div class="tx">'+kk(label)+hd(p.name+'.')+sy(line)+as(note)+'<div class="meta">'+sta(p)+'</div>'+ghb(p)+'</div>'});
 }
 proj('zerobloat','Project 1 of 5, the newest','A study app. My school uses it for teaching.','Lessons, curves you can drag and practice questions. It works with no internet.');
-proj('blackbook','Project 2 of 5','Digital SAT practice, offline.','A test room and a notebook of your mistakes. Not affiliated with the College Board.',true);
-proj('takt','Project 3 of 5','Hold a key. Talk. Text appears.','It works in any app, and takes out most of your "um"s.');
+proj('blackbook','Project 2 of 5','Digital SAT practice, offline.','Your laptop is now an exam hall. You double-click, it opens. Revolutionary. Not affiliated with the College Board.',true);
+proj('takt','Project 3 of 5','Hold a key. Talk. Text appears.','It works in any app and deletes your "um"s. Most of them. It is not a miracle worker.');
 proj('ironcurtain','Project 4 of 5','A Cold War game for a history class.','Each team runs a country. It is built on Open Historia, a simulation I did not make.',true);
-proj('scrub','Project 5 of 5','A music player with a wheel that clicks back.','It is a design, not a finished thing. It has played zero songs.');
+proj('scrub','Project 5 of 5','A music player with a wheel that clicks back.','Designed. Not built. Not powered on. Please do not ask it to play music.');
 
 /* ---------------- Cardinal, the F1 in Schools team. This scene is its own title card ---------------- */
-bt({nm:'Cardinal, F1 in Schools',chap:'Cardinal',nocard:true,dur:4600,cls:'pl',obj:'car',html:kk('My team')+hd('Cardinal.|~F1 in Schools.')+as('Students design and race small model F1 cars (also called STEM Racing). My team built the car. I do brand, sponsors, budget and two websites.')});
+bt({nm:'Cardinal, F1 in Schools',chap:'Cardinal',nocard:true,dur:4600,cls:'pl',obj:'car',html:kk('My team')+hd('Cardinal.|~F1 in Schools.')+as('Students design and race small model F1 cars (also called STEM Racing). My team built the car. I do brand, sponsors, budget and two websites. I just make the cars look famous.')});
 bt({nm:'The national final',chap:'Cardinal',dur:5200,cls:'pn rv',html:nm(2,'nd')+'<div class="cap">'+hd('at the F1 in Schools|national final.','md')+sy('In a country of almost 1.5 billion people.')+as('That is a joke. Most of them did not enter. You can laugh.')+'</div>'});
 proj('cardsite','For Cardinal, 1 of 2','The team\'s public site.','For visitors and sponsors. You can turn each car around in 3D.',false,'Cardinal');
-proj('overture','For Cardinal, 2 of 2','Where the team plans parts, budget and sponsors.','It has a chat assistant. It is switched off, and the screen says so.',true,'Cardinal');
+proj('overture','For Cardinal, 2 of 2','Where the team plans parts, budget and sponsors.','It has a chat assistant. It is switched off. The screen says so. Honesty is a feature.',true,'Cardinal');
 
 /* ---------------- About me ---------------- */
-bt({id:'gantt',nm:'What I have done',chap:'About me',dur:5200,settle:3600,cls:'pg',html:'<div class="gt">'+hd('What I have done|~since 2022.','md')+'<div class="g-wrap" data-fx="rise"><div class="g-rows"></div><div class="g-ax"><div></div><div class="gAx"></div></div></div></div>',
+bt({id:'gantt',nm:'What I have done',chap:'About me',dur:5200,settle:3600,cls:'pg',html:'<div class="gt">'+hd('What I have done|~since 2022.','md')+'<div class="wide">'+as('Eight things, in order. Two bodies of work. One tired guy.')+'</div><div class="g-wrap" data-fx="rise"><div class="g-rows"></div><div class="g-ax"><div></div><div class="gAx"></div></div></div></div>',
   setup:function(b){
     var el=b.el,D0=new Date(2022,5,1),D1=new Date(2026,11,31),now=new Date(),floor=new Date(2026,10,6),today=now>floor?now:floor;
     function pos(d){return clamp((d-D0)/(D1-D0)*100,0,100)}
@@ -227,11 +234,12 @@ bt({id:'gantt',nm:'What I have done',chap:'About me',dur:5200,settle:3600,cls:'p
   },
   ag:function(b){b.bars.forEach(function(x,i){if(i%2)return;var t0=b.start+950+i*170,a=pickAg(t0-200,t0+1000);if(a<0)return;seg(a,t0-200,t0+1000,function(){var r=R(x);return{x:r.right,y:r.top+r.height/2}},{label:'DRAWING',grab:true,clicks:[t0]})})}});
 
-bt({nm:'What next',chap:'About me',dur:4400,cls:'pc',obj:'cap',html:hd('~Applying for design and|technology degrees.','md')+as('I am in school at Isha Home School, Coimbatore: Maths, AI, History, Economics and English for the ISC.')});
+bt({nm:'What next',chap:'About me',dur:4400,cls:'pc',obj:'cap',html:hd('~Applying for design and|technology degrees.','md')+as('I am at Isha Home School, Coimbatore: Maths, AI, History, Economics and English for the ISC. Admissions officers: hi. Please keep scrolling.')});
+bt({nm:'Work with me',chap:'About me',dur:4200,cls:'pc',html:hd('I will work for [[money]]free.','xl')+as('Not a typo. Unpaid work and internships, yes please.')});
 
 /* ---------------- Contact ---------------- */
-var AUTOCOPY=null; /* set in 40-extras.js */
-bt({id:'contact',nm:'Contact',chap:'Contact',dur:5600,settle:4000,cls:'pl end',last:true,html:hd('~Got a real [[probelm]]problem?|Email me.')+as('I am open to unpaid work and internships.')+'<div class="mail" data-fx="rise"'+D(1500)+'><code class="mailTxt"></code></div><div class="endb pg" data-fx="rise"'+D(1900)+'><button type="button" class="btn pri" data-end="copy">Copy email</button><a class="btn" href="mailto:'+esc(SITE.email)+'">Write to me</a>'+(SITE.resume?'<a class="btn" href="'+esc(SITE.resume)+'" target="_blank" rel="noopener">Normal resume</a>':'')+'<button type="button" class="btn" data-end="again">Back to the start</button></div>',
+var COPYWAIT=function(){return false},AUTOCOPY=null; /* set in 40-extras.js */
+bt({id:'contact',nm:'Contact',chap:'Contact',dur:5600,settle:4000,cls:'pl end',last:true,html:hd('~Got a real [[probelm]]problem?|Email me.')+as('Email is the best way to reach me. Carrier pigeons keep getting lost.')+'<div class="mail" data-fx="rise"'+D(1500)+'><code class="mailTxt"></code></div><div class="endb pg" data-fx="rise"'+D(1900)+'><button type="button" class="btn pri" data-end="copy">Copy email</button><a class="btn" href="mailto:'+esc(SITE.email)+'">Write to me</a>'+(SITE.resume?'<a class="btn" href="'+esc(SITE.resume)+'" target="_blank" rel="noopener">Normal resume</a>':'')+'<button type="button" class="btn" data-end="again">Back to the start</button></div>',
   setup:function(b){
     var code=$('.mailTxt',b.el),em=SITE.email;b.code=code;b.tcv=typeCurve(em.length);b.TS=b.start+2000;b.TD=em.length*55;b.clickT=b.TS+b.TD+500;b.btn=$('[data-end=copy]',b.el);b.done=false;code.style.minWidth=em.length+'ch';
     b.upd=function(){
@@ -242,7 +250,9 @@ bt({id:'contact',nm:'Contact',chap:'Contact',dur:5600,settle:4000,cls:'pl end',l
     };
   },
   ag:function(b){
-    fixed(3,b.clickT-700,b.clickT+1500,atEl(b.btn,.5,.5),{label:'COPY EMAIL',clicks:[b.clickT]});
+    var t3=b.clickT-800,t4=b.start+b.dur+10,k=segFree(3,t3,t4)?3:pickAg(t3,t4);if(k<0)k=3;
+    seg(k,t3,t4,atEl(b.btn,innerWidth<860?.12:.84,.62),{label:'CLICKING',clicks:[b.clickT]});
+    Object.defineProperty(AGS[k].segs[AGS[k].segs.length-1],'label',{get:function(){return T<b.clickT?'CLICKING':COPYWAIT()?'TAP ANYWHERE':'!Beat you to it :)'}});
     fixed(2,b.TS-300,b.TS+b.TD+300,function(){var r=R(b.code);return{x:r.left+r.width*b.tcv(clamp((T-b.TS)/b.TD,0,1)),y:r.top+r.height*.5}},{label:'TYPING',clicks:[b.TS]})}});
 
 /* ---------------- chapter cards: a title card between chapters. The title decodes from noise, a cursor draws the rule,
@@ -315,6 +325,7 @@ BEATS.forEach(function(b,i){
   var need=0;b.items.forEach(function(it){need=Math.max(need,it.d+it.din)});need=Math.max(need,b.settle||0)+(b.card?0:420);
   if(!b.card)b.dur=Math.max(b.dur,need+900+OUT+b.xmax+60);
   b.s=b.start+need;b.e=b.last?b.start+b.dur:b.start+b.dur-OUT-b.xmax-60;
+  if(b.id==='limit')b.e=b.s+1; /* the film waits at this exact moment until the window is dealt with */
 });
 total=BEATS[BEATS.length-1].start+BEATS[BEATS.length-1].dur;
 
@@ -334,7 +345,11 @@ function filmAt(y){
 function scrollFor(ms){for(var i=0;i<SC.length;i++)if(ms<=SC[i].e||i===SC.length-1)return (i+HOLDU*clamp((ms-SC[i].s)/(SC[i].e-SC[i].s),0,1)*(i===SC.length-1?.25/HOLDU:1))*STEP}
 function sceneAt(){var k=0;for(var i=0;i<SC.length;i++)if(T>=SC[i].start-200)k=i;return k}
 addEventListener('scroll',function(){var y=window.scrollY;if(y!==lastSY)sDir=y>lastSY?1:-1;lastSY=y;lastST=performance.now()},{passive:true});
+/* the usage limit window (LIM, 35-gags.js) holds the scroll here */
+function gated(){return !!LIM&&!LIM.open&&!LIM.passed}
+function gateY(){return Math.round((LIM.i+HOLDU*.5)*STEP)}
 function target(now){
+  if(gated()&&window.scrollY>gateY()+2){if(lenis)lenis.scrollTo(gateY(),{immediate:true,force:true});else window.scrollTo(0,gateY())}
   var f=filmAt(Math.max(0,window.scrollY)),idle=now-lastST>150;
   if(f.mv>0&&idle){if(!fin||fin.i!==f.i)fin={i:f.i,t:f.mv>(sDir>0?.3:.7)?SC[f.i+1].s:f.b.e};return fin.t}
   if(fin){var t=sDir>0?Math.max(f.t,fin.t):Math.min(f.t,fin.t);if(t===f.t)fin=null;return t}
@@ -598,6 +613,7 @@ function frame(now){
   var wN=11,nS=Math.max(1,Math.ceil(dt/.008)),hS=dt/nS;
   for(var si=0;si<nS;si++){TV+=(wN*wN*(TT-T)-2*wN*TV)*hS;T+=TV*hS}
   if(Math.abs(tgt-T)<.4&&Math.abs(TV)<6){T=tgt;TV=0}
+  if(gated()&&T>LIM.gate){T=LIM.gate;TV=0}
   if(T<0){T=0;TV=0}if(T>total){T=total;TV=0}
   var cutO=cutFrame(now);if(CUT&&!CUT.done){T=TT=lastT;TV=0}
   var dT=T-lastT;lastT=T;
@@ -627,6 +643,7 @@ function frame(now){
   stage.style.transform='translate3d('+camX.toFixed(2)+'px,'+camY.toFixed(2)+'px,0) rotate('+camR.toFixed(3)+'deg) skewY('+(-skw).toFixed(3)+'deg) scale('+camS.toFixed(4)+')';
   warm(now);tune(rdt);
   renderViews(dt);
+  if(LIM)LIM.frame();
   agentsFrame(dt,now);
   for(var hk2=0;hk2<HOOKS.length;hk2++)HOOKS[hk2](dt,now,dT);
   drawCF(now);
@@ -635,20 +652,21 @@ function frame(now){
   guide(tgt);
 }
 /* the way finding: where am I, how much is left, and what do I do now */
-var navA=$$('#nav button'),cueB=$('b',hintEl),cueS=$('span',hintEl),gk=-1,gon=null;
+var navA=$$('#nav button'),cueB=$('b',hintEl),cueS=$('span',hintEl),gk=-1,gon=null,glk=false;
 function guide(tgt){
   var k=sceneAt(),b=SC[k],on=started&&!CUT&&Math.abs(tgt-T)<160&&k<SC.length-1;
   if(k!==gk){gk=k;
     hudTc.textContent=(k+1)+' of '+SC.length;
     navA.forEach(function(a){if(a.getAttribute('data-c')===b.chap)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
     if(k<SC.length-1){cueB.textContent=k?'Scroll down':'Scroll down to play';cueS.textContent='Next: '+SC[k+1].nm}}
+  var lk=k===(LIM?LIM.i:-1)&&gated();if(lk!==glk){glk=lk;hintEl.classList.toggle('lock',lk);if(k<SC.length-1)cueB.textContent=lk?'Pick a button to go on':'Scroll down'}
   if(on!==gon){gon=on;hintEl.classList.toggle('on',on)}
 }
 /* only ever called from a click or a key */
 /* A jump further than the next scene is a cut: a short fade to black, then the new scene plays from its start.
    Rolling through everything in between would be a long blur. */
 var CUT=null;
-function goScene(i,now){i=clamp(i,0,SC.length-1);if(!now&&started&&!reduce&&Math.abs(i-sceneAt())>1)CUT={t0:performance.now(),i:i,done:false};else scrollToScene(i)}
+function goScene(i,now){i=clamp(i,0,SC.length-1);if(gated()&&i>LIM.i){LIM.passed=true;setTrack()}if(!now&&started&&!reduce&&Math.abs(i-sceneAt())>1)CUT={t0:performance.now(),i:i,done:false};else scrollToScene(i)}
 function cutFrame(now){
   if(!CUT)return 0;var u=now-CUT.t0;
   if(u>=200&&!CUT.done){CUT.done=true;CUT.t1=now;introCur=INTRO;scrollToScene(CUT.i);T=TT=lastT=SC[CUT.i].start;TV=0}
@@ -656,10 +674,12 @@ function cutFrame(now){
   var w=now-CUT.t1;if(w>=320){CUT=null;return 0}
   return 1-ease(w/320);
 }
+/* while the window blocks the scroll, the page simply ends there */
+function setTrack(){trackEl.style.height=(gated()?gateY()+VH+1:Math.round((SC.length-1+.3)*STEP+VH))+'px';if(lenis&&lenis.resize)lenis.resize()}
 function scrollToScene(i){var y=(clamp(i,0,SC.length-1)+(i?.06:0))*STEP;fin=null;if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else window.scrollTo(0,y)}
 function goChap(c){for(var i=0;i<SC.length;i++)if(SC[i].chap===c)return goScene(i)}
 function beatAt(id){for(var i=0;i<BEATS.length;i++)if(BEATS[i].id===id)return BEATS[i];return null}
-function jump(dir){goScene(sceneAt()+dir)}
+function jump(dir){var i=sceneAt()+dir;if(gated()&&i>LIM.i){LIM.nudge();return}goScene(i)}
 addEventListener('keydown',function(e){
   if(e.target&&(e.target.tagName==='BUTTON'||e.target.tagName==='INPUT'))return;
   if(e.key==='ArrowRight'){e.preventDefault();jump(1)}
@@ -690,11 +710,10 @@ if(reduce){
     rs();setTimeout(rs,500);setTimeout(rs,1500);addEventListener('resize',function(){setTimeout(rs,200)});
   });
 }else{
-  function setTrack(){trackEl.style.height=Math.round((SC.length-1+.3)*STEP+VH)+'px';if(lenis&&lenis.resize)lenis.resize()}
   setTrack();addEventListener('resize',function(){var k=sceneAt();if(layout()){setTrack();goScene(k,true)}});
   if(window.Lenis){try{lenis=new Lenis({lerp:.1,wheelMultiplier:1,smoothWheel:true})}catch(e){lenis=null}}
   requestAnimationFrame(frame);
   Promise.race([(document.fonts&&document.fonts.ready)||Promise.resolve(),new Promise(function(r){setTimeout(r,1800)})]).then(function(){setTimeout(function(){started=true},200)});
   window.__film={views:VIEWS,get T(){return T},get moving(){return !!CUT||Math.abs(goal-T)>2||Math.abs(TT-T)>2||Math.abs(TV)>10},total:total,scenes:SC.map(function(b){return{nm:b.nm,chap:b.chap,start:b.start,s:b.s,e:b.e}}),go:goScene,
-    snap:function(ms){started=true;introCur=INTRO;window.scrollTo(0,scrollFor(ms));T=TT=lastT=ms;TV=0;fin=null}};
+    snap:function(ms){started=true;if(gated()&&ms>LIM.gate+5){LIM.passed=true;setTrack()}introCur=INTRO;window.scrollTo(0,scrollFor(ms));T=TT=lastT=ms;TV=0;fin=null}};
 }

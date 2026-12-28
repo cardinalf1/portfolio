@@ -20,7 +20,7 @@
   /* copy the email. It happens by itself on the contact scene. Some browsers (iPhone above all) only allow it
      after a tap, so then it waits for the next tap anywhere. The button says Copied only when it really was. */
   var waiting=null,TAPS=['pointerup','touchend','keydown'];
-  TOAST=toast;
+  TOAST=toast;COPYWAIT=function(){return !!waiting};
   function copy(btn,auto){
     var em=SITE.email;
     function ok(){waiting=null;btn.textContent='Email copied';toast('My email is copied. Just paste it.',3200);CFB.push({k:'W',t0:performance.now(),n:90,v:.6,o:function(){var r=R(btn);return{x:r.left+r.width/2,y:r.top}}})}
@@ -32,6 +32,69 @@
   AUTOCOPY=function(on,btn){if(on)copy(btn,true);else{waiting=null;btn.textContent='Copy email'}};
   stage.addEventListener('click',function(e){var b=e.target.closest('[data-end]');if(!b)return;if(b.getAttribute('data-end')==='copy')copy(b);else if(reduce)window.scrollTo(0,0);else goScene(0)});
   if(reduce)return;
+
+
+  /* ---- small jokes. None of them change the film ---- */
+  var TITLE=document.title,endT2=false;
+  try{
+    console.log('%cRAGHAV BAHADUR // PORTFOLIO FILM','font:700 12px monospace;letter-spacing:.2em;color:#fff;background:#000;padding:6px 10px;border:1px solid #fff');
+    console.log('%cYou opened the console. The agents noticed.\nEmail: '+SITE.email,'font:12px/1.6 monospace;color:#8B8B93');
+  }catch(e){}
+  if(new Date().getHours()<5)$('#slL').textContent='It is late. This takes about two minutes.';
+  /* a paused film says so in the tab */
+  document.addEventListener('visibilitychange',function(){document.title=document.hidden?'Paused. The agents are waiting.':TITLE});
+  HOOKS.push(function(){var e=T>=total-50;if(e!==endT2&&!document.hidden){endT2=e;document.title=e?'Thanks for scrolling.':TITLE}});
+  /* copying anything but the email gets a note */
+  document.addEventListener('copy',function(){var sel=String(window.getSelection&&getSelection()||'');if(sel&&sel.indexOf(SITE.email)<0)toast('Copying is fine. Hiring is better.')});
+  /* nobody scrolling? an intern comes to check */
+  var lastIn=performance.now(),idleOn=false,IDL=['!STILL THERE?','!HELLO?','!SCROLL. PLEASE.','!WE GET PAID PER SCROLL','!(WE DO NOT GET PAID)','!FINE. I WILL WAIT.'];
+  ['wheel','pointerdown','keydown','touchstart','scroll'].forEach(function(n){addEventListener(n,function(){lastIn=performance.now();if(idleOn){idleOn=false;var a=AGS[5];if(a.ovr&&a.ovr.idle)a.ovr.u=performance.now()}},{passive:true})});
+  HOOKS.push(function(dt,now){
+    if(!started||idleOn||now-lastIn<9000||T>=total-50||(gated()&&T>=LIM.gate-5)||SWARM.u>now)return;
+    idleOn=true;var t0=now;
+    AGS[5].ovr={idle:1,fn:function(){var n2=performance.now(),k=Math.min(1,(n2-t0)/900);return{x:innerWidth*(1.05-.2*k)+Math.sin(n2*.0011)*30,y:innerHeight*.14+Math.cos(n2*.0013)*14}},on:function(){return true},
+      sg:{get label(){return IDL[Math.min(IDL.length-1,Math.floor((performance.now()-t0)/2200))]},clicks:[],grab:false,shape:null,frame:null}};
+  });
+  /* hidden: the Konami code, a few typed words */
+  var KON=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'],kon=0,typed='';
+  function swarm(mode,ms,labels){
+    var now=performance.now();SWARM.mode=mode;SWARM.t0=now;SWARM.u=now+ms;
+    SWARM.sg=AGS.map(function(a,i){a.bw=0;return{label:labels[i],clicks:[],shape:null,frame:null,grab:false}});
+  }
+  var WORDS={
+    sudo:function(){toast('Permission denied. Nice try.')},
+    hire:function(){toast('Rolling to contact.');goChap('Contact')},
+    opus:function(){toast('At your service. Within usage limits.')}
+  };
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;
+    var k=e.key;
+    var kk=k.length===1?k.toLowerCase():k;
+    kon=kk===KON[kon]?kon+1:(kk===KON[0]?1:0);
+    if(kon===KON.length){kon=0;swarm('mouse',8000,AGS.map(function(a,i){return i?'!0'+(i+1):'!FOLLOWING YOU'}));toast('Swarm mode. They like you.');}
+    if(k.length===1&&/[a-z]/i.test(k)){typed=(typed+k.toLowerCase()).slice(-8);for(var w in WORDS){if(typed.slice(-w.length)===w){typed='';WORDS[w]();break}}}
+  });
+
+  /* hidden: poke a cursor and it answers back */
+  var QUIPS=['I am working here','That tickles','Hands off the cursor','No, you click it','Still within limits','I saw that','Ask the other one','Back to work'],qi=0;
+  addEventListener('pointerdown',function(e){
+    var now=performance.now();
+    for(var i=0;i<AGS.length;i++){var a=AGS[i];if(a.op<.5)continue;
+      if(Math.hypot(e.clientX-a.x,e.clientY-a.y)<30){a.quip={t:QUIPS[qi++%QUIPS.length].toUpperCase(),u:now+1800};a.spinT=now;a.spinDeg=-360;a.spinDur=700;a.pulseT=now;break}}
+  },{passive:true});
+
+  /* hidden: keep scrolling after the end for a post-credits scene */
+  var endHits=0,endT=0,ty0=0;
+  function endPush(){
+    if(T<total-60)return;var now=performance.now();if(now-endT>2600)endHits=0;endT=now;
+    if(++endHits>=3&&now>SWARM.u+600){endHits=0;swarm('line',6500,['!THANKS','!FOR','!SCROLLING.','!SEE','!YOU','!SOON.']);setTimeout(function(){toast('No cursors were harmed in the making of this film.',3200)},1800)}
+  }
+  addEventListener('wheel',function(e){if(e.deltaY>0)endPush()},{passive:true});
+  addEventListener('touchstart',function(e){ty0=e.touches[0].clientY},{passive:true});
+  addEventListener('touchend',function(e){var t=e.changedTouches[0];if(t&&t.clientY<ty0-30)endPush()},{passive:true});
+  addEventListener('keydown',function(e){if(e.key==='PageDown'||e.key==='ArrowDown'||e.key==='End'||(e.key===' '&&!e.shiftKey))endPush()});
+
 
   /* section buttons, and the name goes back to the start */
   $$('#nav button').forEach(function(a){a.addEventListener('click',function(){goChap(a.getAttribute('data-c'))})});

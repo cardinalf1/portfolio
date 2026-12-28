@@ -369,42 +369,78 @@ html.static .endb{display:flex}
 @media (max-width:860px){#grain{animation:none;inset:0}#hRs i{display:none}#nav small{font-size:clamp(8.5px,2.3vw,11px)}}
 html.lite #grain,html.lite #vig{display:none}
 
-/* buttons that run away (35-gags.js) */
-.runb{position:relative;z-index:5;will-change:transform;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.runb .rl{display:inline-block}
-.btn.runb.loose,.btn.runb.loose:hover,.btn.runb.held,.btn.runb.held:hover{background:#fff;color:#000}
-.runb.held .rl{animation:held .18s linear infinite}
-@keyframes held{0%,100%{transform:none}25%{transform:translateX(-1.5px)}75%{transform:translateX(1.5px)}}
-.ck{position:absolute;width:0;height:0;pointer-events:none}
-.c0{left:0;top:0}.c1{right:0;top:0}.c2{left:0;bottom:0}.c3{right:0;bottom:0}
+/* the original usage limit window (35-gags.js) */
+#limit{position:fixed;left:50%;top:50%;width:min(92vw,900px);z-index:22;background:#000;border:1px solid #fff;box-shadow:0 0 0 1px #000,0 0 0 10px rgba(255,255,255,.06),0 50px 140px rgba(0,0,0,.95);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-50%);background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:28px 28px}
+#limit .lb{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line2);font:700 11px/1 var(--mono);letter-spacing:.14em;color:var(--mute)}
+#limit .lb b{color:#fff}
+#limit #limTag{margin-left:auto}
+#limit .lw{display:flex;gap:6px}#limit .lw i{width:9px;height:9px;border:1px solid var(--mute)}
+#limit .lc{position:relative;padding:clamp(18px,4vh,42px) clamp(18px,4vw,46px) clamp(16px,3vh,32px)}
+#limit .l0{margin:0 0 12px;font:500 clamp(10px,min(.8vw,1.5vh),13px)/1.4 var(--mono);letter-spacing:.22em;color:var(--mute)}
+#limit .l1{margin:0;font:800 clamp(2rem,min(6.4vw,10vh),5.8rem)/.95 var(--sans);letter-spacing:-.05em;color:#fff}
+#limit .l2{margin:14px 0 0;font:400 clamp(.85rem,min(1.35vw,2.3vh),1.2rem)/1.5 var(--mono);color:var(--soft);max-width:52ch;min-height:3em}
+#limit .lrow{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,44px);align-items:end;margin:clamp(14px,3.2vh,34px) 0}
+#limit .lclock span,#limit .lmeter span{display:block;font:500 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+#limit .lclock b{font:700 clamp(1.8rem,min(5vw,8vh),4.4rem)/1 var(--mono);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#limit .lmeter em{font-style:normal;color:#fff;margin-left:6px}
+#limit .lbar{display:block;height:14px;border:1px solid var(--line2);position:relative;overflow:hidden}
+#limit .lbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(-45deg,#fff 0 6px,#8B8B93 6px 12px);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+#limit.done .lbar i{width:100%}
+#limit .lbt{position:relative;display:flex;gap:12px;flex-wrap:wrap;z-index:2}
+#limit .lbt span{font:600 clamp(11px,.95vw,14px)/1 var(--mono);letter-spacing:.12em;border:1px solid var(--line2);padding:clamp(12px,2vh,18px) clamp(14px,1.6vw,22px);color:var(--mute);background:#000;user-select:none;-webkit-user-select:none}
+#limit .lbt span.b{border-color:#fff;color:#fff;position:relative;will-change:transform}
+#limit .lbt span.b.held{background:#fff;color:#000;animation:held .16s linear infinite}
+#limit.done .lbt span.a{text-decoration:line-through;opacity:.4}
+#limit.done .lbt span.b{background:#fff;color:#000}
+#limit .lh{margin:clamp(12px,2.4vh,22px) 0 0;font:700 clamp(11px,.95vw,14px)/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;min-height:1.4em}
+#limit.holding .lh{margin-top:clamp(38px,6vh,52px)}
+#limit .lh{transition:margin-top .35s cubic-bezier(.2,.8,.2,1)}
+#limit .lh.pop{animation:tgp .3s cubic-bezier(.2,.9,.3,1.3)}
+#limit .lf{margin:clamp(10px,2vh,20px) 0 0;font:400 11px/1.6 var(--mono);color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+#limit .lzz{position:absolute;right:clamp(18px,3vw,44px);top:clamp(14px,3vh,34px);font:700 22px/1 var(--mono);color:var(--mute)}
+#limit .lzz i{display:inline-block;font-style:normal;opacity:0;animation:zz 2.4s ease-in-out infinite}
+#limit .lzz i:nth-child(2){animation-delay:.6s;font-size:28px}#limit .lzz i:nth-child(3){animation-delay:1.2s;font-size:36px}
+@keyframes zz{0%{opacity:0;transform:translate(0,10px)}30%{opacity:1}100%{opacity:0;transform:translate(14px,-26px)}}
+#limit.done .lzz{display:none}
+#limit.gate .lbt span{cursor:pointer;touch-action:manipulation}
+#limit .lbt span:focus-visible{outline:1px solid #fff;outline-offset:3px}
+#limit.shk .lc{animation:limshk .36s linear}
+@keyframes limshk{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){#limit.shk .lc,#limit .lzz i,#limit .lbt span.b.held{animation:none}}
+html.static #cf,html.static #limit{display:none}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  #limit .lrow{grid-template-columns:1fr}
+}
 
-/* the usage limit window */
-.lim{width:min(100%,820px);text-align:left;background:#000;border:1px solid #fff;box-shadow:0 0 0 8px rgba(255,255,255,.06)}
-.lim .lb{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line2);font:700 12px/1 var(--mono);color:var(--soft)}
-.lim .lb b{color:#fff}.lim .lt{margin-left:auto}
-.lim .lw{display:flex;gap:6px}.lim .lw i{width:9px;height:9px;border:1px solid var(--mute)}
-.lim .lc{position:relative;padding:clamp(18px,3.6vh,38px) clamp(18px,3.6vw,42px)}
-.lim .l1{margin:0;padding-right:54px;font:800 clamp(2rem,min(5.6vw,9vh),4.8rem)/.98 var(--sans);letter-spacing:-.05em;color:#fff}
-.lim .l2{margin:12px 0 0;font:400 clamp(.95rem,min(1.25vw,2.3vh),1.25rem)/1.5 var(--mono);color:var(--soft);min-height:3em}
-.lim .lrow{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,44px);align-items:end;margin:clamp(12px,2.6vh,28px) 0}
-.lim .lrow span{display:block;font:500 13px/1 var(--mono);color:var(--mute);margin-bottom:9px}
-.lim .lck{font:700 clamp(1.6rem,min(4vw,6.4vh),3.4rem)/1 var(--mono);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.lim em{font-style:normal;color:#fff}
-.lim .lbar{display:block;height:14px;border:1px solid var(--line2);position:relative;overflow:hidden;margin-bottom:6px}
-.lim .lbar i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:repeating-linear-gradient(-45deg,#fff 0 6px,#8B8B93 6px 12px);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
-.lim.done .lbar i{transform:none}
-.lim .lbt{display:flex;gap:12px;flex-wrap:wrap}.lim .btn{pointer-events:auto;position:relative}
-.lim .lh{margin:16px 0 0;font:500 14px/1.4 var(--mono);color:#fff;min-height:1.4em}
-.lim .lh.pop{animation:tgp .3s cubic-bezier(.2,.9,.3,1.3)}
-.lim.done .lwait{text-decoration:line-through;opacity:.45}
-.lim .lzz{position:absolute;right:20px;top:16px;font:700 20px/1 var(--mono);color:var(--mute)}
-.lim .lzz i{display:inline-block;font-style:normal;opacity:0;animation:zz 2.6s ease-in-out infinite}
-.lim .lzz i:nth-child(2){animation-delay:.6s;font-size:25px}.lim .lzz i:nth-child(3){animation-delay:1.2s;font-size:31px}
-@keyframes zz{0%{opacity:0;transform:translate(0,10px)}30%{opacity:1}100%{opacity:0;transform:translate(12px,-22px)}}
-.lim.done .lzz,.bt:not(.on) .lzz{display:none}
-.lim.shk .lc{animation:limshk .36s linear}
-@keyframes limshk{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-@media (max-height:500px) and (orientation:landscape){.lim .l2{min-height:0}.lim .lrow{margin:8px 0}.lim .lc{padding:12px 18px}.lim .lb{padding:8px 14px}.lim .lh{margin-top:8px}.lim .l1{font-size:1.9rem}}
+@keyframes held{0%,100%{translate:0}25%{translate:-2px}75%{translate:2px}}
+.ag .tg.big{font:800 17px/1 var(--mono);letter-spacing:.14em;padding:9px 15px;border:1px solid #fff;box-shadow:0 0 0 3px #000,0 0 26px rgba(255,255,255,.55);left:30px;top:30px}
+.ag.fl .tg.big{left:auto;right:30px}
+/* the resume button that runs away */
+.endb.rsm{justify-content:flex-start;margin-top:clamp(14px,2.6vh,28px)}html.static .endb.rsm{display:flex}
+.rsm a{position:relative;z-index:5;will-change:transform;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.btn.runaway.held,.btn.runaway.held:hover{background:#fff;color:#000;border-color:#fff}
+.runaway .ck{position:absolute;width:0;height:0;pointer-events:none}
+.runaway .a1{left:0;top:0}.runaway .a2{right:0;top:0}.runaway .a3{left:0;bottom:0}.runaway .a4{right:0;bottom:0}
+/* while the window blocks the scroll the cue says so */
+#hint.lock{grid-template-columns:auto}#hint.lock svg{display:none}#hint.lock{padding-left:16px}
+#limit .lbt span{letter-spacing:.04em;font-size:clamp(13px,.95vw,15px);min-height:44px;display:inline-flex;align-items:center}
+#limit .lf,#limit .l0,#limit .lclock span,#limit .lmeter span{font-size:12px;letter-spacing:.04em}
+#limit .lh{letter-spacing:.04em;font-size:clamp(13px,.95vw,15px)}
+.wide{display:block}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  .wide{display:none}
+  /* centred between the top bar and the cue */
+  #limit{top:calc(50% - 37px)}#limit .lc{padding:18px}
+  #limit .lrow{grid-template-columns:auto 1fr;gap:18px;margin:14px 0}#limit .l1{font-size:clamp(1.8rem,9vw,3rem);padding-right:50px}
+  #limit .l2{min-height:3em;margin-top:8px}#limit .lbt{gap:10px}
+}
+@media (max-width:860px) and (max-height:640px){#limit .l0,#limit .lf{display:none}#limit .lb{padding:9px 14px}#limit .lc{padding:14px}#limit .lrow{margin:10px 0}#limit .lbt span{min-height:40px;padding:8px 12px}#limit .l1{font-size:1.7rem}#limit .l2{font-size:.85rem}#limit .lh{margin-top:10px}#limit.holding .lh{margin-top:32px}#limit .lclock b{font-size:1.5rem}}
+@media (max-height:500px) and (orientation:landscape){#limit{top:calc(50% - 4px);width:min(76vw,620px)}#limit .l2{min-height:0}#limit .lrow{margin:6px 0}}
+/* the toast sits above the cue */
 #hint.on~#toast{bottom:92px}@media (max-width:860px),(max-aspect-ratio:1/1){#hint.on~#toast{bottom:140px}}
+/* "Normal resume" on wide screens, "Resume" on phones */
 #hRs u{text-decoration:none;display:none}@media (max-width:860px){#hRs u{display:inline}}
-html.static .lim .lbt,html.static .lim .lh,html.static .lim .lzz{display:none}
+@media (min-width:861px) and (min-height:501px){#limit{top:calc(50% - 22px)}#limit .l1{font-size:clamp(2rem,min(5vw,8.4vh),3.6rem)}}
+.bt.end .bi>*{flex-shrink:0}
+@media (max-width:860px){.ag .tg.big{font-size:14px;letter-spacing:.06em;padding:8px 12px;left:26px;top:26px}}
+@media (max-height:500px) and (orientation:landscape){.ag .tg.big{top:-40px}}
