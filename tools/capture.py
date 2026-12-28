@@ -12,7 +12,7 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={'width': 1440, 'height': 900})
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('file://' + os.path.join(root, 'dist', 'index.html'))
+    pg.goto('file://' + os.path.join(root, 'dist', 'film.html') + '?film')
     pg.wait_for_timeout(1500)
     for t in times:
         pg.evaluate(f'window.__film.snap({t})')
