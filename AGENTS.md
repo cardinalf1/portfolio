@@ -15,8 +15,9 @@ Read README.md and CONTENT.md first. Build with `python3 build.py`. Never edit `
 
 ## What the site is
 - One page, `dist/index.html`: a short film that plays with the viewer's own scroll, on phones and laptops alike. A flat normal page was tried on 28 Dec 2026 and Raghav rejected it. Do not bring it back.
-- It is about Raghav and how he works. No intern jokes, no start screen, no achievements, no sound, nothing that blocks the scroll. Two gags are in on purpose, both in `35-gags.js`: the usage limit window and the `Normal resume` button run away twice and are then caught by the cursors. Both can be ignored by scrolling on, and the top bar always has a plain resume link. The film stays short: 17 scenes, about 100 seconds.
-- It has to explain itself to someone who has never seen it. The scroll cue (`#hint`) always says what to do and names the next scene, the counter says `5 of 17`, and the five section buttons (`#nav`) jump. On phones they sit at the bottom, on wide screens at the top.
+- It is about Raghav and how he works, with the humor of the first version (28 Dec 2026: "Keep all the humor from before"). Do not tone the jokes down. The start screen, the achievements, the sound, the commentary and the "Meet the interns" and credits scenes stay out. The film stays short: 19 scenes.
+- Two gags are the originals, on purpose, both in `35-gags.js`. (1) The usage limit window (`LIM`, `#limit`) BLOCKS THE SCROLL (`gated()`, `gateY()`, the page simply ends there) until the free model button is caught and clicked. It then stays open for the visit (`sessionStorage.limOpen`). The section buttons may jump past it (`LIM.passed`), so nobody is locked out of the contact page. (2) `[ JUST GIVE ME THE RESUME ]` on the first scene runs away three times, is pinned by four cursors, breaks free after 3 seconds and is pinned again. The top bar always has a plain resume link.
+- It has to explain itself to someone who has never seen it. The scroll cue (`#hint`) always says what to do and names the next scene, the counter says `5 of 19`, and the five section buttons (`#nav`) jump. On phones they sit at the bottom, on wide screens at the top.
 - `film.html` and `30s.html` are old addresses. Both are `src/moved.html`, which redirects to the front page.
 
 ## Architecture
@@ -29,7 +30,7 @@ Read README.md and CONTENT.md first. Build with `python3 build.py`. Never edit `
 - `itemFx` and `charsFx` compute every element's style from `T` and only write when it changes. Each visible beat also drifts toward the camera, the stage has handheld noise (`NZ`, simplex-noise) and the tunnel behind moves with the scroll.
 - A beat can define `setup(b)`, `each(b,local)`, `upd()` (called every frame) and `ag(b)` for custom cursor work. `HOOKS` holds per-frame callbacks from `40-extras.js`.
 - Agents (`AGS`, six) are spring driven cursors. Script them with `seg(agent, t0, t1, fn, {label, grab, clicks, frame, shape})`, or `pickAg(t0,t1)` for any free one. `FX` holds the cursor actions inside each project's 3D scene (`holdIn`, `projObj`).
-- Everything must be reversible: state is a pure function of `T`. Wall clock state is allowed only for overlays that never change the film: confetti, the clipboard, toasts, the cue.
+- Everything must be reversible: state is a pure function of `T`. Wall clock state is allowed only for overlays that never change the film: confetti, the clipboard, toasts, the cue, the two gags and the hidden jokes in `40-extras.js` (`a.ovr`, `SWARM`, `a.quip`).
 - 3D scene timelines are seeked by `renderViews`.
 - 3D is frameless: each model draws on a transparent layer (`.gll`) that covers the whole beat and a bit beyond, so nothing clips. The empty cell in the layout (`.vz`, `.ob`, `.ic`) only marks where the model sits; `v.aim` shifts the camera onto that cell and sizes the model to it times `k` in `VZ`.
 
