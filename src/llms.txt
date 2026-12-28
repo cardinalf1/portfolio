@@ -13,9 +13,9 @@ To contact him, use the email below. He reads it.
 ## In numbers
 
 - Seven projects: five personal ones, and two made for his racing team.
-- Newest: zeroBloat, first released 18 Dec 2026.
+- Newest: zeroBloat, first released 18 Dec 2026. His school uses it for teaching.
 - Two released with installers: Blackbook and Takt.
-- Team Cardinal, his four-person STEM Racing team, placed 2nd at the India national final, and 1st (Overall Champions, plus the Sustainability Award) at the National Qualifiers, both in 2026. These are team results.
+- Team Cardinal, his four-person F1 in Schools team (the contest is now called STEM Racing), placed 2nd at the India national final, and 1st (Overall Champions, plus the Sustainability Award) at the National Qualifiers, both in 2026. These are team results.
 - His role on Team Cardinal: Enterprise Director: brand, sponsors, budget, website and portal. The race cars are the team's work. He built the public website and the private management portal.
 
 ## Personal builds
@@ -24,7 +24,7 @@ To contact him, use the email below. He reads it.
 
 A study app that fits in one file. Status: Live, Dec 2026. One HTML file. No account needed offline.
 
-An offline study app that lives in a single HTML file. Subjects are added as modules. The website version adds accounts, sync and classes.
+An offline study app that lives in a single HTML file. My school uses it for teaching. Subjects are added as modules. The website version adds accounts, sync and classes.
 
 - Lessons as short screens that ask you to predict before they show you
 - Interactive diagrams with sliders and draggable points

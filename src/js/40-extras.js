@@ -17,12 +17,18 @@
       .add({targets:toastEl,opacity:[0,1],translateY:[14,0],translateX:['-50%','-50%'],duration:450})
       .add({targets:toastEl,opacity:[1,0],translateY:[0,-8],translateX:['-50%','-50%'],duration:420,easing:'easeInQuad'},(ms||2200));
   }
-  function copy(btn){
+  /* copy the email. It happens by itself on the contact scene. Some browsers (iPhone above all) only allow it
+     after a tap, so then it waits for the next tap anywhere. The button says Copied only when it really was. */
+  var waiting=null,TAPS=['pointerup','touchend','keydown'];
+  function copy(btn,auto){
     var em=SITE.email;
-    function ok(){toast('Email copied');CFB.push({k:'W',t0:performance.now(),n:90,v:.6,o:function(){var r=R(btn);return{x:r.left+r.width/2,y:r.top}}})}
-    function old(){try{var ta=document.createElement('textarea');ta.value=em;ta.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(ta);ta.select();var r=document.execCommand('copy');document.body.removeChild(ta);if(r)ok();else toast(em,4000)}catch(e){toast(em,4000)}}
+    function ok(){waiting=null;btn.textContent='Email copied';toast('My email is copied. Just paste it.',3200);CFB.push({k:'W',t0:performance.now(),n:90,v:.6,o:function(){var r=R(btn);return{x:r.left+r.width/2,y:r.top}}})}
+    function no(){if(auto){waiting=btn;toast('Tap anywhere to copy my email.',3500)}else toast(em,4000)}
+    function old(){try{var ta=document.createElement('textarea');ta.value=em;ta.readOnly=true;ta.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(ta);ta.select();var r=document.execCommand('copy');document.body.removeChild(ta);if(r)ok();else no()}catch(e){no()}}
     try{navigator.clipboard.writeText(em).then(ok,old)}catch(e){old()}
   }
+  TAPS.forEach(function(n){addEventListener(n,function(e){var b=waiting;if(!b||(e.target.closest&&e.target.closest('[data-end=copy]')))return;waiting=null;copy(b,true)},{passive:true})});
+  AUTOCOPY=function(on,btn){if(on)copy(btn,true);else{waiting=null;btn.textContent='Copy email'}};
   stage.addEventListener('click',function(e){var b=e.target.closest('[data-end]');if(!b)return;if(b.getAttribute('data-end')==='copy')copy(b);else if(reduce)window.scrollTo(0,0);else goScene(0)});
   if(reduce)return;
 

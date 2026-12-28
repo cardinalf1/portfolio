@@ -356,3 +356,9 @@ html.static .endb{display:flex}
   .bt.obj.pc .bi{flex-direction:column}.bt.obj.pc .ob{order:-1;width:30vh}
 }
 @media (max-width:420px) and (max-height:620px){.bt.obj .ob{width:24vh}}
+@media (max-width:420px) and (max-height:620px){.bt.obj .ob{width:18vh}.bt.obj .bi{gap:12px}.bt.obj .say{font-size:1.05rem}}
+@media (max-width:860px),(max-aspect-ratio:1/1){#toast{bottom:74px}}
+@media (max-height:500px) and (orientation:landscape){.bt.obj .big{font-size:2.3rem}.bt.obj .say{font-size:1.05rem;margin-top:8px}.bt.obj .aside{margin-top:8px;font-size:.9rem;line-height:1.4}#toast{left:81%;bottom:122px}}
+/* the last scene keeps drifting closer, so it needs a margin */
+.bt.end .bi{padding:0 20px;box-sizing:border-box}
+@media (max-height:500px) and (orientation:landscape){.bt.end .big{font-size:2.6rem}}

@@ -29,7 +29,7 @@ How I work
 
 Projects
 
-5. **zeroBloat.** `A study app that fits in one file.`
+5. **zeroBloat.** `A study app. My school uses it for teaching.`
 6. **Blackbook.** `Digital SAT practice, offline.` Always keep `Not affiliated with the College Board.`
 7. **Takt.** `Hold a key. Talk. Text appears.`
 8. **Iron Curtain.** `A Cold War game for a history class.` Always keep that it is built on Open Historia.
@@ -37,8 +37,8 @@ Projects
 
 My team
 
-10. `My team built the car. I did not.` / `I am the Enterprise Director: brand, sponsors, budget, and two websites.`
-11. `2nd at the India national final.` / `In a country of almost 1.5 billion people.` / `That is a joke. Most of them did not enter. You can laugh.`
+10. `My team built the car. I did not.` / `Cardinal is our F1 in Schools team.` / what students do there, and his part.
+11. `2nd at the F1 in Schools national final.` / `In a country of almost 1.5 billion people.` / `That is a joke. Most of them did not enter. You can laugh.`
 12. **Cardinal website.** `The team's public site.`
 13. **Overture.** `Where the team plans parts, budget and sponsors.`
 
@@ -49,4 +49,4 @@ About me
 
 Contact
 
-16. `Got a real problem? Email me.` / `I am open to unpaid work and internships.` Buttons: `Copy email`, `Write to me`, `Resume`, `Back to the start`.
+16. `Got a real problem? Email me.` / `I am open to unpaid work and internships.` Buttons: `Copy email`, `Write to me`, `Resume`, `Back to the start`. The email copies itself when a cursor clicks `Copy email`; the button then says `Email copied`. Browsers that need a tap first (iPhone) copy it on the next tap anywhere.

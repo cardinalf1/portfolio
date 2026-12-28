@@ -178,17 +178,17 @@ function proj(id,label,line,note,rv,chap){
   var p=prj(id);
   bt({nm:p.name,chap:chap||'Projects',dur:5000,cls:'split'+(rv?' rv':''),viz:id,html:vz(id)+'<div class="tx">'+kk(label)+hd(p.name+'.')+sy(line)+as(note)+'<div class="meta">'+sta(p)+'</div>'+ghb(p)+'</div>'});
 }
-proj('zerobloat','Project 1 of 5, the newest','A study app that fits in one file.','Lessons, curves you can drag and practice questions. It works with no internet.');
+proj('zerobloat','Project 1 of 5, the newest','A study app. My school uses it for teaching.','Lessons, curves you can drag and practice questions. It works with no internet.');
 proj('blackbook','Project 2 of 5','Digital SAT practice, offline.','A test room and a notebook of your mistakes. Not affiliated with the College Board.',true);
 proj('takt','Project 3 of 5','Hold a key. Talk. Text appears.','It works in any app, and takes out most of your "um"s.');
 proj('ironcurtain','Project 4 of 5','A Cold War game for a history class.','Each team runs a country. It is built on Open Historia, a simulation I did not make.',true);
 proj('scrub','Project 5 of 5','A music player with a wheel that clicks back.','It is a design, not a finished thing. It has played zero songs.');
 
 /* ---------------- My team ---------------- */
-bt({nm:'My racing team',chap:'My team',dur:4600,cls:'pl',obj:'car',html:kk('Team Cardinal, STEM Racing (F1 in Schools)')+hd('~My team built the car.|I did not.','md')+as('I am the Enterprise Director: brand, sponsors, budget, and two websites.')});
-bt({nm:'The national final',chap:'My team',dur:5200,cls:'pn rv',html:nm(2,'nd')+'<div class="cap">'+hd('at the India|national final.','md')+sy('In a country of almost 1.5 billion people.')+as('That is a joke. Most of them did not enter. You can laugh.')+'</div>'});
-proj('cardsite','Made for the team, 1 of 2','The team\'s public site.','For visitors and sponsors. You can turn each car around in 3D.',false,'My team');
-proj('overture','Made for the team, 2 of 2','Where the team plans parts, budget and sponsors.','It has a chat assistant. It is switched off, and the screen says so.',true,'My team');
+bt({nm:'My F1 in Schools team',chap:'My team',dur:4600,cls:'pl',obj:'car',html:kk('Enterprise Director, Team Cardinal')+hd('~My team built the car.|I did not.','md')+sy('Cardinal is our F1 in Schools (STEM Racing) team.')+as('Students design and race small model F1 cars. I do brand, sponsors, budget and two websites.')});
+bt({nm:'The national final',chap:'My team',dur:5200,cls:'pn rv',html:nm(2,'nd')+'<div class="cap">'+hd('at the F1 in Schools|national final.','md')+sy('In a country of almost 1.5 billion people.')+as('That is a joke. Most of them did not enter. You can laugh.')+'</div>'});
+proj('cardsite','For our F1 in Schools team, 1 of 2','The team\'s public site.','For visitors and sponsors. You can turn each car around in 3D.',false,'My team');
+proj('overture','For our F1 in Schools team, 2 of 2','Where the team plans parts, budget and sponsors.','It has a chat assistant. It is switched off, and the screen says so.',true,'My team');
 
 /* ---------------- About me ---------------- */
 bt({id:'gantt',nm:'What I have done',chap:'About me',dur:5200,settle:3600,cls:'pg',html:'<div class="gt">'+hd('What I have done|~since 2022.','md')+'<div class="g-wrap" data-fx="rise"><div class="g-rows"></div><div class="g-ax"><div></div><div class="gAx"></div></div></div></div>',
@@ -215,15 +215,20 @@ bt({id:'gantt',nm:'What I have done',chap:'About me',dur:5200,settle:3600,cls:'p
 bt({nm:'What next',chap:'About me',dur:4400,cls:'pc',obj:'cap',html:hd('~Applying for design and|technology degrees.','md')+as('I am in school at Isha Home School, Coimbatore: Maths, AI, History, Economics and English for the ISC.')});
 
 /* ---------------- Contact ---------------- */
-bt({id:'contact',nm:'Contact',chap:'Contact',dur:5600,settle:4000,cls:'pl',last:true,html:hd('~Got a real [[probelm]]problem?|Email me.')+as('I am open to unpaid work and internships.')+'<div class="mail" data-fx="rise"'+D(1500)+'><code class="mailTxt"></code></div><div class="endb pg" data-fx="rise"'+D(1900)+'><button type="button" class="btn pri" data-end="copy">Copy email</button><a class="btn" href="mailto:'+esc(SITE.email)+'">Write to me</a>'+(SITE.resume?'<a class="btn" href="'+esc(SITE.resume)+'" target="_blank" rel="noopener">Resume</a>':'')+'<button type="button" class="btn" data-end="again">Back to the start</button></div>',
+var AUTOCOPY=null; /* set in 40-extras.js */
+bt({id:'contact',nm:'Contact',chap:'Contact',dur:5600,settle:4000,cls:'pl end',last:true,html:hd('~Got a real [[probelm]]problem?|Email me.')+as('I am open to unpaid work and internships.')+'<div class="mail" data-fx="rise"'+D(1500)+'><code class="mailTxt"></code></div><div class="endb pg" data-fx="rise"'+D(1900)+'><button type="button" class="btn pri" data-end="copy">Copy email</button><a class="btn" href="mailto:'+esc(SITE.email)+'">Write to me</a>'+(SITE.resume?'<a class="btn" href="'+esc(SITE.resume)+'" target="_blank" rel="noopener">Resume</a>':'')+'<button type="button" class="btn" data-end="again">Back to the start</button></div>',
   setup:function(b){
-    var code=$('.mailTxt',b.el),em=SITE.email;b.code=code;b.tcv=typeCurve(em.length);b.TS=b.start+2000;b.TD=em.length*55;code.style.minWidth=em.length+'ch';
+    var code=$('.mailTxt',b.el),em=SITE.email;b.code=code;b.tcv=typeCurve(em.length);b.TS=b.start+2000;b.TD=em.length*55;b.clickT=b.TS+b.TD+500;b.btn=$('[data-end=copy]',b.el);b.done=false;code.style.minWidth=em.length+'ch';
     b.upd=function(){
       code.classList.toggle('car',T>=b.TS-200);code.classList.toggle('typing',T>=b.TS&&T<b.TS+b.TD);
       var n=Math.floor(b.tcv(clamp((T-b.TS)/b.TD,0,1))*em.length+1e-6);if(code._n!==n){code._n=n;code.textContent=em.slice(0,n)}
+      /* the email copies itself when the cursor clicks the button; going back resets it */
+      var on=T>=b.clickT;if(on!==b.done){b.done=on;if(AUTOCOPY)AUTOCOPY(on,b.btn)}
     };
   },
-  ag:function(b){fixed(2,b.TS-300,b.TS+b.TD+300,function(){var r=R(b.code);return{x:r.left+r.width*b.tcv(clamp((T-b.TS)/b.TD,0,1)),y:r.top+r.height*.5}},{label:'TYPING',clicks:[b.TS]})}});
+  ag:function(b){
+    fixed(3,b.clickT-700,b.clickT+1500,atEl(b.btn,.5,.5),{label:'COPY EMAIL',clicks:[b.clickT]});
+    fixed(2,b.TS-300,b.TS+b.TD+300,function(){var r=R(b.code);return{x:r.left+r.width*b.tcv(clamp((T-b.TS)/b.TD,0,1)),y:r.top+r.height*.5}},{label:'TYPING',clicks:[b.TS]})}});
 
 /* ---------------- chapter cards: a title card between chapters. The title decodes from noise, a cursor draws the rule,
    and the chapter name drifts huge and hollow behind it ---------------- */
