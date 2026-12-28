@@ -92,15 +92,13 @@ function achPanel(){
     'Two bodies of work: personal builds, and things for his racing team.',
     'Three builds in about six weeks. The calendar is accurate. Unfortunately.',
     'Installers are the least glamorous part of shipping. He did them anyway.',
-    'Second, out of every team in the country. He would like you to sit with that.',
-    'Things that run. Not things that might run, later, with funding.',
-    'Yes, these icons spin. No, they do not mean anything deep.',
-    'Circuit board to sponsor portal. He keeps going down layers and coming back up.',
-    'He co-founded the team. He did not build the car. Again: not the car.',
+    'Second. The 1.5 billion is a joke. He would like you to laugh.',
+    'zeroBloat, the newest one. A study app in a single file. Zero bloat, one Economics module.',
     'Blackbook. Practice for the Digital SAT, offline, for free.',
     'The stamp says sorry. It is a little bit sorry.',
     'Takt. You hold a key and talk. Fewer ums than real life.',
     'Every um in this commentary was removed by hand.',
+    'Iron Curtain. A history class, but the other teams can tap your phone.',
     'Scrub. A music player with a wheel that clicks back at you.',
     'It is a drawing. A very detailed, four-layer drawing.',
     'Now the team. This is where the jokes about the car come from.',
@@ -120,7 +118,7 @@ function achPanel(){
     'Five games in Godot, and 2nd place (South Zone) in a game design championship.',
     'He stopped coding by hand. He did not stop thinking by hand.',
     'If you are on an admissions committee: this is the part to remember.',
-    'Seven bars. Every date is real. The today line moves with today.',
+    'Eight bars. Every date is real. The today line moves with today.',
     'He will work for free. That is not the joke. That is the offer.',
     'Real problems, real deadlines, real users. He will take all three.',
     'Plan, direct, test. In that order. Every time.',
@@ -241,8 +239,8 @@ function achPanel(){
   if(reduce)return;
   var box=document.getElementById('tldr');
   var FACTS=[
-    ['5','projects, in two bodies of work'],
-    ['3','personal builds in about six weeks'],
+    ['7','projects, in two bodies of work'],
+    ['5','personal projects'],
     ['2','released with real installers'],
     ['2nd','India national final, STEM Racing (team result)'],
     ['1st','All-India National Qualifiers, plus the Sustainability Award (team result)']
@@ -263,7 +261,7 @@ function achPanel(){
   var tAn=null,lastFocus=null;
   function show(on){
     /* the 30 second version lives on its own page now */
-    if(on){window.__ach&&__ach('tldr');location.href='30s.html';return}
+    if(on){window.__ach&&__ach('tldr');location.href='index.html';return}
     if(on===box.classList.contains('on'))return;if(tAn)tAn.pause();
     if(on){lastFocus=document.activeElement;box.classList.add('on');box.setAttribute('aria-hidden','false');
       tAn=A.timeline({easing:'easeOutExpo'}).add({targets:box,opacity:[0,1],duration:320})
@@ -419,7 +417,7 @@ function runaway(a,cfg){
     A({targets:ch,opacity:0,duration:420,easing:'easeInQuad',complete:function(){ch.style.display='none';CHOOSING=false;document.documentElement.classList.remove('choosing');if(lenis&&lenis.start)lenis.start();startFilm();if(then)then()}});
   }
   cool.addEventListener('click',function(){close()});
-  fast.addEventListener('click',function(){window.__ach&&__ach('tldr');location.href='30s.html'});
+  fast.addEventListener('click',function(){window.__ach&&__ach('tldr');location.href='index.html'});
   addEventListener('keydown',function(e){if(!open)return;if(e.key==='Escape'){e.preventDefault();close()}},true);
   ra=runaway(norm,{
     labels:['[ NOPE ]','[ ARE YOU SURE? ]','[ NORMAL RESUME ]'],

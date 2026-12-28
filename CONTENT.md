@@ -1,6 +1,18 @@
-# Every word on the site, beat by beat
+# Every word on the site
 
-The page is one continuous film of 46 beats. Scroll plays it forward, scrolling up rewinds it. Beat numbers below match the order on screen. Two files hold the words:
+## The front page
+
+`index.html` is a short, normal page: intro, Projects, The racing team, About me, Contact.
+
+- `src/home.html`: all of its words except the projects. The 1.5 billion joke is under `The racing team`.
+- `src/js/10-content.js`: the projects. `name`, `line` and `status` show in the list, and `home` holds what shows when a project is opened (`does`, `did` as "My part", `catch` as "The catch").
+- `assets/*.webp`: screenshots, in greyscale.
+
+Everything below is about the film, `film.html`, which the front page links to at the bottom.
+
+# The film, beat by beat
+
+The page is one continuous film. Scroll plays it forward, scrolling up rewinds it. Beat numbers below match the order on screen. Two files hold the words:
 
 - `src/js/10-content.js`: the project records, the project paragraphs, chips and notes, the timeline and the email address.
 - `src/js/30-director.js`: every beat (search for the quoted text, it appears once), plus the cursor tags and the joke dialog.
@@ -17,7 +29,7 @@ Shown every time the page opens (skipped for `#t=` links, `?film`, `?plain` and 
 - `RAGHAV BAHADUR // PORTFOLIO // 2026`
 - Headline: `How do you want this?`
 - `[ COOL RESUME ]` with `Highly recommended. A three minute film. Six cursors build it in front of you. Scroll to play, scroll up to rewind.` A cursor hovers next to it tagged `PICK THIS ONE`. It starts the film.
-- `[ I HAVE 30 SECONDS ]` with `The short version. One screen, every fact, my email.` It opens the 30 second page.
+- `[ THE SHORT PAGE ]` with `The normal page. Every project, and my email.` It opens the front page.
 - `[ NORMAL RESUME ]` with `A document. Very professional. Very still.` It plays hard to get: it runs away as `[ NOPE ]`, then `[ ARE YOU SURE? ]`, then back to `[ NORMAL RESUME ]`, the interns chase and pin it like the first slide's button (same lines), and clicking it while pinned opens the resume, then: `Opened in a new tab. The cool one is still here.`
 - Footer: `Enter picks the cool one. Escape too, honestly.`
 
@@ -25,8 +37,8 @@ Shown every time the page opens (skipped for `#t=` links, `?film`, `?plain` and 
 
 - Browser tab title: `Raghav Bahadur`
 - Search description: `Portfolio of Raghav Bahadur, a student in Bengaluru who builds software, designs hardware and makes tools for the Cardinal STEM Racing team.` (`src/head.html`)
-- Top bar, left: `RAGHAV BAHADUR`. Middle: the chapter name (`Intro`, `In numbers`, `Why me`, `Personal builds`, `Cardinal`, `Process`, `About`, `Work with me`, `Contact`, `Credits`). Right: the timecode in frames (24 per second), scaled so it always ends at `03:00:00`, like `01:15:12 / 03:00:00`. While scrubbing fast a status appears before it: `FF 3X` or `REW 2X` (search `transport status` in `src/js/40-extras.js`).
-- Scroll hint at the start: `SCROLL`, with `T for the 30 second version` under it on devices with a keyboard (`src/body.html`)
+- Top bar, left: `RAGHAV BAHADUR`. Middle: the chapter name (`Intro`, `In numbers`, `Personal builds`, `Cardinal`, `Process`, `About`, `Work with me`, `Contact`, `Credits`). Right: the timecode in frames (24 per second), scaled so it always ends at `03:00:00`, like `01:15:12 / 03:00:00`. While scrubbing fast a status appears before it: `FF 3X` or `REW 2X` (search `transport status` in `src/js/40-extras.js`).
+- Scroll hint at the start: `SCROLL`, with `T for the short page` under it on devices with a keyboard (`src/body.html`)
 - Opening slate while the page loads: `RAGHAV BAHADUR` and `Runtime 03:00`. Between midnight and 5 am it adds `It is late. This takes about three minutes.` (`src/body.html` and `src/js/40-extras.js`)
 - Tab title while the tab is in the background: `Paused. The agents are waiting.` (`src/js/40-extras.js`)
 - Screen reader label of the page: `Raghav Bahadur, portfolio film`
@@ -43,36 +55,33 @@ There are no pages or windows. The film is one stream of beats: each beat is a f
 
 ### Intro
 
-1. Small label: `Portfolio // 2026 // Bengaluru, India` | Headline: `Hi. / I am Raghav.` | Typed aside: `Student. Bengaluru. Builds things at an alarming rate.`
+1. Small label: `Portfolio // 2026 // Bengaluru, India` | Headline: `Hi. / I am Raghav.` | Typed aside: `Student. Bengaluru. Makes things. One of them is not built yet.`
 2. Headline: `I design the system. / Then AI builds it.`
 3. Headline: `My ideas come faster / than I can type.`
 4. Headline: `So I stopped typing.` | Typed aside: `The cursors type now. Like that one.`
 5. Headline: `Meet the interns.` | Line: `Six cursors. Zero salary.` | Typed aside: `Same deal as me, to be fair. I also work for free.`
 ### In numbers
 
-6. Big number: `5` | Headline: `projects.` | Typed aside: `Two bodies of work. One tired guy.`
+6. Big number: `7` | Headline: `projects.` | Typed aside: `Two bodies of work. One tired guy.`
 7. Big number: `3` | Headline: `of them in about / six weeks.` | Typed aside: `28 Sep to 2 Nov 2026. Sleep was optional.`
 8. Big number: `2` | Headline: `shipped with / real installers.` | Typed aside: `You double-click. It opens. Revolutionary.`
-9. Big number: `2nd` | Headline: `at the India / national final.` | Line: `In a country of almost 1.5 billion people.` | Typed aside: `STEM Racing, as a team. I did not build the car. Please stop asking.`
-### Why me
-
-10. Headline: `Not just ideas. / Things that run.`
-11. Small label: `01 // Ships` | Line: `Two apps released, with installers.` | Typed aside: `Zero "coming soon" pages were harmed.`
-12. Small label: `02 // Spans layers` | Line: `From a circuit board to a sponsor portal.` | Typed aside: `I design the hardware and direct AI to write the software.`
-13. Small label: `03 // Leads` | Line: `Co-founded a racing team.` | Typed aside: `Enterprise Director of Team Cardinal. Yes, that is a real title.`
+9. Big number: `2nd` | Headline: `at the India / national final.` | Line: `In a country of almost 1.5 billion people.` | Typed aside: `That is a joke. Most of them did not enter. You can laugh. STEM Racing, as a team.`
 ### Personal builds
 
-14. Small label: `Personal builds // 01 of 03` | Headline: `Blackbook.` | Line: `The Digital SAT, offline.` | Chips: `Adaptive full-length tests, Mistake notebook, Score analytics`
+- `zeroBloat.` (01 of 05): `A study app that fits in one file.` Chips: `Works offline, Curves you can drag, Open source`
+- `Iron Curtain.` (04 of 05, before Scrub): `A Cold War game for a history class, built on Open Historia.` Chips: `One nation per team, UN vetoes, A Red Phone others can tap`
+
+14. Small label: `Personal builds // 02 of 05` | Headline: `Blackbook.` | Line: `The Digital SAT, offline.` | Chips: `Adaptive full-length tests, Mistake notebook, Score analytics`
 15. Headline: `Your laptop is now / an exam hall.` | Typed aside: `No accounts. No tracking. Works fully without AI.` | Status: `Released, v1.0.0` | Metric: `About 3,700 questions, 241 recorded changes`
-16. Small label: `Personal builds // 02 of 03` | Headline: `Takt.` | Line: `Hold a key. Talk. Text appears in any app.` | Chips: `Push-to-talk, Removes filler words, Optional Privacy Shield`
+16. Small label: `Personal builds // 03 of 05` | Headline: `Takt.` | Line: `Hold a key. Talk. Text appears in any app.` | Chips: `Push-to-talk, Removes filler words, Optional Privacy Shield`
 17. Headline: `It deletes your / "um"s.` | Typed aside: `Most of them. It is not a miracle worker. Nothing leaves the computer by default.` | Status: `Released, with installer` | Metric: `0.6 to 1.1 s from key release to text`
-20. Small label: `Personal builds // 03 of 03` | Headline: `Scrub.` | Line: `A handheld music player with a haptic wheel.` | Chips: `FLAC up to 24-bit, Four-layer board, 100 x 86 mm, Designed with a team of models`
+20. Small label: `Personal builds // 05 of 05` | Headline: `Scrub.` | Line: `A handheld music player with a haptic wheel.` | Chips: `FLAC up to 24-bit, Four-layer board, 100 x 86 mm, Designed with a team of models`
 21. Headline: `Designed. / Not built.` | Typed aside: `Not ordered. Not powered on. The firmware has never met real hardware. Please do not ask it to play music.` | Status: `Designed, not yet built` | Metric: `4-layer board, 100 x 86 mm. 39 recorded changes`
 ### Cardinal
 
 22. Small label: `Cardinal // STEM Racing team // Jun to Aug 2026` | Headline: `Built for the team. / Used by the team.`
 23. Big number: `1st` | Headline: `All-India National / Qualifiers.` | Typed aside: `Overall Champions, plus the Sustainability Award. As a team.`
-24. Headline: `Enterprise / Director.` | Typed aside: `My role. Also systems architecture, software and design. Busy.`
+24. Headline: `Enterprise / Director.` | Typed aside: `My role. Also systems architecture, software and design.`
 25. Headline: `The cars are the team's work. / I built the website / and the portal.` | Typed aside: `I just make the cars look famous.`
 26. Small label: `Cardinal // 01 of 02` | Headline: `Cardinal website.` | Line: `The public home of the team. Sponsors included.` | Chips: `Config-driven wording, Partners and prospectus, Deploys to GitHub Pages` | Status: `Published, Jun 2026`
 27. Small label: `Cardinal // 02 of 02` | Headline: `Overture.` | Line: `The private portal that runs the whole team. Open-source code.` | Chips: `Gantt with planned and actual bars, Sponsor pledge portal, Four roles and a greenlight switch` | Status: `Built`
@@ -91,12 +100,12 @@ There are no pages or windows. The film is one stream of beats: each beat is a f
 36. Big number: `5+` | Headline: `games in Godot / since 2022.` | Typed aside: `Lead developer at Isha Home School. The gamer to systems guy pipeline is real.`
 37. Headline: `My ideas come faster / than I can code. / So I stopped coding.` | Typed aside: `I plan carefully, direct AI tools to build, and test what I ship.` | Footnote: `Certified in Agentic AI, through Andrew Ng's course.`
 38. Headline: `Applying for design and / technology degrees.` | Typed aside: `Admissions officers: hi. Please keep scrolling.`
-39. Small label: `Since 2022` | Headline: `Seven things, / in order.`
+39. Small label: `Since 2022` | Headline: `Eight things, / in order.`
 ### Work with me
 
 40. Headline: `I will work for free.` | Typed aside: `Not a typo. Unpaid work and internships, yes please.`
 41. Headline: `Give me something / real.` | Typed aside: `A real problem. A real deadline. Real users.`
-42. Words: `Plan. / Direct. / Test.` | Typed aside: `I can automate anything. Try me.`
+42. Words: `Plan. / Direct. / Test.` | Typed aside: `Then find what broke, and go round again.`
 ### Contact
 
 43. Headline: `Got a real problem? / Email me.` | Button: `[ COPIED ]` | Typed aside: `Email is the best way to reach me. Carrier pigeons keep getting lost.`
@@ -112,17 +121,18 @@ There are no pages or windows. The film is one stream of beats: each beat is a f
 
 **Small 3D models** (no words, `obj:` on a beat in `src/js/30-director.js`, models in `src/js/20-3d.js`): blocks dropping into place for "I design the system", a keyboard whose keys press themselves for "So I stopped typing", a joystick for "Started with games", a graduation cap for "Applying for design and technology degrees", a film reel for "Written and directed by". Everything else keeps its negative space.
 
-Beat extras: the "Meet the interns" beat has the six cursors tagged `HI`, `HELLO`, `WE ARE UNPAID`, `SEND HELP`, `HI MOM`, `:)`. The "Why me" beats each carry a 3D icon. Project beats carry the project's 3D scene. The "Seven things" beat draws the Gantt chart from `TL`. The cast beat has each cursor point at its own name: `THAT'S ME`, `HI`, `THAT'S ME`, `I CLICKED IT FIRST`, `I DREW THE BOXES`, `ME TOO`, and `ZZZ` on the "Fell asleep on set" credit. The Plan / Direct / Test words each get a cursor tagged `PLANNING`, `DIRECTING`, `TESTING`. The `Stunt cursor` credit has a cursor circling it tagged `DOING A FLIP`. Where the old stickers were, a small 3D model now makes the joke instead (no words): a laptop with a ticking exam clock ("Your laptop is now an exam hall"), a microphone with sound rings and a cross that flicks over them ("It deletes your ums"), a padlock that unlocks ("Even the locked down school one"), a circuit board drawn in dashed lines with a pencil moving over it ("Designed. Not built."), a dim grey race car with a bright browser window floating above it ("The cars are the team's work"), a chat bubble whose dots stop when its switch flips off ("It is switched off"), Clawd, Claude Code's blocky mascot, hopping and blinking with a crown on its head ("Claude Opus is the boss"), and a certificate with a ribbon seal next to a thumbs up that pumps ("So I stopped coding", the slide with the Agentic AI footnote). Models: `src/js/20-3d.js`, search `models that replace the stamps`.
+Beat extras: the "Meet the interns" beat has the six cursors tagged `HI`, `HELLO`, `WE ARE UNPAID`, `SEND HELP`, `HI MOM`, `:)`. Project beats carry the project's 3D scene. The "Eight things" beat draws the Gantt chart from `TL`. The cast beat has each cursor point at its own name: `THAT'S ME`, `HI`, `THAT'S ME`, `I CLICKED IT FIRST`, `I DREW THE BOXES`, `ME TOO`, and `ZZZ` on the "Fell asleep on set" credit. The Plan / Direct / Test words each get a cursor tagged `PLANNING`, `DIRECTING`, `TESTING`. The `Stunt cursor` credit has a cursor circling it tagged `DOING A FLIP`. Where the old stickers were, a small 3D model now makes the joke instead (no words): a laptop with a ticking exam clock ("Your laptop is now an exam hall"), a microphone with sound rings and a cross that flicks over them ("It deletes your ums"), a padlock that unlocks ("Even the locked down school one"), a circuit board drawn in dashed lines with a pencil moving over it ("Designed. Not built."), a dim grey race car with a bright browser window floating above it ("The cars are the team's work"), a chat bubble whose dots stop when its switch flips off ("It is switched off"), Clawd, Claude Code's blocky mascot, hopping and blinking with a crown on its head ("Claude Opus is the boss"), and a certificate with a ribbon seal next to a thumbs up that pumps ("So I stopped coding", the slide with the Agentic AI footnote). Models: `src/js/20-3d.js`, search `models that replace the stamps`.
 
-### Timeline entries (the "Seven things" beat, data records `TL`)
+### Timeline entries (the "Eight things" beat, data records `TL`)
 
 1. **Game development**, Jun 2022 to now. Lead developer at Isha Home School. More than five games in Godot. 2nd place (South Zone), Game Design, Design Championship 2025.
 2. **Logistics supervisor**, Jun 2023 to now. Co-curricular operations. Scheduling across 200+ student activities over two years.
-3. **IHS Vibes podcast**, Jun 2025 to now. Committee member. Guest research, outreach, video editing and YouTube publishing.
+3. **IHS Vibes podcast**, Jun 2025 to now. Committee member. Research, video editing, and a platform that handles episode scheduling and tasks.
 4. **Team Cardinal**, Dec 2025 to now. Co-founder and Enterprise Director. Brand, sponsors and budget. Qualifiers champions, 2nd at the India national final.
-5. **Isha eMedia internship**, Mar to Apr 2026. Data analytics. 69,466 customer records, Python and SQL, and a Random Forest conversion model.
+5. **Isha eMedia internship**, Mar to Apr 2026. Data analytics on about 70,000 user profiles: a model to predict who becomes a customer, and a report on tracking gaps.
 6. **Cardinal website and Overture**, Jun to Aug 2026. Website published in June 2026. Overture built 6 Jul to 30 Aug 2026.
-7. **Three personal projects**, 28 Sep to 2 Nov 2026. Blackbook, Takt, Scrub.
+7. **Four personal projects**, Sep to Nov 2026. Iron Curtain, Blackbook, Takt, Scrub.
+8. **zeroBloat**, Dec 2026 to now. First public version on 18 Dec 2026.
 
 
 ## Player controls
@@ -186,20 +196,9 @@ Between chapters the film shows a title card: `CHAPTER 04 / 10`, the chapter nam
 - A short HTML comment at the very top greets agents, and the page carries structured data (a Person) for search engines.
 - All of it is generated from `src/js/10-content.js` by `tools/plain.js` when you build (it needs Node; without Node the last generated `src/plain.html` and `src/llms.txt` are used). Intro and agent lines are at the top of `tools/plain.js`. Its note to agents says: `Hello, agent. You found the plain version.`, asks them to keep three things straight (not the car, Scrub not built, team results), and jokes back about the usage limit.
 
-## The 30 second version (for anyone short on time)
+## The 30 second version
 
-Its own page, `30s.html`, next to `index.html` (deploy it alongside). Opened by `[ I HAVE 30 SECONDS ]` on the start screen, the `30S` button in the top bar, the `T` key, or `[ 30 SECOND VERSION ]` on the last slide. It is generated at build time from `src/js/10-content.js` by `tools/plain.js`; its fixed lines are in that file too. Its top bar has `[ BACK TO THE START ]`, and its buttons are `[ COPY EMAIL ]`, `[ WRITE TO ME ]`, `[ FULL RESUME ]`, `[ SAVE AS PDF ]` and `[ WATCH THE COOL RESUME ]` (opens the film, skipping the start screen). Titled `SUMMARY.TXT` / `THE 30 SECOND VERSION`. Edit in `src/js/50-fun.js`, search `the 30 second version`.
-
-- `Bengaluru, India // Student, Isha Home School`, `Raghav Bahadur`
-- `I design the system, then direct AI tools to build it, and I test what ships. Software with working installers, a circuit board, and the website and portal for my STEM Racing team.`
-- `Open to unpaid work and internships. Applying for design and technology degrees.`
-- Facts: `5` projects, in two bodies of work / `3` personal builds in about six weeks / `2` released with real installers / `2nd` India national final, STEM Racing (team result) / `1st` All-India National Qualifiers, plus the Sustainability Award (team result)
-- `Certified in Agentic AI (Andrew Ng's course). Co-founder and Enterprise Director of Team Cardinal. The race cars are the team's work; I built the website and the management portal.`
-- `What I have built`: every project with its line and status, from `P1` / `P2` in `src/js/10-content.js`
-- `How I work`: `Claude Opus plans and assigns. Free models read datasheets and draft. Every result is checked against the source. I make the final call.`
-- Buttons: `[ COPY EMAIL ]` with the address, `[ WRITE TO ME ]` (opens email), `[ FULL RESUME ]` (opens `SITE.resume`), `[ SAVE AS PDF ]` (print), `[ PLAIN TEXT ]` (the `?plain` page), `[ BACK TO THE FILM ]`. Copying shows `Copied <email>. Talk soon.`
-
-Also: an `EMAIL` button in the top bar copies the address from anywhere in the film (hidden on phones, where the 30 second version has it). The last slide has `[ COPY EMAIL ]`, `[ 30 SECOND VERSION ]`, `[ NORMAL RESUME ]` (opens the resume straight away, no chase), `[ WATCH AGAIN ]`. The top bar has `NORMAL RESUME` too (just `RESUME` on narrow phones). The scroll hint reads `T for the 30 second version`. On narrow phones the `CC` and `SND` buttons are hidden.
+It became the front page. `30s.html` only redirects there. The `T` key, the `30S` button and the last slide's `[ THE SHORT PAGE ]` go to the front page too.
 
 ## Top bar extras
 

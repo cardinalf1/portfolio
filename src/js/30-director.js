@@ -181,7 +181,7 @@ function fixed(a,t0,t1,fn,o){if(segFree(a,t0,t1))seg(a,t0,t1,fn,o);else{var k=pi
 
 /* ---------------- Intro ---------------- */
 bt({id:'hello',chap:'Intro',dur:5200,cls:'pl',
-  html:'<div class="vz hero" data-viz="hero" data-fx="fade"></div>'+kk('Portfolio // 2026 // Bengaluru, India')+hd('Hi.|I am [[Rgah]]Raghav.','xl')+as('Student. Bengaluru. Builds things at an alarming rate.')+(SITE.resume?'<div class="endb rsm" data-fx="rise" data-d="2600"><a class="btn" href="'+esc(SITE.resume)+'" target="_blank" rel="noopener">[ JUST GIVE ME THE RESUME ]</a></div>':'')});
+  html:'<div class="vz hero" data-viz="hero" data-fx="fade"></div>'+kk('Portfolio // 2026 // Bengaluru, India')+hd('Hi.|I am [[Rgah]]Raghav.','xl')+as('Student. Bengaluru. Makes things. One of them is not built yet.')+(SITE.resume?'<div class="endb rsm" data-fx="rise" data-d="2600"><a class="btn" href="'+esc(SITE.resume)+'" target="_blank" rel="noopener">[ JUST GIVE ME THE RESUME ]</a></div>':'')});
 bt({chap:'Intro',dur:4400,cls:'pl',obj:'system',html:hd('~I design the system.|Then AI builds it[[ (mostly)]].')});
 bt({chap:'Intro',dur:4000,cls:'pc',html:hd('~My ideas come faster|~than I can [[tpye]]type.','md')});
 bt({chap:'Intro',dur:3800,cls:'pc',obj:'keys',html:hd('So I [[quit]]stopped typing.','xl')+as('The cursors type now. Like that one.')});
@@ -190,16 +190,10 @@ bt({id:'interns',chap:'Intro',dur:4800,cls:'pc',html:hd('Meet the [[unpaid ]]int
     L.forEach(function(l,i){var t0=b.start+2200+i*130;fixed(i,t0,b.start+b.dur-OUT-60,function(){var r=R(h);return{x:r.left+r.width*(i+.5)/6-34,y:r.top-16-(i%2)*34}},{label:l,clicks:[t0+300]})})}});
 
 /* ---------------- In numbers ---------------- */
-bt({chap:'In numbers',dur:3800,cls:'pn',html:nm(5)+'<div class="cap">'+hd('projects.','md')+as('Two bodies of work. One tired guy.')+'</div>'});
+bt({chap:'In numbers',dur:3800,cls:'pn',html:nm(7)+'<div class="cap">'+hd('projects.','md')+as('Two bodies of work. One tired guy.')+'</div>'});
 bt({chap:'In numbers',dur:4200,cls:'pn rv',html:nm(3)+'<div class="cap">'+hd('of them in about|six weeks.','md')+as('28 Sep to 2 Nov 2026. Sleep was optional.')+'</div>'});
 bt({chap:'In numbers',dur:4000,cls:'pn',html:nm(2)+'<div class="cap">'+hd('shipped with|real installers.','md')+as('You double-click. It opens. Revolutionary.')+'</div>'});
-bt({chap:'In numbers',dur:4600,cls:'pn rv',html:nm(2,'nd')+'<div class="cap">'+hd('at the India|national final.','md')+sy('In a country of almost 1.5 billion people.')+as('STEM Racing, as a team. I did not build the car. Please stop asking.')+'</div>'});
-
-/* ---------------- Why me ---------------- */
-bt({chap:'Why me',dur:3800,cls:'pc',html:hd('~Not just ideas.|Things that run.','xl')});
-bt({chap:'Why me',dur:4000,cls:'pc why',html:'<div class="ic" data-viz="ship" data-fx="scale" data-ag="carry"></div>'+kk('01 // Ships')+sy('Two apps released, with installers.')+as('Zero "coming soon" pages were harmed.')});
-bt({chap:'Why me',dur:4000,cls:'pc why',html:'<div class="ic" data-viz="layers" data-fx="scale" data-ag="carry"></div>'+kk('02 // Spans layers')+sy('From a circuit board to a sponsor portal.')+as('I design the hardware and direct AI to write the software.')});
-bt({chap:'Why me',dur:4000,cls:'pc why',html:'<div class="ic" data-viz="flag" data-fx="scale" data-ag="carry"></div>'+kk('03 // Leads')+sy('Co-founded a racing team.')+as('Enterprise Director of Team Cardinal. Yes, that is a real title.')});
+bt({chap:'In numbers',dur:5600,cls:'pn rv',html:nm(2,'nd')+'<div class="cap">'+hd('at the India|national final.','md')+sy('In a country of almost 1.5 billion people.')+as('That is a joke. Most of them did not enter. You can laugh. STEM Racing, as a team.')+'</div>'});
 
 /* ---------------- Personal builds ---------------- */
 function projBeats(id,n,of,chap,rv,lines,g){
@@ -211,14 +205,20 @@ function projBeats2(id,title,line,n){
   var p=prj(id),c=COPY[id];
   bt({chap:'Cardinal',dur:5000,cls:'split'+(n===2?' rv':''),viz:id,html:vz(id)+'<div class="tx">'+kk('Cardinal // '+pad(n)+' of 02')+hd(title)+sy(line)+tg(c.chips)+'<div class="meta">'+sta(p)+'</div>'+ghb(p)+'</div>'});
 }
-projBeats('blackbook',1,3,'Personal builds',false,['The Digital SAT, offline.','~Your laptop is now|an exam hall.','No accounts. No tracking. Works fully without AI.'],'laptop');
-projBeats('takt',2,3,'Personal builds',true,['Hold a key. Talk. Text appears in any app.','~It deletes your|"um"s.','Most of them. It is not a miracle worker. Nothing leaves the computer by default.'],'mic');
-projBeats('scrub',3,3,'Personal builds',false,['A handheld music player with a haptic wheel.','~Designed.|[[Shipped]]Not built.','Not ordered. Not powered on. The firmware has never met real hardware. Please do not ask it to play music.'],'board');
+/* no 3D scene of their own: one beat of words each */
+function projText(id,n,of,line,rv){var p=prj(id);
+  bt({chap:'Personal builds',dur:5000,cls:rv?'rt':'pl',html:kk('Personal builds // '+pad(n)+' of '+pad(of))+hd(p.name+'.')+sy(line)+tg(COPY[id].chips)+'<div class="meta">'+sta(p)+'</div>'+ghb(p)});
+}
+projText('zerobloat',1,5,'A study app that fits in one file.');
+projBeats('blackbook',2,5,'Personal builds',false,['The Digital SAT, offline.','~Your laptop is now|an exam hall.','No accounts. No tracking. Works fully without AI.'],'laptop');
+projBeats('takt',3,5,'Personal builds',true,['Hold a key. Talk. Text appears in any app.','~It deletes your|"um"s.','Most of them. It is not a miracle worker. Nothing leaves the computer by default.'],'mic');
+projText('ironcurtain',4,5,'A Cold War game for a history class, built on Open Historia.',true);
+projBeats('scrub',5,5,'Personal builds',false,['A handheld music player with a haptic wheel.','~Designed.|[[Shipped]]Not built.','Not ordered. Not powered on. The firmware has never met real hardware. Please do not ask it to play music.'],'board');
 
 /* ---------------- Cardinal ---------------- */
 bt({chap:'Cardinal',dur:4200,cls:'pl',html:kk('Cardinal // STEM Racing team // Jun to Aug 2026')+hd('~Built for the team.|Used by the team.')});
 bt({chap:'Cardinal',dur:4400,cls:'pn',html:nm(1,'st')+'<div class="cap">'+hd('All-India National|Qualifiers.','md')+as('Overall Champions, plus the Sustainability Award. As a team.')+'</div>'});
-bt({chap:'Cardinal',dur:4200,cls:'pc',html:hd('Enterprise|[[Overlord]]Director.','xl')+as('My role. Also systems architecture, software and design. Busy.')});
+bt({chap:'Cardinal',dur:4200,cls:'pc',html:hd('Enterprise|[[Overlord]]Director.','xl')+as('My role. Also systems architecture, software and design. ')});
 bt({chap:'Cardinal',dur:4800,cls:'pl',obj:'car',html:hd('~The cars are the team\'s work.|I built the website|and the portal.','md')+as('I just make the cars look famous.')});
 projBeats2('cardsite','Cardinal website.','The public home of the team. Sponsors included.',1);
 projBeats2('overture','Overture.','The private portal that runs the whole team. Open-source code.',2);
@@ -239,7 +239,7 @@ bt({chap:'About',dur:4200,cls:'pl',obj:'joy',html:kk('About // Bengaluru, India'
 bt({chap:'About',dur:4200,cls:'pn',html:nm(5,'+')+'<div class="cap">'+hd('games in Godot|since 2022.','md')+as('Lead developer at Isha Home School. The gamer to systems guy pipeline is real.')+'</div>'});
 bt({chap:'About',dur:5600,cls:'pl',obj:'thumb',html:hd('~My ideas come faster|~than I can [[cdoe]]code.|So I stopped coding.','md')+as('I plan carefully, direct AI tools to build, and test what I ship.')+'<p class="foot" data-fx="fade">Certified in Agentic AI, through Andrew Ng\'s course.</p>'});
 bt({chap:'About',dur:4400,cls:'pc',obj:'cap',html:hd('~Applying for design and|technology degrees.','md')+as('Admissions officers: hi. Please keep scrolling.')});
-bt({id:'gantt',chap:'About',dur:7200,cls:'pg',html:'<div class="gt">'+kk('Since 2022')+hd('~Seven things,|in order.','md')+'<div class="g-wrap" data-fx="rise"><div class="g-rows"></div><div class="g-ax"><div></div><div class="gAx"></div></div></div></div>',
+bt({id:'gantt',chap:'About',dur:7200,cls:'pg',html:'<div class="gt">'+kk('Since 2022')+hd('~Eight things,|in order.','md')+'<div class="g-wrap" data-fx="rise"><div class="g-rows"></div><div class="g-ax"><div></div><div class="gAx"></div></div></div></div>',
   setup:function(b){
     var el=b.el,D0=new Date(2022,5,1),D1=new Date(2026,11,31),now=new Date(),floor=new Date(2026,10,6),today=now>floor?now:floor;
     function pos(d){return clamp((d-D0)/(D1-D0)*100,0,100)}
@@ -263,7 +263,7 @@ bt({id:'gantt',chap:'About',dur:7200,cls:'pg',html:'<div class="gt">'+kk('Since 
 /* ---------------- Work with me ---------------- */
 bt({chap:'Work with me',dur:4200,cls:'pc',html:hd('I will work for [[money]]free.','xl')+as('Not a typo. Unpaid work and internships, yes please.')});
 bt({chap:'Work with me',dur:4000,cls:'pl',html:hd('~Give me something|real.','xl')+as('A real problem. A real deadline. Real users.')});
-bt({chap:'Work with me',dur:3800,cls:'pc',html:'<div class="pdt"><b data-fx="rise">Plan.</b><b data-fx="rise">Direct.</b><b data-fx="rise">Test.</b></div>'+as('I can automate anything. Try me.'),
+bt({chap:'Work with me',dur:3800,cls:'pc',html:'<div class="pdt"><b data-fx="rise">Plan.</b><b data-fx="rise">Direct.</b><b data-fx="rise">Test.</b></div>'+as('Then find what broke, and go round again.'),
   ag:function(b){var L=['PLANNING','DIRECTING','TESTING'];$$('.pdt b',b.el).forEach(function(w,i){var t0=b.start+GAP+i*300+500;fixed(i+1,t0,b.start+b.dur-OUT-80,atEl(w,.42,-.12),{label:L[i],clicks:[t0+200]})})}});
 
 /* ---------------- Contact ---------------- */
@@ -301,7 +301,7 @@ bt({chap:'Credits',dur:4600,cls:'pc',html:'<div class="cr3"><div data-fx="rise">
   ag:function(b){var z=$('.zz',b.el),t0=b.start+1300;fixed(0,t0,b.start+b.dur-OUT,atEl(z,1,.62,6,0),{label:'!ZZZ',clicks:[t0+200]})}});
 bt({chap:'Credits',dur:4800,cls:'pc',html:'<div class="cr3"><div data-fx="rise"><p class="kick">Catering</p><p class="crv">None. Everyone here is unpaid.</p></div><div data-fx="rise"><p class="kick">Stunt cursor</p><p class="crv"><span class="zz2">AGENT_03</span></p></div><div data-fx="rise"><p class="kick">Typos</p><p class="crv">All intentional. Mostly.</p></div><div data-fx="rise"><p class="kick">Continuity</p><p class="crv">Checked against the source</p></div></div>',
   ag:function(b){var z=$('.zz2',b.el),t0=b.start+1200;fixed(2,t0,b.start+b.dur-OUT,function(t){var r=R(z),u=(t-t0)/1000;return{x:r.right+14+Math.cos(u*5)*22,y:r.top+r.height*.6+Math.sin(u*5)*22}},{label:'!DOING A FLIP',clicks:[t0+200]})}});
-bt({id:'end',chap:'Credits',dur:4600,cls:'pc',last:true,html:hd('Thanks for scrolling.','md')+as('Got a real problem? Email me at '+SITE.email)+'<div class="endb" data-fx="rise"><button type="button" class="btn" data-end="copy">[ COPY EMAIL ]</button><button type="button" class="btn" data-end="tldr">[ 30 SECOND VERSION ]</button>'+(SITE.resume?'<a class="btn" href="'+esc(SITE.resume)+'" target="_blank" rel="noopener">[ NORMAL RESUME ]</a>':'')+'<button type="button" class="btn" data-end="again">[ WATCH AGAIN ]</button></div>'});
+bt({id:'end',chap:'Credits',dur:4600,cls:'pc',last:true,html:hd('Thanks for scrolling.','md')+as('Got a real problem? Email me at '+SITE.email)+'<div class="endb" data-fx="rise"><button type="button" class="btn" data-end="copy">[ COPY EMAIL ]</button><button type="button" class="btn" data-end="tldr">[ THE SHORT PAGE ]</button>'+(SITE.resume?'<a class="btn" href="'+esc(SITE.resume)+'" target="_blank" rel="noopener">[ NORMAL RESUME ]</a>':'')+'<button type="button" class="btn" data-end="again">[ WATCH AGAIN ]</button></div>'});
 
 /* ---------------- chapter cards: a title card between chapters. The title decodes from noise, a cursor draws the rule,
    and the chapter name drifts huge and hollow behind it ---------------- */
