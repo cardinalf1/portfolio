@@ -247,33 +247,6 @@ function sceneSC(v){
   v.tick=function(t,dt){yaw+=dt*.32;sc.rotation.y=yaw+v.dy;sc.rotation.x=.12+v.dp;wheel.rotation.y=wh.a;bar2.scale.x=.4+.6*((Math.sin(t*1.2)+1)/2)};
 }
 
-/* ---- Why me: three small objects ---- */
-function iconShip(v){
-  var sc=v.root;v.cam.position.set(0,.9,4.2);v.cam.lookAt(0,.1,0);
-  var box=solid(new T3.BoxGeometry(1,.7,1),0xffffff,0x050506);box.position.y=-.2;sc.add(box);
-  var ar=new T3.Group(),cone=solid(new T3.ConeGeometry(.28,.45,4),0xffffff,0x050506);cone.position.y=.35;ar.add(cone);
-  var sh=solid(new T3.CylinderGeometry(.07,.07,.6,8),0xffffff,0x050506);ar.add(sh);ar.position.y=.7;sc.add(ar);
-  var st={y:0};v.anims.push(A({targets:st,y:[0,.5],duration:900,direction:'alternate',loop:true,easing:'easeInOutQuad',autoplay:false}));
-  v.tick=function(t){ar.position.y=.6+st.y;box.rotation.y=t*.8;ar.rotation.y=t*.8;sc.rotation.x=.12};
-}
-function iconLayers(v){
-  var sc=v.root;v.cam.position.set(0,1.5,4.2);v.cam.lookAt(0,0,0);
-  var ps=[0,1,2].map(function(i){var p=solid(new T3.CylinderGeometry(.9,.9,.06,4),i===2?0xffffff:0x8b8b93,0x050506);p.rotation.y=Math.PI/4;sc.add(p);return p});
-  var st={s:0};v.anims.push(A({targets:st,s:[0,1],duration:1400,direction:'alternate',loop:true,easing:'easeInOutBack',autoplay:false}));
-  v.tick=function(t){ps.forEach(function(p,i){p.position.y=(i-1)*(.18+.38*st.s)});sc.rotation.y=t*.6};
-}
-function iconFlag(v){
-  var sc=v.root;v.cam.position.set(0,.4,4.4);v.cam.lookAt(0,0,0);
-  var pole=solid(new T3.CylinderGeometry(.04,.04,1.9,8),0xffffff,0x050506);pole.position.set(-.55,0,0);sc.add(pole);
-  var base=solid(new T3.CylinderGeometry(.3,.3,.06,16),0x8b8b93,0x050506);base.position.set(-.55,-.95,0);sc.add(base);
-  var geo=new T3.PlaneGeometry(1.2,.75,14,6),pos=geo.attributes.position;
-  var fl=new T3.Mesh(geo,new T3.MeshBasicMaterial({color:0x050506,side:T3.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
-  var wf=new T3.Mesh(geo,new T3.MeshBasicMaterial({color:0xffffff,wireframe:true,side:T3.DoubleSide}));
-  var fg=new T3.Group();fg.add(fl);fg.add(wf);fg.position.set(.07,.5,0);sc.add(fg);
-  v.tick=function(t){for(var i=0;i<pos.count;i++){var x=pos.getX(i)+.6;pos.setZ(i,Math.sin(x*4-t*5)*.09*x)}pos.needsUpdate=true;sc.rotation.y=Math.sin(t*.7)*.5};
-}
-
-/* ---- small models for a few statements. Same look as the icons: white edges, black faces, slow motion ---- */
 function objSystem(v){
   var sc=v.root;v.cam.position.set(2.6,2.2,5);v.cam.lookAt(0,.35,0);
   var P=[[-1.15,0,0],[1.15,0,0],[0,0,1.25],[0,1.05,.4]];
@@ -281,22 +254,6 @@ function objSystem(v){
   [[0,2],[1,2],[2,3],[0,3],[1,3]].forEach(function(e){sc.add(new T3.Line(new T3.BufferGeometry().setFromPoints([new T3.Vector3().fromArray(P[e[0]]),new T3.Vector3().fromArray(P[e[1]])]),lm))});
   var bs=P.map(function(p,i){var b=solid(new T3.BoxGeometry(.95,.56,.95),i===3?0xffffff:0x8b8b93,0x050506);b.userData.p=p;sc.add(b);return b});
   v.tick=function(t){var c=(t%6)/6,ks=0;bs.forEach(function(b,i){var k=eo(clamp((c-.03-i*.06)/.14,0,1))*(1-clamp((c-.92)/.07,0,1)),p=b.userData.p;b.position.set(p[0],p[1]+(1-k)*1.1,p[2]);b.rotation.y=(1-k)*1.6;b.visible=k>.01;ks+=k});lm.opacity=clamp(ks/4,0,1)*.9;sc.rotation.y=t*.22};
-}
-function objKeys(v){
-  var sc=v.root;v.cam.position.set(0,3.4,5.3);v.cam.lookAt(0,0,0);
-  var base=solid(new T3.BoxGeometry(3.3,.16,1.25),0x8b8b93,0x050506);sc.add(base);
-  var ks=[];
-  for(var r=0;r<3;r++)for(var c=0;c<10;c++){var k=solid(new T3.BoxGeometry(.24,.12,.24),0xffffff,0x050506);k.position.set(-1.4+c*.3+(r%2)*.12,.15,-.38+r*.34);k.userData.h=k.position.clone();k.userData.d=c*.08+r*.03;sc.add(k);ks.push(k)}
-  var sp=solid(new T3.BoxGeometry(1.4,.12,.22),0xffffff,0x050506);sp.position.set(0,.15,.6);sp.userData.h=sp.position.clone();sp.userData.d=.5;sc.add(sp);ks.push(sp);
-  v.tick=function(t){var c=(t%3.2)/3.2;ks.forEach(function(k){var u=clamp((c-k.userData.d)/.18,0,1),h=k.userData.h;k.position.y=h.y-Math.sin(u*Math.PI)*.07});sc.rotation.y=Math.sin(t*.4)*.3;sc.rotation.x=.05};
-}
-function objJoy(v){
-  var sc=v.root;v.cam.position.set(0,1.8,4.5);v.cam.lookAt(0,.4,0);
-  var base=solid(new T3.BoxGeometry(1.9,.36,1.2),0x8b8b93,0x050506);sc.add(base);
-  var st=new T3.Group(),rod=solid(new T3.CylinderGeometry(.06,.06,.9,8),0xffffff,0x050506);rod.position.y=.45;st.add(rod);
-  var ball=solid(new T3.SphereGeometry(.24,10,8),0xffffff,0x050506);ball.position.y=.95;st.add(ball);st.position.set(-.45,.18,0);sc.add(st);
-  var b1=solid(new T3.CylinderGeometry(.14,.14,.1,12),0xffffff,0x050506),b2=solid(new T3.CylinderGeometry(.14,.14,.1,12),0xffffff,0x050506);b1.position.set(.35,.22,-.18);b2.position.set(.66,.22,.14);sc.add(b1);sc.add(b2);
-  v.tick=function(t){st.rotation.z=Math.sin(t*2.1)*.32;st.rotation.x=Math.cos(t*1.6)*.22;b1.position.y=Math.sin(t*5)>.7?.17:.22;b2.position.y=Math.sin(t*5+2)>.7?.17:.22;sc.rotation.y=Math.sin(t*.45)*.45-.2};
 }
 function objCap(v){
   var sc=v.root;v.cam.position.set(0,1.7,4.8);v.cam.lookAt(0,0,0);
@@ -307,52 +264,6 @@ function objCap(v){
   var tas=new T3.Group();tas.position.set(0,.29,1.18);var cord=solid(new T3.CylinderGeometry(.015,.015,.55,4),0xffffff,0x050506);cord.position.y=-.27;tas.add(cord);
   var end=solid(new T3.BoxGeometry(.1,.16,.1),0xffffff,0x050506);end.position.y=-.6;tas.add(end);cap.add(tas);sc.add(cap);
   v.tick=function(t){var b=Math.abs(Math.sin(t*1.5));cap.position.y=b*.22;cap.rotation.z=Math.sin(t*1.5)*.05;tas.rotation.x=Math.sin(t*3)*.35;cap.rotation.y=t*.35};
-}
-function objReel(v){
-  var sc=v.root;v.cam.position.set(0,.4,5.3);v.cam.lookAt(0,0,0);sc.position.x=-.3;
-  var reel=new T3.Group(),disc=solid(new T3.CylinderGeometry(1,1,.12,36),0xffffff,0x050506);disc.rotation.x=Math.PI/2;reel.add(disc);
-  for(var i=0;i<5;i++){var h=circ(.22,24,0xffffff),a=i/5*Math.PI*2;h.rotation.x=Math.PI/2;h.position.set(Math.cos(a)*.55,Math.sin(a)*.55,.07);reel.add(h)}
-  var hub=circ(.1,16,0xffffff);hub.rotation.x=Math.PI/2;hub.position.z=.07;reel.add(hub);sc.add(reel);
-  var strip=solid(new T3.BoxGeometry(1.5,.34,.02),0x8b8b93,0x050506);strip.position.set(.95,-.85,0);strip.rotation.z=-.22;sc.add(strip);
-  v.tick=function(t){reel.rotation.z=-t*1.2;sc.rotation.y=Math.sin(t*.5)*.35};
-}
-
-/* ---- models that replace the stamps: one small object each, saying the joke instead of a label ---- */
-function objLaptop(v){
-  var sc=v.root;v.cam.position.set(0,1.8,5);v.cam.lookAt(0,.4,0);
-  var base=solid(new T3.BoxGeometry(2.2,.1,1.5),0x8b8b93,0x050506);sc.add(base);
-  var hinge=new T3.Group();hinge.position.set(0,.05,-.75);sc.add(hinge);
-  var scr=solid(new T3.BoxGeometry(2.2,1.45,.06),0xffffff,0x050506);scr.position.set(0,.72,0);hinge.add(scr);hinge.rotation.x=-.22;
-  var ring=circ(.42,40,0xffffff);ring.rotation.x=Math.PI/2;ring.position.set(0,.74,.04);hinge.add(ring);
-  var hg=new T3.BoxGeometry(.03,.36,.02);hg.translate(0,.16,0);var hand=solid(hg,0xffffff,0xffffff);hand.position.set(0,.74,.05);hinge.add(hand);
-  var keys=[];for(var r=0;r<3;r++)for(var c=0;c<8;c++){var k=solid(new T3.BoxGeometry(.2,.04,.2),0x52525b,0x050506);k.position.set(-.84+c*.24,.08,-.35+r*.26);sc.add(k);keys.push(k)}
-  v.tick=function(t){hand.rotation.z=-Math.floor(t*2)/2*Math.PI/6;sc.rotation.y=Math.sin(t*.45)*.4};
-}
-function objMic(v){
-  var sc=v.root;v.cam.position.set(0,.6,5);v.cam.lookAt(0,.3,0);
-  var head=solid(new T3.SphereGeometry(.5,14,10),0xffffff,0x050506);head.position.y=1.1;sc.add(head);
-  var body=solid(new T3.CylinderGeometry(.32,.2,1.1,12),0x8b8b93,0x050506);body.position.y=.35;sc.add(body);
-  var foot=solid(new T3.CylinderGeometry(.6,.6,.08,20),0x8b8b93,0x050506);foot.position.y=-.3;sc.add(foot);
-  var rings=[0,1,2].map(function(){var r=circ(.6,40,0xffffff,.8);r.position.y=1.1;sc.add(r);return r});
-  var nope=new T3.Group();[1,-1].forEach(function(s){var b=solid(new T3.BoxGeometry(1.5,.08,.08),0xffffff,0xffffff);b.rotation.z=s*.8;nope.add(b)});nope.position.set(1.35,1.15,0);sc.add(nope);
-  v.tick=function(t){rings.forEach(function(r,i){var u=((t*.7+i/3)%1);r.scale.setScalar(1+u*1.6);r.material.opacity=(1-u)*.8;r.rotation.x=Math.PI/2});var on=(t%2.4)>1.6;nope.visible=on;nope.scale.setScalar(on?1:.01);sc.rotation.y=Math.sin(t*.5)*.35};
-}
-function objLock(v){
-  var sc=v.root;v.cam.position.set(0,.8,5.2);v.cam.lookAt(0,.4,0);
-  var body=solid(new T3.BoxGeometry(1.5,1.2,.55),0xffffff,0x050506);body.position.y=-.1;sc.add(body);
-  var hole=circ(.14,20,0xffffff);hole.rotation.x=Math.PI/2;hole.position.set(0,0,.29);sc.add(hole);
-  var sh=new T3.Group();var arc=solid(new T3.TorusGeometry(.48,.08,8,24,Math.PI),0x8b8b93,0x050506);sh.add(arc);
-  var l1=solid(new T3.CylinderGeometry(.08,.08,.5,8),0x8b8b93,0x050506);l1.position.set(-.48,-.25,0);sh.add(l1);var l2=l1.clone();l2.position.x=.48;sh.add(l2);
-  sh.position.y=.75;sc.add(sh);
-  v.tick=function(t){var c=(t%3.2)/3.2,u=eo(clamp((c-.3)/.2,0,1))*(1-eo(clamp((c-.82)/.15,0,1)));sh.position.y=.75+u*.38;sh.position.x=u*.48;sh.rotation.y=u*Math.PI*.9;sc.rotation.y=Math.sin(t*.5)*.4};
-}
-function objBoard(v){
-  var sc=v.root;v.cam.position.set(0,3.2,4.4);v.cam.lookAt(0,0,0);
-  var board=solid(new T3.BoxGeometry(2.6,.08,1.8),0xffffff,0x050506,true);sc.add(board);
-  [[-.7,-.3,.6,.5],[.5,-.4,.5,.5],[.1,.45,1,.3],[-.85,.5,.3,.3]].forEach(function(c){var b=solid(new T3.BoxGeometry(c[2],.12,c[3]),0x8b8b93,0x050506,true);b.position.set(c[0],.1,c[1]);sc.add(b)});
-  var pen=new T3.Group(),stick=solid(new T3.CylinderGeometry(.07,.07,1.2,8),0xffffff,0x050506);stick.position.y=.75;pen.add(stick);
-  var tip=solid(new T3.ConeGeometry(.07,.2,8),0xffffff,0x050506);tip.rotation.x=Math.PI;tip.position.y=.05;pen.add(tip);pen.rotation.z=.35;sc.add(pen);
-  v.tick=function(t){pen.position.set(Math.cos(t*1.3)*.9,.05,Math.sin(t*2.1)*.55);sc.rotation.y=Math.sin(t*.35)*.3};
 }
 function objCar(v){
   var sc=v.root;v.cam.position.set(2.6,1.9,4.6);v.cam.lookAt(0,.2,0);
@@ -368,55 +279,6 @@ function objCar(v){
   web.position.set(.2,1.55,.4);sc.add(web);
   v.tick=function(t){ws.forEach(function(w){w.rotation.y=t*6});car.rotation.y=Math.sin(t*.5)*.25;web.position.y=1.55+Math.sin(t*1.6)*.08;web.rotation.y=Math.sin(t*.5)*.3-.3};
 }
-function objChat(v){
-  var sc=v.root;v.cam.position.set(0,.5,5.4);v.cam.lookAt(0,.4,0);
-  var bub=new T3.Group(),box=solid(new T3.BoxGeometry(2.2,1.2,.3),0xffffff,0x050506);bub.add(box);
-  var tail=solid(new T3.ConeGeometry(.2,.4,4),0xffffff,0x050506);tail.rotation.z=Math.PI*.8;tail.position.set(-.7,-.72,0);bub.add(tail);
-  var dots=[-.5,0,.5].map(function(x){var d=solid(new T3.SphereGeometry(.13,10,8),0xffffff,0x050506);d.position.set(x,0,.2);bub.add(d);return d});
-  bub.position.y=1;sc.add(bub);
-  var sw=solid(new T3.BoxGeometry(1.2,.5,.3),0x8b8b93,0x050506);sw.position.set(.5,-.6,0);sc.add(sw);
-  var knob=solid(new T3.BoxGeometry(.46,.4,.36),0xffffff,0x050506);knob.position.set(.5,-.6,.02);sc.add(knob);
-  v.tick=function(t){var c=(t%4)/4,on=c<.45,k=eo(clamp((c-.45)/.1,0,1))*(1-eo(clamp((c-.9)/.1,0,1)));knob.position.x=.75-.5*k;
-    dots.forEach(function(d,i){var b=on?Math.max(0,Math.sin(t*6-i*.9)):0;d.position.y=b*.14;d.scale.setScalar(1-k*.7)});bub.rotation.y=Math.sin(t*.5)*.25;sw.rotation.y=bub.rotation.y;knob.rotation.y=bub.rotation.y};
-}
-function objCrown(v){
-  var sc=v.root;v.cam.position.set(0,1.4,5);v.cam.lookAt(0,.4,0);
-  var crown=new T3.Group(),band=solid(new T3.CylinderGeometry(.9,.9,.36,8,1,true),0xffffff,0x050506);crown.add(band);
-  for(var i=0;i<8;i++){var a=i/8*Math.PI*2,sp=solid(new T3.ConeGeometry(.17,.5,4),0xffffff,0x050506);sp.position.set(Math.cos(a)*.86,.42,Math.sin(a)*.86);crown.add(sp)}
-  crown.scale.setScalar(.72);crown.position.y=.36;sc.add(crown);
-  /* Clawd, Claude Code's little blocky mascot, wearing the crown: a wide body, two tall eyes, stubby arms, four legs */
-  var clawd=new T3.Group(),body=solid(new T3.BoxGeometry(1.7,.95,.75),0xffffff,0x050506);clawd.add(body);
-  var eyes=[-.38,.38].map(function(x){var e=new T3.Mesh(new T3.BoxGeometry(.14,.3,.02),new T3.MeshBasicMaterial({color:0xffffff}));e.position.set(x,.08,.39);clawd.add(e);return e});
-  [-1,1].forEach(function(s){var arm=solid(new T3.BoxGeometry(.3,.26,.5),0xffffff,0x050506);arm.position.set(s*1,-.05,0);clawd.add(arm)});
-  var legs=[-.62,-.22,.22,.62].map(function(x){var l=solid(new T3.BoxGeometry(.16,.34,.3),0xffffff,0x050506);l.position.set(x,-.64,0);clawd.add(l);return l});
-  clawd.position.y=-.25;sc.add(clawd);
-  v.tick=function(t){crown.rotation.y=t*.6;var hop=Math.abs(Math.sin(t*1.8));clawd.position.y=-.25+hop*.12;crown.position.y=.36+hop*.12+Math.max(0,Math.sin(t*3.6))*.08;crown.rotation.z=Math.sin(t*1.8)*.06;
-    legs.forEach(function(l,i){l.position.y=-.64+(i%2?1:-1)*Math.sin(t*7)*.04});var blink=(t%3.4)<.12;eyes.forEach(function(e){e.scale.y=blink?.12:1});clawd.rotation.y=Math.sin(t*.6)*.35};
-}
-
-/* ---- certified: a certificate with a ribbon seal, and a thumbs up pumping beside it ---- */
-function objThumb(v){
-  var sc=v.root;v.cam.position.set(.4,.9,6);v.cam.lookAt(.2,.2,0);
-  var cert=new T3.Group(),paper=solid(new T3.BoxGeometry(2.3,1.6,.05),0xffffff,0x050506);cert.add(paper);
-  var inner=solid(new T3.BoxGeometry(2.05,1.35,.06),0x52525b,null);cert.add(inner);
-  [[0,.38,1.3],[0,.12,1.6],[0,-.06,1.2],[-.45,-.42,.7]].forEach(function(l){var b=solid(new T3.BoxGeometry(l[2],.035,.07),0x8b8b93,0x8b8b93);b.position.set(l[0],l[1],0);cert.add(b)});
-  var seal=new T3.Group(),disc=solid(new T3.CylinderGeometry(.24,.24,.06,16),0xffffff,0x050506);disc.rotation.x=Math.PI/2;seal.add(disc);
-  var ring=circ(.16,20,0xffffff);ring.rotation.x=Math.PI/2;ring.position.z=.04;seal.add(ring);
-  [-1,1].forEach(function(s){var t=solid(new T3.BoxGeometry(.12,.38,.03),0xffffff,0x050506);t.position.set(s*.08,-.3,-.01);t.rotation.z=s*.25;seal.add(t)});
-  seal.position.set(.62,-.42,.06);cert.add(seal);
-  cert.position.set(-.55,.15,0);cert.rotation.y=.25;sc.add(cert);
-  /* the hand, seen from the front: four curled knuckles stacked toward you, and a thick thumb on top that pumps */
-  var hand=new T3.Group(),palm=solid(new T3.BoxGeometry(.78,.82,.46),0x8b8b93,0x050506);hand.add(palm);
-  for(var i=0;i<4;i++){var f=solid(new T3.CylinderGeometry(.115,.115,.74,12),0xffffff,0x050506);f.rotation.z=Math.PI/2;f.position.set(.04,.28-i*.19,.26);hand.add(f)}
-  var thumb=new T3.Group(),tb=solid(new T3.CylinderGeometry(.13,.15,.62,12),0xffffff,0x050506);tb.position.y=.31;thumb.add(tb);
-  var tip=solid(new T3.SphereGeometry(.13,12,10),0xffffff,0x050506);tip.position.y=.62;thumb.add(tip);
-  var nail=solid(new T3.BoxGeometry(.13,.16,.02),0xffffff,0x050506);nail.position.set(0,.6,.12);thumb.add(nail);
-  thumb.position.set(-.2,.4,.1);thumb.rotation.z=.12;hand.add(thumb);
-  var cuff=solid(new T3.BoxGeometry(.82,.34,.5),0x52525b,0x050506);cuff.position.y=-.6;hand.add(cuff);
-  hand.scale.setScalar(1.2);hand.position.set(1.55,-.1,.5);hand.rotation.y=-.35;sc.add(hand);
-  v.tick=function(t){var p=Math.max(0,Math.sin(t*3.2));hand.position.y=-.1+p*.18;thumb.rotation.z=.12-p*.1;seal.rotation.z=Math.sin(t*1.4)*.12;sc.rotation.y=Math.sin(t*.45)*.18};
-}
-
 /* ---- Process: the manager, two workers, a gate that checks, and me ---- */
 function sceneOrch(v){
   var sc=v.root;v.cam.position.set(0,2.2,7.2);v.cam.lookAt(0,0,0);
@@ -454,5 +316,56 @@ function sceneOrch(v){
   v.tick=function(t){sc.rotation.y=Math.sin(t*.3)*.28+v.dy;sc.rotation.x=.05+v.dp;w1.rotation.y=t;w2.rotation.y=-t;me.rotation.y=t*.6;man.rotation.y=t*.3};
 }
 
+/* ---- zeroBloat: an app screen with a curve you can drag, and the three kinds of card it teaches with ---- */
+function sceneZB(v){
+  var sc=v.root,S={k:0};v.cam.position.set(0,.5,5.8);v.cam.lookAt(0,0,0);
+  var slab=solid(new T3.BoxGeometry(2.9,2,.08),0xffffff,0x050506);slab.position.set(-.55,.05,-.2);sc.add(slab);
+  var X0=130,Y0=590,X1=930;
+  function pt(){var x=360+S.k*300;return[x,Y0-(x-X0)*.55]}
+  var scr=cvTex(1024,700,function(x,w,h){
+    x.fillStyle='#0A0A0C';x.fillRect(0,0,w,h);x.textAlign='left';x.textBaseline='alphabetic';
+    x.fillStyle='#fff';x.font='800 58px '+SANS;x.fillText('zeroBloat',50,84);
+    x.strokeStyle='#8B8B93';x.lineWidth=4;x.beginPath();x.moveTo(X0,150);x.lineTo(X0,Y0);x.lineTo(X1,Y0);x.stroke();
+    x.fillStyle='#8B8B93';x.font='500 30px '+MONO;x.fillText('Price',30,140);x.fillText('Quantity',780,640);
+    var p=pt(),sh=p[1]+(p[0]-X0)*.6;
+    x.strokeStyle='#fff';x.lineWidth=7;x.beginPath();x.moveTo(X0+10,Y0-6);x.lineTo(820,Y0-(820-X0)*.55);x.stroke();
+    x.setLineDash([16,12]);x.lineWidth=4;x.strokeStyle='#8B8B93';x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0],Y0);x.moveTo(p[0],p[1]);x.lineTo(X0,p[1]);x.stroke();x.setLineDash([]);
+    x.strokeStyle='#fff';x.lineWidth=7;x.beginPath();x.moveTo(p[0]-200,p[1]-120);x.lineTo(p[0]+230,p[1]+138);x.stroke();
+    x.fillStyle='#fff';x.beginPath();x.arc(p[0],p[1],19,0,7);x.fill();x.font='700 34px '+MONO;x.fillText('D',p[0]+242,p[1]+150);x.fillText('S',832,Y0-(832-X0)*.55);
+  });
+  var pl=plane(2.8,1.914,scr);pl.position.z=.05;slab.add(pl);
+  var grip=new T3.Group();grip.position.z=.09;slab.add(grip);
+  function put(){scr.draw();var p=pt();grip.position.x=(p[0]/1024-.5)*2.8;grip.position.y=(.5-p[1]/700)*1.914}
+  var cards=['Learn it','Mug it up','Practise it'].map(function(n,i){
+    var g=solid(new T3.BoxGeometry(1.15,.42,.05),0xffffff,0x050506),tx=cvTex(512,180,function(x,w,h){x.fillStyle=i===2?'#fff':'#050506';x.fillRect(0,0,w,h);x.fillStyle=i===2?'#000':'#fff';x.font='700 58px '+SANS;x.textAlign='center';x.textBaseline='middle';x.fillText(n,w/2,h/2)}),p=plane(1.11,.38,tx);
+    p.position.z=.03;g.add(p);g.position.set(4,.65-i*.6,.35);sc.add(g);return g;
+  });
+  sc.add(grid(-1.15,8,32));put();
+  var tl=tlLoop(v,null);
+  tl.add({targets:cards.map(function(c){return c.position}),x:[4,1.35],delay:A.stagger(160),duration:900,easing:'easeOutExpo'})
+    .add({targets:S,k:[0,1],duration:1700,easing:'easeInOutSine',update:put},500)
+    .add({targets:S,k:[1,.35],duration:1500,easing:'easeInOutSine',update:put});
+  v.post=put;v.api={grip:grip,cards:cards};
+  v.tick=function(t){sc.rotation.y=Math.sin(t*.4)*.14-.08+v.dy;sc.rotation.x=.04+v.dp;cards.forEach(function(c,i){c.position.z=.35+Math.sin(t*1.1+i)*.05})};
+}
 
-
+/* ---- Iron Curtain: a globe, two capitals, and a phone line between them that someone else is listening to ---- */
+function sceneIC(v){
+  var sc=v.root,o={l:0,tap:0,p:0};v.cam.position.set(0,.8,5.4);v.cam.lookAt(0,0,0);
+  var R0=1.35,gl=new T3.Group();sc.add(gl);
+  gl.add(new T3.Mesh(new T3.SphereGeometry(R0*.985,40,28),new T3.MeshBasicMaterial({color:0x050506})));
+  for(var i=-3;i<=3;i++){var a=i*Math.PI/8,c=circ(Math.cos(a)*R0,72,0x8b8b93,.55);c.position.y=Math.sin(a)*R0;gl.add(c)}
+  for(i=0;i<6;i++){var m=circ(R0,72,0x8b8b93,.55);m.rotation.z=Math.PI/2;m.rotation.order='YXZ';m.rotation.y=i*Math.PI/6;gl.add(m)}
+  function at(lat,lon,r){var a=lat*Math.PI/180,b=lon*Math.PI/180;return new T3.Vector3(Math.cos(a)*Math.sin(b)*r,Math.sin(a)*r,Math.cos(a)*Math.cos(b)*r)}
+  function pin(lat,lon,name){var p=at(lat,lon,R0),g=solid(new T3.BoxGeometry(.13,.13,.13),0xffffff,0xffffff);g.position.copy(p);g.lookAt(0,0,0);gl.add(g);if(name){var l=label(name,.2,'#FFFFFF');l.position.copy(at(lat+13,lon,R0*1.14));gl.add(l)}return g}
+  var w=pin(34,-52,'WASHINGTON'),k=pin(40,48,'MOSCOW'),t3=pin(-8,4,'LISTENING IN');
+  var cv=new T3.CubicBezierCurve3(at(34,-52,R0),at(52,-28,R0*1.55),at(54,24,R0*1.55),at(40,48,R0)),pts=cv.getPoints(80),geo=new T3.BufferGeometry().setFromPoints(pts),line=new T3.Line(geo,new T3.LineBasicMaterial({color:0xffffff}));gl.add(line);
+  var mid=cv.getPoint(.5),tapL=new T3.Line(new T3.BufferGeometry().setFromPoints([at(-8,4,R0),at(14,3,R0*1.25),mid]),new T3.LineDashedMaterial({color:0xffffff,dashSize:.07,gapSize:.05}));tapL.computeLineDistances();gl.add(tapL);
+  var msg=solid(new T3.BoxGeometry(.11,.11,.11),0xffffff,0xffffff);gl.add(msg);
+  function put(){geo.setDrawRange(0,Math.max(1,Math.round(o.l*81)));tapL.visible=o.tap>.5;t3.visible=o.tap>.3;msg.visible=o.l>.98;msg.position.copy(cv.getPoint(o.p))}
+  put();sc.add(grid(-1.6,8,32));
+  var tl=tlLoop(v,null);
+  tl.add({targets:o,l:[0,1],duration:1100,easing:'easeInOutSine',update:put}).add({targets:o,p:[0,1],duration:1300,easing:'easeInOutSine',update:put}).add({targets:o,tap:[0,1],duration:300,easing:'linear',update:put},'-=900').add({targets:o,p:[1,0],duration:1500,easing:'easeInOutSine',update:put});
+  v.post=put;v.api={w:w,k:k,msg:msg,tap:t3};
+  v.tick=function(t){gl.rotation.y=Math.sin(t*.35)*.22+v.dy;gl.rotation.x=.12+v.dp};
+}
