@@ -15,7 +15,7 @@ var INTRO=[
 ];
 var FACTS=[
   'Seven projects: five personal ones, and two made for his racing team.',
-  'Newest: zeroBloat, first released 18 Dec 2026. His school uses it for teaching.',
+  'Newest: zeroBloat, first released 18 Dec 2026. Students at his school revise with it before exams, and teachers use it to give exams.',
   'Two released with installers: Blackbook and Takt.',
   'Team Cardinal, his four-person F1 in Schools team (the contest is now called STEM Racing), placed 2nd at the India national final, and 1st (Overall Champions, plus the Sustainability Award) at the National Qualifiers, both in 2026. These are team results.',
   'His role on Team Cardinal: Enterprise Director: brand, sponsors, budget, website and portal. The race cars are the team\'s work. He built the public website and the private management portal.'

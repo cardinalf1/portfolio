@@ -5,7 +5,7 @@ One page, 19 scenes, played by scrolling. Where the words live:
 - `src/js/30-director.js`: every scene. Search for the quoted text, it appears once. `nm` is the scene's name, shown on the cue as `Next: ...`.
 - `src/js/10-content.js`: project records (name, status, links), the timeline (`TL`), the email and the resume link (`SITE`).
 - `src/body.html`: the top bar and the scroll cue.
-- `src/js/20-3d.js`: words drawn inside the 3D scenes.
+- `src/js/20-art.js`: words drawn inside the pictures.
 - `src/head.html`: tab title, search description, share preview.
 - `tools/plain.js`: the plain text version for screen readers, search engines and AI agents (`?plain` shows it).
 
@@ -19,7 +19,7 @@ Rules for any change are in AGENTS.md: no em dashes, never say he built the car,
 
 ## Scenes
 
-1. **Hello.** `Hi. I am Raghav.` / `Student. Bengaluru. Makes things. One of them is not built yet. This is a short film. Your scroll plays it.` / `[ JUST GIVE ME THE RESUME ]`, which runs away as `[ NOPE ]`, then `[ WATCH THE FILM FIRST ]`, then is pinned.
+1. **Hello.** `Hi. I am` and then `Raghav.` built from pixels. It comes out as `Rgahav.` and a cursor labelled `FIXING A TYPO` swaps the letters. / `Student. Bengaluru. Makes things. One of them is not built yet. This is a short film. Your scroll plays it.` No resume button here: it lives in the top bar.
 
 How I work
 
@@ -31,7 +31,7 @@ How I work
 
 Projects
 
-7. **zeroBloat.** `A study app. My school uses it for teaching.`
+7. **zeroBloat.** `Kids at my school revise with it before exams.` / `Then the teachers use it to give the exams. I supply both sides. It also works with no internet, so that excuse is gone.`
 8. **Blackbook.** `Your laptop is now an exam hall. You double-click, it opens. Revolutionary.` Always keep `Not affiliated with the College Board.`
 9. **Takt.** `It works in any app and deletes your "um"s. Most of them. It is not a miracle worker.`
 10. **Iron Curtain.** Always keep that it is built on Open Historia.
