@@ -174,7 +174,7 @@ function nm(n,suf){return '<b class="num" data-fx="count" data-n="'+n+'" data-s=
 function ghb(p){return p.repo||p.live?'<div class="endb pg" data-fx="rise">'+(p.live?'<a class="btn pri" href="'+esc(p.live)+'" target="_blank" rel="noopener">Open '+esc(p.name)+'</a>':'')+(p.repo?'<a class="btn ghl" href="'+esc(p.repo)+'" target="_blank" rel="noopener" aria-label="'+esc(p.name)+' on GitHub">'+GHI+'GitHub</a>':'')+'</div>':''}
 function sta(p){return '<p class="st" data-fx="left">'+sqi(p.sq)+esc(p.status)+'</p>'}
 /* the pictures wait until the previous beat has fully left, so they never sit on top of words still being read */
-function vz(name,cls){return '<div class="vz '+(cls||'')+'" data-viz="'+name+'" data-fx="art" data-d="'+(GAP+120)+'"></div>'}
+function vz(name,cls){return '<div class="vz '+(cls||'')+'" data-viz="'+name+'" data-fx="art" data-d="'+GAP+'"></div>'}
 function D(ms){return ' data-d="'+ms+'"'}
 var SCR='#%&*+=/<>?01ABCDEFGHKXYZ';
 function prj(id){var all=P1.concat(P2);for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i]}
@@ -277,18 +277,27 @@ bt({nm:'Work with me',chap:'About me',dur:4200,cls:'pc',html:hd('I will work for
 
 /* ---------------- Contact ---------------- */
 var COPYWAIT=function(){return false},AUTOCOPY=null; /* set in 40-extras.js */
-/* The email is there from the first moment, and a cursor walks straight to the button and copies it. Under that row is an
+/* The email is there from the first moment, and a cursor flies around the screen, lands on the button and clicks it. Under that row is an
    empty strip as tall as the cursor's tag, so "Beat you to it :)" never lies on top of anything */
-bt({id:'contact',nm:'Contact',chap:'Contact',dur:4600,settle:2600,cls:'pl end',last:true,html:hd('~Got a real [[probelm]]problem?|Email me.')+as('Email is the best way to reach me. Carrier pigeons keep getting lost.')+'<div class="mrow" data-fx="rise"'+D(120)+'><div class="mail"><code>'+esc(SITE.email)+'</code></div><button type="button" class="btn pri" data-end="copy">Copy email</button></div><div class="endb pg" data-fx="rise"'+D(420)+'><a class="btn" href="mailto:'+esc(SITE.email)+'">Write to me</a>'+(SITE.resume?'<a class="btn" href="'+esc(SITE.resume)+'" target="_blank" rel="noopener">Normal resume</a>':'')+'<button type="button" class="btn" data-end="again">Back to the start</button></div>',
+bt({id:'contact',nm:'Contact',chap:'Contact',dur:6600,settle:5600,cls:'pl end',last:true,html:hd('~Got a real [[probelm]]problem?|Email me.')+as('Email is the best way to reach me. Carrier pigeons keep getting lost.')+'<div class="mrow" data-fx="rise"'+D(120)+'><div class="mail"><code>'+esc(SITE.email)+'</code></div><button type="button" class="btn pri" data-end="copy">Copy email</button></div><div class="endb pg" data-fx="rise"'+D(420)+'><a class="btn" href="mailto:'+esc(SITE.email)+'">Write to me</a>'+(SITE.resume?'<a class="btn" href="'+esc(SITE.resume)+'" target="_blank" rel="noopener">Normal resume</a>':'')+'<button type="button" class="btn" data-end="again">Back to the start</button></div>',
   setup:function(b){
-    b.clickT=b.start+1500;b.btn=$('[data-end=copy]',b.el);b.done=false;
+    b.clickT=b.start+5100;b.btn=$('[data-end=copy]',b.el);b.done=false;
     /* going back resets it */
-    b.upd=function(){if(reduce)return;var on=T>=b.clickT;if(on!==b.done){b.done=on;if(AUTOCOPY)AUTOCOPY(on,b.btn)}};
+    b.upd=function(){if(reduce)return;var hit=T>=b.clickT&&T<b.clickT+260;if(hit!==b.hit){b.hit=hit;b.btn.classList.toggle('hit',hit)}var on=T>=b.clickT;if(on!==b.done){b.done=on;if(AUTOCOPY)AUTOCOPY(on,b.btn)}};
   },
   ag:function(b){
-    var t3=b.start+250,t4=b.start+b.dur+10,k=segFree(3,t3,t4)?3:pickAg(t3,t4);if(k<0)k=3;
-    seg(k,t3,t4,atEl(b.btn,.9,.7),{label:'CLICKING',clicks:[b.clickT]});
-    Object.defineProperty(AGS[k].segs[AGS[k].segs.length-1],'label',{get:function(){return T<b.clickT?'COPYING':COPYWAIT()?'TAP ANYWHERE':'!Beat you to it :)'}})}});
+    var t3=b.start+250,t4=b.start+b.dur+10,k=[0,4,2,5].filter(function(i){return segFree(i,t3,t4)})[0],land=atEl(b.btn,.9,.7);if(k==null)k=0; /* a bright one, it has to be seen */
+    /* the flight: a smooth line through these points of the window (0 to 1), and the last one is the button */
+    var P=[[-.06,.9],[.12,.45],[.42,.16],[.8,.2],[.92,.52],[.7,.82],[.42,.72],[.4,.36],[.66,.24],[.84,.5]],t5=b.clickT-450;
+    function fly(){
+      var L=land(),W=innerWidth,H=innerHeight,n=P.length,u=clamp((T-t3)/(t5-t3),0,1);if(u>=1)return L;
+      u=(1-Math.pow(1-u,1.25))*n;var i=Math.min(n-1,Math.floor(u)),f=u-i;
+      function pt(j){return j>=n?[L.x,L.y]:[P[Math.max(0,j)][0]*W,P[Math.max(0,j)][1]*H]}
+      var a=pt(i-1),c=pt(i),d=pt(i+1),e=pt(i+2);function cr(m){return .5*(2*c[m]+(d[m]-a[m])*f+(2*a[m]-5*c[m]+4*d[m]-e[m])*f*f+(3*c[m]-a[m]-3*d[m]+e[m])*f*f*f)}
+      return{x:cr(0),y:cr(1)};
+    }
+    seg(k,t3,t4,fly,{label:'CLICKING',clicks:[b.start+1700,b.start+3000,b.clickT]});
+    Object.defineProperty(AGS[k].segs[AGS[k].segs.length-1],'label',{get:function(){return T<b.start+2300?'!WHERE IS THAT BUTTON':T<t5-500?'!FOUND IT':T<b.clickT?'!LANDING':COPYWAIT()?'TAP ANYWHERE':'!Beat you to it :)'}})}});
 
 /* ---------------- chapter cards: a title card between chapters. The title decodes from noise, a cursor draws the rule,
    and the chapter name drifts huge and hollow behind it ---------------- */
@@ -303,10 +312,10 @@ bt({id:'contact',nm:'Contact',chap:'Contact',dur:4600,settle:2600,cls:'pl end',l
 })();
 
 /* ===================== build the beats ===================== */
-var DIN={scram:1000,line:900,ghost:900,stamp:520,rise:760,fade:600,left:850,right:850,scale:950,art:950,drop:800,wipe:800,count:1150};
+var DIN={scram:1000,line:900,ghost:900,stamp:520,rise:760,fade:600,left:850,right:850,scale:950,art:620,drop:800,wipe:800,count:1150};
 BEATS.forEach(function(b,i){
   var html=b.html;b.cls=b.cls||'pl';
-  if(b.obj){var ob='<div class="ob" data-viz="'+b.obj+'" data-fx="art" data-ag="carry" data-d="'+(GAP+150)+'"></div>';b.cls+=' obj';html=/\bpc\b/.test(b.cls)?ob+'<div class="tx">'+html+'</div>':'<div class="tx">'+html+'</div>'+ob}
+  if(b.obj){var ob='<div class="ob" data-viz="'+b.obj+'" data-fx="art" data-ag="carry" data-d="'+GAP+'"></div>';b.cls+=' obj';html=/\bpc\b/.test(b.cls)?ob+'<div class="tx">'+html+'</div>':'<div class="tx">'+html+'</div>'+ob}
   var el=document.createElement('section');el.className='bt '+b.cls;el.setAttribute('aria-label',b.chap);
   el.innerHTML='<div class="bi">'+html+'</div>';stage.appendChild(el);
   b.el=el;b.bi=el.firstChild;b.vis=false;b.vw=[];b.viewsMade=false;b.k=i;
@@ -365,11 +374,11 @@ BEATS.forEach(function(b,i){
 total=BEATS[BEATS.length-1].start+BEATS[BEATS.length-1].dur;
 
 /* ---- scroll to film time. Each scene owns one stretch of scroll (STEP). Most of it is the readable part of the scene, the last
-   bit is the move to the next one. Two or three notches of a wheel, or one swipe, is one scene. If the viewer stops in the middle of a move, the scene finishes itself, so nobody is left on a
+   bit is the move to the next one. On a computer that is four or five notches of a wheel and the film plays slowly; on a phone one short swipe, and it plays fast. If the viewer stops in the middle of a move, the scene finishes itself, so nobody is left on a
    half empty screen. The page itself never scrolls on its own ---- */
-var SC=BEATS.filter(function(b){return !b.card}),STEP=400,HOLDU=.62,LW=0,VH=0,fin=null,sDir=1,lastSY=0,lastST=-1e9;
+var SC=BEATS.filter(function(b){return !b.card}),PHONE=false,STEP=400,HOLDU=.62,LW=0,VH=0,fin=null,sDir=1,lastSY=0,lastST=-1e9;
 INTRO=SC[0].s;
-function layout(){if(innerWidth===LW&&Math.abs(innerHeight-VH)<160)return false;LW=innerWidth;VH=innerHeight;STEP=clamp(Math.round(VH*.5),320,480);return true}
+function layout(){if(innerWidth===LW&&Math.abs(innerHeight-VH)<160)return false;LW=innerWidth;VH=innerHeight;PHONE=innerWidth<860||matchMedia('(pointer:coarse)').matches;STEP=PHONE?clamp(Math.round(VH*.38),240,340):clamp(Math.round(VH*.68),420,640);return true}
 layout();
 function filmAt(y){
   var n=SC.length-1,i=clamp(Math.floor(y/STEP),0,n),u=clamp(y/STEP-i,0,1),b=SC[i];
@@ -459,12 +468,13 @@ function itemFx(it){
     case 'drop':ty+=xi*innerHeight*.7;rot+=xi*12;op*=1-clamp((x-.5)/.5,0,1);break;
     default:op*=1-x;
   }
+  /* a picture does not fade or grow: it resolves out of big blocks, and falls back into them. This has to run before the
+     "nothing changed" check below, or the last step to sharp is skipped and the picture stays blocky while it is read */
+  if(it.fx==='art'&&op>.002){op=clamp(Math.ceil(op*5)/5,0,1);if(it.el._view){var bl=Math.max(1-ein,x);it.el._view.mo=bl>.75?8:bl>.5?4:bl>.25?2:1}}
   var key;
   if(op<=.002)key='h';
   else key=tx.toFixed(2)+'|'+ty.toFixed(2)+'|'+sc.toFixed(4)+'|'+rot.toFixed(2)+'|'+op.toFixed(3)+'|'+clip;
   if(key===it.key)return;it.key=key;var s=it.el.style;
-  /* a picture does not fade or grow: it resolves out of big blocks, and falls back into them */
-  if(it.fx==='art'&&op>.002){op=clamp(Math.ceil(op*5)/5,0,1);if(it.el._view){var bl=Math.max(1-ein,x);it.el._view.mo=bl>.75?12:bl>.55?8:bl>.38?6:bl>.24?4:bl>.12?2:1}}
   if(key==='h'){s.visibility='hidden';return}
   s.visibility='';s.opacity=op>=.999?'':op.toFixed(3);
   s.transform=(tx||ty||sc!==1||rot)?'translate3d('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px,0) rotate('+rot.toFixed(2)+'deg) scale('+sc.toFixed(4)+')':'';
@@ -578,9 +588,11 @@ function frame(now){
   if(lenis)lenis.raf(now);
   if(started&&!document.hidden)introCur=Math.min(INTRO,introCur+dt*1000);
   /* the film follows the scroll at a pace that can be watched: a scene plays, it never flashes past */
-  var tgt=!started?0:introCur<INTRO&&window.scrollY<2?introCur:target(now),gap2=tgt-TT,mv=(3200+Math.abs(gap2)*.9)*dt;
+  var tgt=!started?0:introCur<INTRO&&window.scrollY<2?introCur:target(now),gap2=tgt-TT,mv=(PHONE?4600+Math.abs(gap2)*1.2:2300+Math.abs(gap2)*.5)*dt;
+  /* the last scene plays at one steady pace, so the flight to the Copy button can be watched */
+  var lb=SC[SC.length-1];if(gap2>0&&TT>=lb.start)mv=Math.min(mv,2000*dt);
   goal=tgt;TT+=clamp(gap2,-mv,mv);
-  var wN=15,nS=Math.max(1,Math.ceil(dt/.008)),hS=dt/nS;
+  var wN=PHONE?18:11,nS=Math.max(1,Math.ceil(dt/.008)),hS=dt/nS;
   for(var si=0;si<nS;si++){TV+=(wN*wN*(TT-T)-2*wN*TV)*hS;T+=TV*hS}
   if(Math.abs(tgt-T)<.4&&Math.abs(TV)<6){T=tgt;TV=0}
   if(gated()&&T>LIM.gate){T=LIM.gate;TV=0}
@@ -688,7 +700,7 @@ if(reduce){
   });
 }else{
   setTrack();addEventListener('resize',function(){var k=sceneAt();if(layout()){setTrack();goScene(k,true)}});
-  if(window.Lenis){try{lenis=new Lenis({lerp:.14,wheelMultiplier:1,smoothWheel:true})}catch(e){lenis=null}}
+  if(window.Lenis){try{lenis=new Lenis({lerp:.1,wheelMultiplier:1,smoothWheel:true})}catch(e){lenis=null}}
   requestAnimationFrame(frame);
   Promise.race([(document.fonts&&Promise.all([document.fonts.ready,document.fonts.load('8px Tiny5')]))||Promise.resolve(),new Promise(function(r){setTimeout(r,1800)})]).then(function(){setTimeout(function(){started=true},200)});
   window.__film={beats:BEATS,make:makeBeatViews,agents:AGS,get T(){return T},get moving(){return !!CUT||Math.abs(goal-T)>2||Math.abs(TT-T)>2||Math.abs(TV)>10},total:total,scenes:SC.map(function(b){return{nm:b.nm,chap:b.chap,start:b.start,s:b.s,e:b.e}}),go:goScene,
