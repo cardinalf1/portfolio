@@ -17,7 +17,7 @@ if not shutil.which('node'):
     raise SystemExit('build.py needs Node to write the plain text version. Install Node and run it again.')
 subprocess.run(['node', os.path.join(root, 'tools', 'plain.js')], check=True)
 libs = ''
-for name in ('anime.min.js', 'three.min.js', 'lenis.min.js', 'simplex-noise.js'):
+for name in ('anime.min.js', 'lenis.min.js', 'simplex-noise.js'):
     libs += '<script>' + rd('lib/' + name).replace('</script', '<\\/script') + '</script>\n'
 js = ''
 for p in sorted(glob.glob(os.path.join(root, 'src', 'js', '*.js'))):

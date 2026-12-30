@@ -10,9 +10,11 @@
   var rs=$('#hRs');if(SITE.resume)rs.href=SITE.resume;else rs.style.display='none';
 
   /* toast */
-  var toastEl=$('#toast'),tAn=null;
+  var toastEl=$('#toast'),tAn=null,tOff=0;
   function toast(msg,ms){
     toastEl.textContent=msg;if(tAn)tAn.pause();
+    /* it takes the place of the scroll cue for a moment, so it covers no words */
+    clearTimeout(tOff);hintEl.classList.add('away');tOff=setTimeout(function(){hintEl.classList.remove('away')},(ms||2200)+500);
     tAn=A.timeline({easing:'easeOutExpo'})
       .add({targets:toastEl,opacity:[0,1],translateY:[14,0],translateX:['-50%','-50%'],duration:450})
       .add({targets:toastEl,opacity:[1,0],translateY:[0,-8],translateX:['-50%','-50%'],duration:420,easing:'easeInQuad'},(ms||2200));
@@ -31,7 +33,10 @@
   TAPS.forEach(function(n){addEventListener(n,function(e){var b=waiting;if(!b||(e.target.closest&&e.target.closest('[data-end=copy]')))return;waiting=null;copy(b,true)},{passive:true})});
   AUTOCOPY=function(on,btn){if(on)copy(btn,true);else{waiting=null;btn.textContent='Copy email'}};
   stage.addEventListener('click',function(e){var b=e.target.closest('[data-end]');if(!b)return;if(b.getAttribute('data-end')==='copy')copy(b);else if(reduce)window.scrollTo(0,0);else goScene(0)});
-  if(reduce)return;
+  if(reduce){
+    /* no film: the email copies itself when its button scrolls into view */
+    var cb=$('[data-end=copy]');if(cb&&window.IntersectionObserver){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();copy(cb,true)}},{threshold:1});io.observe(cb)}
+    return}
 
 
   /* ---- small jokes. None of them change the film ---- */

@@ -8,7 +8,7 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = os.path.join(root, 'tools', 'shots'); os.makedirs(out, exist_ok=True)
 times = [int(a) for a in sys.argv[1:]] or [0, 6000, 20000, 45000, 75000, 98000]
 with sync_playwright() as p:
-    b = p.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    b = p.chromium.launch(args=['--disable-gpu'])
     pg = b.new_page(viewport={'width': 1440, 'height': 900})
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))

@@ -13,7 +13,7 @@ var LIM=null;
   LIM.i=SC.indexOf(ps);LIM.passed=false;
   try{LIM.open=sessionStorage.getItem('limOpen')==='1'}catch(e){}
   var slp=-1;for(var k=0;k<6&&slp<0;k++)if(segFree(k,LIM.t0+200,LIM.gate+1300))slp=k;if(slp<0)slp=0;
-  seg(slp,LIM.t0+200,LIM.gate+1300,function(){var r=R(el);return{x:r.left+r.width*.3,y:r.top-49}},{label:'!USAGE FULL. SLEEPING'});
+  seg(slp,LIM.t0+200,LIM.gate+1300,function(){var r=R(el);return innerWidth<860||innerHeight<500?{x:r.left+r.width*.3,y:r.top-49}:{x:r.right-270,y:r.top+48}},{label:'!USAGE FULL. SLEEPING'});
   var asg=AGS[slp].segs[AGS[slp].segs.length-1];LIM.ag=slp;
   Object.defineProperty(asg,'label',{get:function(){return LIM.open&&T>=LIM.gate-5?'SWITCHING MODEL':'!USAGE FULL. SLEEPING'}});
   function live(){return !LIM.open&&T>=LIM.gate-5&&el.style.visibility==='visible'}

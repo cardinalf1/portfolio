@@ -1,6 +1,6 @@
 # Raghav Bahadur portfolio
 
-One page: a short film made of live web parts and 3D scenes (not a video), about how Raghav works and what he has made. Scrolling down plays it, scrolling up rewinds it. It never moves by itself.
+One page: a short film made of live web parts and pixel art (not a video), about how Raghav works and what he has made. Scrolling down plays it, scrolling up rewinds it. It never moves by itself.
 
 ## Run it
 
@@ -25,12 +25,12 @@ Open `CONTENT.md`. Every scene lists its text and the file to edit. Then rebuild
 - `src/js/00-core.js` helpers
 - `src/js/05-pixel.js` the pixel art layer: pixel size, sprites, dithering
 - `src/js/10-content.js` project data, timeline, email
-- `src/js/20-3d.js` the 3D scenes
+- `src/js/20-art.js` the pixel pictures, drawn in code
 - `src/js/30-director.js` the beats (all on-screen words), element motion, cursor agents, camera, confetti, timing
 - `src/js/35-gags.js` the usage limit window and the resume button that runs away
 - `src/js/40-extras.js` opening slate, section links (`#projects`), copy email, hidden jokes, printing
 - `src/moved.html` redirect for old addresses
-- `lib/` third party files, inlined by build: anime (timelines), three (3D), Lenis (smooth scroll), simplex-noise (cursor drift)
+- `lib/` third party files, inlined by build: anime (timelines), Lenis (smooth scroll), simplex-noise (cursor drift)
 - `tools/capture.py` still frames for review
 - `tools/plain.js` builds the plain text version (`src/plain.html`, `src/llms.txt`) from the content; `build.py` runs it when Node is installed
 - `AGENTS.md` rules for AI agents working on this repo

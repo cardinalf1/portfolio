@@ -5,7 +5,7 @@ One page, 19 scenes, played by scrolling. Where the words live:
 - `src/js/30-director.js`: every scene. Search for the quoted text, it appears once. `nm` is the scene's name, shown on the cue as `Next: ...`.
 - `src/js/10-content.js`: project records (name, status, links), the timeline (`TL`), the email and the resume link (`SITE`).
 - `src/body.html`: the top bar and the scroll cue.
-- `src/js/20-3d.js`: words drawn inside the 3D scenes.
+- `src/js/20-art.js`: words drawn inside the pictures.
 - `src/head.html`: tab title, search description, share preview.
 - `tools/plain.js`: the plain text version for screen readers, search engines and AI agents (`?plain` shows it).
 
