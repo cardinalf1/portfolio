@@ -19,7 +19,7 @@ Rules for any change are in AGENTS.md: no em dashes, never say he built the car,
 
 ## Scenes
 
-1. **Hello.** `Hi. I am Raghav.` / `Student. Bengaluru. Makes things. One of them is not built yet. This is a short film. Your scroll plays it.` / `[ JUST GIVE ME THE RESUME ]`, which runs away as `[ NOPE ]`, then `[ WATCH THE FILM FIRST ]`, then is pinned.
+1. **Hello.** `Hi. I am` and then `Raghav.` built from pixels. It comes out as `Rgahav.` and a cursor labelled `FIXING A TYPO` swaps the letters. / `Student. Bengaluru. Makes things. One of them is not built yet. This is a short film. Your scroll plays it.` / `[ JUST GIVE ME THE RESUME ]`, which runs away as `[ NOPE ]`, then `[ WATCH THE FILM FIRST ]`, then is pinned.
 
 How I work
 

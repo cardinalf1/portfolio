@@ -13,7 +13,7 @@ var LIM=null;
   LIM.i=SC.indexOf(ps);LIM.passed=false;
   try{LIM.open=sessionStorage.getItem('limOpen')==='1'}catch(e){}
   var slp=-1;for(var k=0;k<6&&slp<0;k++)if(segFree(k,LIM.t0+200,LIM.gate+1300))slp=k;if(slp<0)slp=0;
-  seg(slp,LIM.t0+200,LIM.gate+1300,function(){var r=R(el);return{x:r.left+34,y:r.top-20}},{label:'!USAGE FULL. SLEEPING'});
+  seg(slp,LIM.t0+200,LIM.gate+1300,function(){var r=R(el);return{x:r.left+r.width*.3,y:r.top-49}},{label:'!USAGE FULL. SLEEPING'});
   var asg=AGS[slp].segs[AGS[slp].segs.length-1];LIM.ag=slp;
   Object.defineProperty(asg,'label',{get:function(){return LIM.open&&T>=LIM.gate-5?'SWITCHING MODEL':'!USAGE FULL. SLEEPING'}});
   function live(){return !LIM.open&&T>=LIM.gate-5&&el.style.visibility==='visible'}
@@ -28,7 +28,7 @@ var LIM=null;
     var ids=[];for(var i=0;i<6&&ids.length<4;i++)if(i!==LIM.ag)ids.push(i);LIM.holders=ids;
     /* each cursor's tip sits exactly on a corner, pointing in, with its body outside the button */
     var ROT=[180,-90,90,0];
-    ids.forEach(function(ai,j){var h=HP[j];AGS[ai].ovr={lock:1,rot:ROT[j],fn:function(){var r=R(btn);return{x:r.left+r.width*h[0]-1.625,y:r.top+r.height*h[1]-1.625}},sg:{label:HL[j],clicks:[],grab:true,shape:null,frame:null},on:vis}});
+    ids.forEach(function(ai,j){var h=HP[j];AGS[ai].ovr={lock:1,rot:ROT[j],fn:function(){var r=R(btn);return{x:r.left+r.width*h[0]-2,y:r.top+r.height*h[1]-2}},sg:{label:HL[j],clicks:[],grab:true,shape:null,frame:null},on:vis}});
     say(LIM.round?'They dragged it back. Quick.':'Fine. The interns are holding it still. Click it.');
     clearTimeout(LIM.bt);LIM.bt=setTimeout(breakFree,3000);
   }
@@ -120,7 +120,7 @@ function runaway(a,cfg){
   var CH=[['!AFTER IT','!THERE IT GOES'],['!LEFT. NO, RIGHT','!I GOT THIS'],['!CORNER IT','!GET IT','!NOW WE HAVE IT']];
   function say(t,ms){TOAST&&TOAST(t,ms||1500)}
   function vis(){return cfg.vis()&&a.getBoundingClientRect().width>0}
-  function corner(j){var r=CK[j].getBoundingClientRect();return{x:r.left-1.625,y:r.top-1.625}}
+  function corner(j){var r=CK[j].getBoundingClientRect();return{x:r.left-2,y:r.top-2}}
   function center(){var r=a.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}}
   function move(ez,dur,rot){A.remove(a);A({targets:a,translateX:bx,translateY:by,rotate:rot||0,duration:dur||640,easing:ez||'easeOutElastic(1, .55)'})}
   /* the emptiest place far away: clear of the words, the other buttons, the bars and the scroll cue */
@@ -192,6 +192,6 @@ function runaway(a,cfg){
   runaway(a,{
     labels:['[ NOPE ]','[ WATCH THE FILM FIRST ]','[ JUST GIVE ME THE RESUME ]'],
     vis:function(){var b=BEATS[0];return b&&b.vis&&!CUT&&getComputedStyle(a.parentNode).visibility!=='hidden'},
-    obstacles:function(){return $$('.pr,.aside',BEATS[0].el).map(R)}
+    obstacles:function(){return $$('.pr,.pxn,.aside',BEATS[0].el).map(R)}
   });
 })();
