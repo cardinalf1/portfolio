@@ -565,3 +565,5 @@ html.static .g-r{min-height:52px}
 /* the cue fills up as you scroll, so it is clear how much further the next scene is */
 #hint::after{content:'';position:absolute;left:0;bottom:0;height:calc(var(--px)*2);width:var(--go,0%);background:#8B8B93}
 #hint.lock::after{display:none}
+/* the moment a cursor clicks it */
+.btn.pri.hit{background:#5C5C66;color:#fff;transform:translateY(var(--px))}

@@ -52,7 +52,7 @@ About me
 
 Contact
 
-19. `Got a real problem? Email me.` / `Email is the best way to reach me. Carrier pigeons keep getting lost.` Buttons: `Copy email`, `Write to me`, `Normal resume`, `Back to the start`. A cursor clicks `Copy email` by itself, the email is copied, and its tag says `Beat you to it :)`. Browsers that need a tap first (iPhone) copy it on the next tap anywhere, and the tag says `TAP ANYWHERE` until then.
+19. `Got a real problem? Email me.` / `Email is the best way to reach me. Carrier pigeons keep getting lost.` Buttons: `Copy email`, `Write to me`, `Normal resume`, `Back to the start`. A cursor flies around (`WHERE IS THAT BUTTON`, `FOUND IT`, `LANDING`), clicks `Copy email` by itself, the email is copied, and its tag says `Beat you to it :)`. Browsers that need a tap first (iPhone) copy it on the next tap anywhere, and the tag says `TAP ANYWHERE` until then.
 
 ## Hidden jokes (`src/js/40-extras.js`)
 
