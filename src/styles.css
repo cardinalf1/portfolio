@@ -372,11 +372,6 @@ html.static #cf,html.static #limit{display:none}
 .ag .tg.big{font:400 17px/1 var(--mono);padding:9px 15px;border:1px solid #fff;box-shadow:0 0 0 3px #000,0 0 26px rgba(255,255,255,.55);left:30px;top:30px}
 .ag.fl .tg.big{left:auto;right:30px}
 /* the resume button that runs away */
-.endb.rsm{justify-content:flex-start;margin-top:clamp(14px,2.6vh,28px)}html.static .endb.rsm{display:flex}
-.rsm a{position:relative;z-index:5;will-change:transform;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.btn.runaway.held,.btn.runaway.held:hover{background:#fff;color:#000;border-color:#fff}
-.runaway .ck{position:absolute;width:0;height:0;pointer-events:none}
-.runaway .a1{left:0;top:0}.runaway .a2{right:0;top:0}.runaway .a3{left:0;bottom:0}.runaway .a4{right:0;bottom:0}
 /* while the window blocks the scroll the cue says so */
 #hint.lock{grid-template-columns:auto}#hint.lock svg{display:none}#hint.lock{padding-left:16px}
 #limit .lbt span{;font-size:clamp(13px,.95vw,15px);min-height:44px;display:inline-flex;align-items:center}
@@ -433,7 +428,7 @@ canvas{image-rendering:pixelated}
 /* frames: four strips of light with the corners left out, the way a pixel box is drawn */
 .btn,.mail,#toast,#hint,#limit .lbt span{border:0;margin-left:var(--px);margin-right:var(--px);box-shadow:0 calc(var(--px)*-1) 0 var(--e),0 var(--px) 0 var(--e),calc(var(--px)*-1) 0 0 var(--e),var(--px) 0 0 var(--e)}
 .btn,.mail,#limit .lbt span{--e:#8B8B93}
-.btn.pri,.btn:hover,.btn:focus-visible,#toast,#hint,#limit .lbt span.b,.btn.runaway.held{--e:#fff}
+.btn.pri,.btn:hover,.btn:focus-visible,#toast,#hint,#limit .lbt span.b{--e:#fff}
 #limit .lbt span:focus-visible,.btn:focus-visible{outline:var(--px) solid #fff;outline-offset:calc(var(--px)*2)}
 .btn{font-size:clamp(20px,1.35vw,30px);min-height:46px;padding:0 16px 2px}
 .btn svg{flex:none}.btn svg,#hint svg,.ag svg,.gh svg{shape-rendering:crispEdges}
@@ -567,3 +562,6 @@ html.static .g-r{min-height:52px}
 @media (max-width:860px) and (max-height:640px) and (orientation:portrait){.bt.split .bi{row-gap:46px}.gt h2.big{font-size:1.75rem}.g-wrap{margin-top:20px}.g-r{padding:1px 0 3px;row-gap:1px;border-bottom-width:1px}.g-n{font-size:1rem}.g-l{font-size:15px}.g-t{min-height:6px}}
 @media (max-height:500px) and (orientation:landscape){.bt.split .vz,.bt.split.rv .vz{height:calc(100% - 84px)}}
 @media (max-height:500px) and (orientation:landscape){.gt{padding-right:196px;--gn:33%;--gl:19%}.g-n{font-size:1.05rem;white-space:nowrap}}
+/* the cue fills up as you scroll, so it is clear how much further the next scene is */
+#hint::after{content:'';position:absolute;left:0;bottom:0;height:calc(var(--px)*2);width:var(--go,0%);background:#8B8B93}
+#hint.lock::after{display:none}

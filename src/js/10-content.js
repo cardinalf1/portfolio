@@ -16,7 +16,7 @@ var SITE={
 /* ---------- content ---------- */
 var P1=[
 {id:'zerobloat',name:'zeroBloat',repo:'https://github.com/cardinalf1/zerobloat',live:'https://zerobloat.cardinalsystems.org',line:'A study app that fits in one file',sq:'full',status:'Live, Dec 2026',metric:'One HTML file. No account needed offline',
- what:'An offline study app that lives in a single HTML file. My school uses it for teaching. Subjects are added as modules. The website version adds accounts, sync and classes.',
+ what:'An offline study app that lives in a single HTML file. Students at my school revise with it before exams, and teachers use it to give exams. Subjects are added as modules. The website version adds accounts, sync and classes.',
  caps:['Lessons as short screens that ask you to predict before they show you','Interactive diagrams with sliders and draggable points','Cards for definitions and laws in exam wording','Practice questions that notice when you hesitate','Classes: teachers set homework, tests and exams, and send back grades and feedback','A module format, so other people can add their own subjects'],
  ai:'Built by directing AI tools. In the app, AI can suggest marks to a teacher. Students have no access to it.',
  plain:'Open source. The one public module is ISC Class XII Economics. The website needs an account; the downloaded file does not. Not affiliated with or endorsed by CISCE.'},

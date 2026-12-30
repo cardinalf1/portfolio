@@ -27,7 +27,7 @@ Open `CONTENT.md`. Every scene lists its text and the file to edit. Then rebuild
 - `src/js/10-content.js` project data, timeline, email
 - `src/js/20-art.js` the pixel pictures, drawn in code
 - `src/js/30-director.js` the beats (all on-screen words), element motion, cursor agents, camera, confetti, timing
-- `src/js/35-gags.js` the usage limit window and the resume button that runs away
+- `src/js/35-gags.js` the usage limit window
 - `src/js/40-extras.js` opening slate, section links (`#projects`), copy email, hidden jokes, printing
 - `src/moved.html` redirect for old addresses
 - `lib/` third party files, inlined by build: anime (timelines), Lenis (smooth scroll), simplex-noise (cursor drift)

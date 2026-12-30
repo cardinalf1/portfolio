@@ -183,7 +183,7 @@ function fixed(a,t0,t1,fn,o){if(segFree(a,t0,t1))seg(a,t0,t1,fn,o);else{var k=pi
 /* Every beat has a name (nm): the scroll cue shows it as "Next: ...". Keep one idea per beat, and keep the film short. */
 /* ---------------- Intro ---------------- */
 bt({id:'hello',nm:'Hello',chap:'Intro',dur:4600,cls:'pl',
-  html:'<canvas class="pxc"></canvas>'+hd('Hi. I am','xl')+'<div class="pxn" data-fx="pix"></div>'+as('Student. Bengaluru. Makes things. One of them is not built yet. This is a short film. Your scroll plays it.')+(SITE.resume?'<div class="endb rsm" data-fx="rise"><a class="btn" href="'+esc(SITE.resume)+'" target="_blank" rel="noopener">[ JUST GIVE ME THE RESUME ]</a></div>':''),
+  html:'<canvas class="pxc"></canvas>'+hd('Hi. I am','xl')+'<div class="pxn" data-fx="pix"></div>'+as('Student. Bengaluru. Makes things. One of them is not built yet. This is a short film. Your scroll plays it.'),
   /* the name is built from pixels, comes out misspelled, and a cursor swaps the two letters */
   setup:function(b){b.name=pixName(b)},
   ag:function(b){var n=b.name,t0=n.t0+n.SW-900,t1=n.t0+n.SW+n.SD+500,k=pickAg(t0,t1);if(k>=0)seg(k,t0,t1,function(){return n.grip()},{label:'!FIXING A TYPO',grab:true,clicks:[n.t0+n.SW]})}});
@@ -236,7 +236,7 @@ function proj(id,label,line,note,rv,chap){
   var p=prj(id);
   bt({nm:p.name,chap:chap||'Projects',dur:5000,cls:'split'+(rv?' rv':''),viz:id,html:vz(id)+'<div class="tx">'+kk(label)+hd(p.name+'.')+sy(line)+as(note)+'<div class="meta">'+sta(p)+'</div>'+ghb(p)+'</div>'});
 }
-proj('zerobloat','Project 1 of 5, the newest','A study app. My school uses it for teaching.','Lessons, curves you can drag and practice questions. It works with no internet.');
+proj('zerobloat','Project 1 of 5, the newest','Kids at my school revise with it before exams.','Then the teachers use it to give the exams. I supply both sides. It also works with no internet, so that excuse is gone.');
 proj('blackbook','Project 2 of 5','Digital SAT practice, offline.','Your laptop is now an exam hall. You double-click, it opens. Revolutionary. Not affiliated with the College Board.',true);
 proj('takt','Project 3 of 5','Hold a key. Talk. Text appears.','It works in any app and deletes your "um"s. Most of them. It is not a miracle worker.');
 proj('ironcurtain','Project 4 of 5','A Cold War game for a history class.','Each team runs a country. It is built on Open Historia, a simulation I did not make.',true);
@@ -296,7 +296,7 @@ bt({id:'contact',nm:'Contact',chap:'Contact',dur:4600,settle:2600,cls:'pl end',l
   var out=[],n=1,chs=[];BEATS.forEach(function(b,k){if(k===0||b.chap!==BEATS[k-1].chap)chs.push(b.chap)});
   BEATS.forEach(function(b,k){
     if(k>0&&b.chap!==BEATS[k-1].chap){n++;
-      if(!b.nocard)out.push({card:true,chap:b.chap,dur:2000,cls:'pc card',html:'<div class="ghost" data-fx="ghost" aria-hidden="true">'+esc(b.chap)+' '+esc(b.chap)+'</div><p class="cno" data-fx="fade">Part '+n+' of '+chs.length+'</p><h2 class="ctl" data-fx="scram">'+esc(b.chap)+'</h2><i class="cln" data-fx="line"></i>'})}
+      if(!b.nocard)out.push({card:true,chap:b.chap,dur:1500,cls:'pc card',html:'<div class="ghost" data-fx="ghost" aria-hidden="true">'+esc(b.chap)+' '+esc(b.chap)+'</div><p class="cno" data-fx="fade">Part '+n+' of '+chs.length+'</p><h2 class="ctl" data-fx="scram">'+esc(b.chap)+'</h2><i class="cln" data-fx="line"></i>'})}
     out.push(b);
   });
   BEATS=out;
@@ -365,11 +365,11 @@ BEATS.forEach(function(b,i){
 total=BEATS[BEATS.length-1].start+BEATS[BEATS.length-1].dur;
 
 /* ---- scroll to film time. Each scene owns one stretch of scroll (STEP). Most of it is the readable part of the scene, the last
-   bit is the move to the next one. If the viewer stops in the middle of a move, the scene finishes itself, so nobody is left on a
+   bit is the move to the next one. Two or three notches of a wheel, or one swipe, is one scene. If the viewer stops in the middle of a move, the scene finishes itself, so nobody is left on a
    half empty screen. The page itself never scrolls on its own ---- */
-var SC=BEATS.filter(function(b){return !b.card}),STEP=520,HOLDU=.76,LW=0,VH=0,fin=null,sDir=1,lastSY=0,lastST=-1e9;
+var SC=BEATS.filter(function(b){return !b.card}),STEP=400,HOLDU=.62,LW=0,VH=0,fin=null,sDir=1,lastSY=0,lastST=-1e9;
 INTRO=SC[0].s;
-function layout(){if(innerWidth===LW&&Math.abs(innerHeight-VH)<160)return false;LW=innerWidth;VH=innerHeight;STEP=clamp(Math.round(VH*.62),380,600);return true}
+function layout(){if(innerWidth===LW&&Math.abs(innerHeight-VH)<160)return false;LW=innerWidth;VH=innerHeight;STEP=clamp(Math.round(VH*.5),320,480);return true}
 layout();
 function filmAt(y){
   var n=SC.length-1,i=clamp(Math.floor(y/STEP),0,n),u=clamp(y/STEP-i,0,1),b=SC[i];
@@ -379,14 +379,23 @@ function filmAt(y){
 }
 function scrollFor(ms){for(var i=0;i<SC.length;i++)if(ms<=SC[i].e||i===SC.length-1)return (i+HOLDU*clamp((ms-SC[i].s)/(SC[i].e-SC[i].s),0,1)*(i===SC.length-1?.25/HOLDU:1))*STEP}
 function sceneAt(){var k=0;for(var i=0;i<SC.length;i++)if(T>=SC[i].start-200)k=i;return k}
-addEventListener('scroll',function(){var y=window.scrollY;if(y!==lastSY)sDir=y>lastSY?1:-1;lastSY=y;lastST=performance.now()},{passive:true});
+function noteScroll(){var y=window.scrollY;if(Math.abs(y-lastSY)<1)return;sDir=y>lastSY?1:-1;lastSY=y;lastST=performance.now()}
+addEventListener('scroll',noteScroll,{passive:true});
+var TOUCH=false;addEventListener('touchstart',function(){TOUCH=true},{passive:true});['touchend','touchcancel'].forEach(function(n){addEventListener(n,function(e){TOUCH=e.touches.length>0},{passive:true})});
 /* the usage limit window (LIM, 35-gags.js) holds the scroll here */
 function gated(){return !!LIM&&!LIM.open&&!LIM.passed}
 function gateY(){return Math.round((LIM.i+HOLDU*.5)*STEP)}
 function target(now){
   if(gated()&&window.scrollY>gateY()+2){if(lenis)lenis.scrollTo(gateY(),{immediate:true,force:true});else window.scrollTo(0,gateY())}
+  noteScroll(); /* the scroll event itself comes a frame late */
   var f=filmAt(Math.max(0,window.scrollY)),idle=now-lastST>150;
-  if(f.mv>0&&idle){if(!fin||fin.i!==f.i)fin={i:f.i,t:f.mv>(sDir>0?.3:.7)?SC[f.i+1].s:f.b.e};return fin.t}
+  if(fin&&fin.d!==sDir)fin=null;
+  if(f.mv>0&&idle){
+    if(!fin||fin.i!==f.i){var on=f.mv>(sDir>0?.12:.88);fin={i:f.i,d:sDir,t:on?SC[f.i+1].s:f.b.e};
+      /* the film goes on to the scene, so the scroll bar goes there too. Otherwise the next swipe would first have to cross
+         the rest of the gap and look dead. Nothing on screen moves: the picture only follows T */
+      if(!TOUCH){var y=Math.round((f.i+(on?1.03:HOLDU-.03))*STEP);if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else window.scrollTo(0,y);lastSY=y}}
+    return fin.t}
   if(fin){var t=sDir>0?Math.max(f.t,fin.t):Math.min(f.t,fin.t);if(t===f.t)fin=null;return t}
   return f.t;
 }
@@ -569,9 +578,9 @@ function frame(now){
   if(lenis)lenis.raf(now);
   if(started&&!document.hidden)introCur=Math.min(INTRO,introCur+dt*1000);
   /* the film follows the scroll at a pace that can be watched: a scene plays, it never flashes past */
-  var tgt=!started?0:introCur<INTRO&&window.scrollY<2?introCur:target(now),gap2=tgt-TT,mv=(2300+Math.abs(gap2)*.55)*dt;
+  var tgt=!started?0:introCur<INTRO&&window.scrollY<2?introCur:target(now),gap2=tgt-TT,mv=(3200+Math.abs(gap2)*.9)*dt;
   goal=tgt;TT+=clamp(gap2,-mv,mv);
-  var wN=11,nS=Math.max(1,Math.ceil(dt/.008)),hS=dt/nS;
+  var wN=15,nS=Math.max(1,Math.ceil(dt/.008)),hS=dt/nS;
   for(var si=0;si<nS;si++){TV+=(wN*wN*(TT-T)-2*wN*TV)*hS;T+=TV*hS}
   if(Math.abs(tgt-T)<.4&&Math.abs(TV)<6){T=tgt;TV=0}
   if(gated()&&T>LIM.gate){T=LIM.gate;TV=0}
@@ -599,7 +608,7 @@ function frame(now){
   var fo=0;if(T<900)fo=1-eo(T/900);if(!started)fo=1;fo=Math.max(fo,cutO);
   dissolve(fo);
   /* the camera sways in whole art pixels. Never tilt or zoom the stage: it would smear the pixel grid */
-  var camX=Math.round((Math.sin(T*.00043)*5-mx*6)/PX)*PX,camY=Math.round((Math.cos(T*.00037)*3-my*4)/PX)*PX,cam='translate3d('+camX+'px,'+camY+'px,0)';
+  var camX=Math.round((Math.sin(T*.00043)*5-mx*6)/PX)*PX,camY=Math.round((Math.cos(T*.00037)*3-my*4-clamp((frame.v||0)*.09,-16,16))/PX)*PX,cam='translate3d('+camX+'px,'+camY+'px,0)';
   if(stage._c!==cam)stage.style.transform=stage._c=cam;
   warm(now);
   renderViews(dt);
@@ -607,7 +616,10 @@ function frame(now){
   agentsFrame(dt,now);
   for(var hk2=0;hk2<HOOKS.length;hk2++)HOOKS[hk2](dt,now,dT);
   drawCF(now);
-  if(TR)TR(dT,dt,burstS);
+  /* the stars and the scene answer the scroll itself, at once, also while a scene is only being read */
+  var sy=window.scrollY,ds=clamp(sy-(frame.y==null?sy:frame.y),-200,200);frame.y=sy;frame.v=(frame.v||0)*Math.exp(-dt*7)+ds;
+  if(TR)TR(dT+ds*3.2,dt,burstS);
+  var u2=sy/STEP-SC.indexOf(SC[sceneAt()]);hintEl.style.setProperty('--go',(Math.round(clamp(u2/HOLDU,0,1)*12)/12*100).toFixed(1)+'%');
   progI.style.transform='scaleX('+(T/total).toFixed(5)+')';
   guide(tgt);
 }
@@ -642,8 +654,10 @@ function beatAt(id){for(var i=0;i<BEATS.length;i++)if(BEATS[i].id===id)return BE
 function jump(dir){var i=sceneAt()+dir;if(gated()&&i>LIM.i){LIM.nudge();return}goScene(i)}
 addEventListener('keydown',function(e){
   if(e.target&&(e.target.tagName==='BUTTON'||e.target.tagName==='INPUT'))return;
-  if(e.key==='ArrowRight'){e.preventDefault();jump(1)}
-  else if(e.key==='ArrowLeft'){e.preventDefault();jump(-1)}
+  /* every key that scrolls moves exactly one scene */
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var fw=e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '&&!e.shiftKey,bk=e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'||e.key===' '&&e.shiftKey;
+  if(fw||bk){e.preventDefault();if(!e.repeat)jump(fw?1:-1)}
 });
 document.addEventListener('visibilitychange',function(){lastNow=0});
 
@@ -674,7 +688,7 @@ if(reduce){
   });
 }else{
   setTrack();addEventListener('resize',function(){var k=sceneAt();if(layout()){setTrack();goScene(k,true)}});
-  if(window.Lenis){try{lenis=new Lenis({lerp:.1,wheelMultiplier:1,smoothWheel:true})}catch(e){lenis=null}}
+  if(window.Lenis){try{lenis=new Lenis({lerp:.14,wheelMultiplier:1,smoothWheel:true})}catch(e){lenis=null}}
   requestAnimationFrame(frame);
   Promise.race([(document.fonts&&Promise.all([document.fonts.ready,document.fonts.load('8px Tiny5')]))||Promise.resolve(),new Promise(function(r){setTimeout(r,1800)})]).then(function(){setTimeout(function(){started=true},200)});
   window.__film={beats:BEATS,make:makeBeatViews,agents:AGS,get T(){return T},get moving(){return !!CUT||Math.abs(goal-T)>2||Math.abs(TT-T)>2||Math.abs(TV)>10},total:total,scenes:SC.map(function(b){return{nm:b.nm,chap:b.chap,start:b.start,s:b.s,e:b.e}}),go:goScene,
